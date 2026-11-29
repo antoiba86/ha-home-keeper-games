@@ -60,6 +60,20 @@
           "person_id": "Osoba, která hraje na nové konzoli.",
           "platform": "Platforma nové konzole."
         }
+      },
+      "psn": {
+        "title": "Účty PSN",
+        "description": "Knihovna každých 6 hodin načte trofeje a herní čas každého účtu PSN. Herní čas z PSN nahradí herní čas v knihovně. Token NPSSO osoby získáte takto: přihlaste se na playstation.com a ve stejném prohlížeči otevřete https://ca.account.sony.com/api/v1/ssocookie.",
+        "data": {
+          "keep": "Účty PSN",
+          "person_id": "Osoba",
+          "npsso": "Token NPSSO"
+        },
+        "data_description": {
+          "keep": "Zrušte výběr účtu, aby se přestal synchronizovat a jeho token se odstranil.",
+          "person_id": "Volitelné. Osoba, která se přihlašuje. Osoba, která se přihlásí znovu, dostane nový token.",
+          "npsso": "64 znaků tokenu NPSSO. Znovu se nezobrazí."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "Nelze se připojit k Twitch. Zkuste to později.",
       "igdb_keys_incomplete": "Zadejte ID klienta a tajný klíč klienta.",
       "console_incomplete": "Vyberte přehrávač médií a osobu nové konzole.",
-      "console_exists": "Tento přehrávač médií už je konzole."
+      "console_exists": "Tento přehrávač médií už je konzole.",
+      "psn_incomplete": "Vyberte osobu a zadejte token NPSSO.",
+      "invalid_npsso": "PSN nepřijímá token NPSSO. Získejte nový token a zkuste to znovu.",
+      "psn_cannot_connect": "Nelze se připojit k PSN. Zkuste to později."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper je příliš starý",
       "description": "Karta Hry a úkoly výpůjček vyžadují Home Keeper verze {version} nebo novější. Karta na nástěnce, entity a služby teď fungují. Aktualizujte Home Keeper."
+    },
+    "psn_token_invalid": {
+      "title": "Token PSN osoby {person} nefunguje",
+      "description": "PSN nepřijímá token NPSSO osoby {person}, takže knihovna nemůže načíst trofeje a herní čas této osoby. Token přestane fungovat přibližně po 2 měsících. Získejte nový token, otevřete možnosti Home Keeper Games a v kroku účtů PSN znovu přihlaste osobu {person}."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "Synchronizovat PSN",
+      "description": "Nyní načte trofeje a herní čas účtů PSN. Herní čas z PSN nahradí herní čas v knihovně. Jen pro správce.",
+      "fields": {
+        "person_id": {
+          "name": "Osoba",
+          "description": "Jen účet PSN této osoby."
+        }
+      }
+    },
     "lend_game": {
       "name": "Půjčit hru",
       "description": "Půjčit výtisk jiné osobě.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} již má tuto hru IGDB."
+    },
+    "psn_auth": {
+      "message": "PSN nepřijímá token NPSSO. Přihlaste se znovu v možnostech."
+    },
+    "psn_unavailable": {
+      "message": "PSN teď nelze načíst. Zkuste to později."
+    },
+    "psn_account_not_found": {
+      "message": "Osoba {person_id} nemá v možnostech žádný účet PSN."
     }
   }
 }

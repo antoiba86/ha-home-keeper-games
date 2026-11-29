@@ -61,6 +61,12 @@ def test_options_flow_steps(api):
         f"{base}/{form['flow_id']}", json={"entity_id": "media_player.ps5"}
     ).json()
     assert half["errors"] == {"base": "console_incomplete"}, half
+    psn = api.post(f"{base}/{form['flow_id']}", json={}).json()
+    assert psn["step_id"] == "psn", psn
+    # A person with no token: the form comes back with no request to PSN.
+    person = _service(api, "list_people")["people"][0]["person_id"]
+    half = api.post(f"{base}/{form['flow_id']}", json={"person_id": person}).json()
+    assert half["errors"] == {"base": "psn_incomplete"}, half
     done = api.post(f"{base}/{form['flow_id']}", json={})
     assert done.json()["type"] == "create_entry", done.text
 
@@ -116,6 +122,8 @@ def test_every_service_is_touched(api, ws):
     listed = _service(api, "list_sessions", {"game_id": game["id"]})["sessions"]
     assert [s["id"] for s in listed] == [session["id"]], listed
     _service(api, "delete_session", {"session_id": session["id"]})
+    # No PSN account in the options: the sync reads nothing and goes to no server.
+    assert _service(api, "sync_psn", {}) == {"people": {}}
     _service(api, "set_person_settings", {"person_id": person, "yearly_goal": 12})
     _service(api, "set_settings", {"currency": "EUR"})
 
@@ -212,7 +220,9 @@ def test_a_console_state_makes_a_play_session(api):
         form = api.post(base, json={"handler": entry_id}).json()
         step = api.post(f"{base}/{form['flow_id']}", json={"currency": "EUR"}).json()
         assert step["step_id"] == "consoles", step
-        done = api.post(f"{base}/{form['flow_id']}", json=console).json()
+        psn = api.post(f"{base}/{form['flow_id']}", json=console).json()
+        assert psn["step_id"] == "psn", psn
+        done = api.post(f"{base}/{form['flow_id']}", json={}).json()
         assert done["type"] == "create_entry", done
 
     def _sessions() -> list[dict]:

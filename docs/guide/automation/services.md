@@ -45,6 +45,21 @@ actions:
       minutes: 45
 ```
 
+### PSN sync
+
+`sync_psn` reads the trophies and the PSN play time of each PSN account now
+([PlayStation](playstation.md#trophies-and-psn-play-time)). Give `person_id` to sync only
+that person. It is admin-only. The response has the result of each person:
+
+```yaml
+people:
+  alice:
+    games_added: 1
+    rows_updated: 4
+  bob:
+    error: psn_auth
+```
+
 A read service returns a response. Example: find the shelf of a game.
 
 ```yaml

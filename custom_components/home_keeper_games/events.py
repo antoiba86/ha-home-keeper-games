@@ -256,6 +256,18 @@ def person_settings_event_data(
     }
 
 
+def psn_synced_event_data(
+    person_id: str, games_added: int, rows_updated: int, origin: str | None
+) -> dict[str, Any]:
+    """The payload of ``psn_synced``. It has no PSN account data."""
+    return {
+        "person_id": person_id,
+        "games_added": games_added,
+        "rows_updated": rows_updated,
+        "origin": origin,
+    }
+
+
 def settings_event_data(
     changed_fields: list[str], currency: str, origin: str | None
 ) -> dict[str, Any]:

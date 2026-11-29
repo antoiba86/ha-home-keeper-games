@@ -9,7 +9,7 @@ implements:
   - custom_components/home_keeper_games/backend_i18n.py
   - custom_components/home_keeper_games/manifest.json
 related: [store-models, people-privilege, events-api, home-keeper-dependency, frontend-tab-card]
-source_hash: 5872c38383c8
+source_hash: 7b416dc60399
 ---
 
 # Architecture
@@ -40,8 +40,9 @@ and updates their own play progress through a card, native entities and services
   ([home-keeper-dependency](home-keeper-dependency.md)).
 - More than 1 config entry. The manifest sets `single_config_entry`.
 - A cloud account of the integration, or a sync between homes. The integration writes
-  only local data. Its 1 outside read is IGDB, with keys that the admin gives
-  ([catalog-igdb](catalog-igdb.md)).
+  only local data. Its outside reads are IGDB, with keys that the admin gives
+  ([catalog-igdb](catalog-igdb.md)), and PSN, with the token that each person gives
+  ([psn-sync](psn-sync.md)).
 
 ## Design
 
@@ -49,9 +50,9 @@ and updates their own play progress through a card, native entities and services
 
 | Layer | Modules | Rule |
 |---|---|---|
-| Pure core | `const.py`, `models.py`, `catalog.py`, `events.py`, `projections.py`, `csv_io.py`, `import_export.py`, `wishlist.py`, `activity.py`, `loan_tasks.py`, `card_resource.py`, `backend_i18n.py`, `api_surface.py` | No `homeassistant` import. Time comes in as an argument. |
+| Pure core | `const.py`, `models.py`, `catalog.py`, `events.py`, `projections.py`, `csv_io.py`, `import_export.py`, `wishlist.py`, `activity.py`, `psn.py`, `loan_tasks.py`, `card_resource.py`, `backend_i18n.py`, `api_surface.py` | No `homeassistant` import. Time comes in as an argument. |
 | Boundary | `store.py`, `coordinator.py`, `people.py` | Talks to Home Assistant storage, the bus and the person registry. |
-| Glue | `__init__.py`, `services.py`, `websocket_api.py`, `covers.py`, `igdb.py`, `home_keeper.py`, `loan_sync.py`, `wishlist_sync.py`, `activity_listener.py`, `frontend_assets.py`, `card.py`, `config_flow.py`, `diagnostics.py` | Registers surfaces and runs the syncs. |
+| Glue | `__init__.py`, `services.py`, `websocket_api.py`, `covers.py`, `igdb.py`, `home_keeper.py`, `loan_sync.py`, `wishlist_sync.py`, `activity_listener.py`, `psn_sync.py`, `psn_client.py`, `frontend_assets.py`, `card.py`, `config_flow.py`, `diagnostics.py` | Registers surfaces and runs the syncs. |
 | Platforms | `sensor.py`, `todo.py`, with `entity.py` | `const.PLATFORMS` lists them. |
 
 The mutation allowlist (`only_mutate` in `pyproject.toml`) holds the pure modules with
@@ -67,37 +68,35 @@ resource.
 
 `async_setup_entry` runs these steps in order:
 
-1. Read the string tables of every language of the integration in an executor job
-   (`backend_i18n.preload`, 640 KB), so no lookup reads a file, and load the store.
+1. Read the string tables of each language in an executor job (`backend_i18n.preload`),
+   so no lookup reads a file, and load the store.
 2. Make `LibraryCoordinator` and give it the IGDB client and the 2 syncs. Store it as
    `entry.runtime_data`. A store listener sends the dispatcher signal
    `const.SIGNAL_STORE_CHANGED` for the websocket subscriptions. An update listener of the
    entry fires `settings_updated` when the currency changes and restarts the console
-   listener.
+   listener and the PSN sync.
 3. Register the static path, the card, the websocket commands and the cover views.
 4. Forward `const.PLATFORMS` and register the services.
-5. Start the wishlist sync, the loan sync and the console listener
-   ([console-activity](console-activity.md)).
-6. Start `home_keeper.HomeKeeperLink`, which adds the tab and the companion or shows a
-   repair issue.
+5. Start the wishlist sync, the loan sync, the console listener
+   ([console-activity](console-activity.md)) and the PSN sync ([psn-sync](psn-sync.md)).
+6. Start `home_keeper.HomeKeeperLink`. It adds the tab and the companion, or a repair issue.
 7. Fire the overdue loans, start the hourly overdue check, and delete the old uploads
    that no game uses.
 
 ### Unload
 
 `async_unload_entry` unloads the platforms and removes each service in
-`api_surface.SERVICE_NAMES`. Each sync and the Home Keeper link stop through
-`entry.async_on_unload`. The link removes the tab. The static path and the card resource
-stay, because most unloads are half of a reload. `async_remove_entry` deletes the card
-resource when the integration is removed.
+`api_surface.SERVICE_NAMES`. The syncs and the Home Keeper link stop through
+`entry.async_on_unload`, and the link removes the tab. The static path and the card
+resource stay, because most unloads are half of a reload. `async_remove_entry` deletes it.
 
 ### Config entry
 
 The config flow checks Home Keeper first and aborts with the reason if the check fails.
 Then it asks for the currency, with the currency of Home Assistant as the default, and the
-optional IGDB keys. The options flow has 1 step with the same fields. It returns
-`config_flow.merge_flow_input`, so no stored key is lost. The keys are entry data, not
-options ([catalog-igdb](catalog-igdb.md#keys)).
+optional IGDB keys. The options flow has the same fields, then the steps `consoles` and
+`psn`. It returns `config_flow.merge_flow_input`, so no stored key is lost. The IGDB keys
+and the PSN tokens are entry data, not options ([catalog-igdb](catalog-igdb.md#keys)).
 
 ### Localized text
 
@@ -109,8 +108,8 @@ resolves it. Other text, such as the tab title, is in `backend_strings/<lang>.js
 ### Diagnostics
 
 `diagnostics.async_get_config_entry_diagnostics` returns the options, the tab state, the
-revision, the counts and the library document, never the entry data with the IGDB keys.
-It redacts the names of loan parties, the notes and `acquired_from`.
+revision, the counts and the library document, never the entry data with the IGDB keys
+and the PSN tokens. It redacts the loan parties, the notes, `acquired_from` and `online_id`.
 
 ### Design doc index
 
@@ -126,6 +125,7 @@ It redacts the names of loan parties, the notes and `acquired_from`.
 | [loans-home-keeper](loans-home-keeper.md) | Loans and their Home Keeper tasks |
 | [wishlist-todo-sync](wishlist-todo-sync.md) | The wishlist and its per-person to-do list |
 | [console-activity](console-activity.md) | The console listener and its play sessions |
+| [psn-sync](psn-sync.md) | The PSN accounts, the trophies and the PSN play time |
 | [entities](entities.md) | The coordinator, the sensors and the Backlog lists |
 | [home-keeper-dependency](home-keeper-dependency.md) | The check, the tab, the companion and the repairs |
 | [frontend-tab-card](frontend-tab-card.md) | The tab, the card, routing, i18n and the bundles |

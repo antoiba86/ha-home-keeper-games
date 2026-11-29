@@ -32,3 +32,7 @@ pytest-homeassistant-custom-component
 # need it (the real HA image ships the frontend).
 home-assistant-frontend
 
+
+# The PSN sync calls it (psn_client.py). The component tier mocks each call, but
+# the config flow and the client import it. Keep the range of manifest.json.
+PSNAWP>=3.0.0,<4

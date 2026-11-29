@@ -60,6 +60,20 @@
           "person_id": "Henkilö, joka pelaa uudella konsolilla.",
           "platform": "Uuden konsolin alusta."
         }
+      },
+      "psn": {
+        "title": "PSN-tilit",
+        "description": "Kirjasto lukee jokaisen PSN-tilin trofeet ja peliajan 6 tunnin välein. PSN:n peliaika korvaa kirjaston peliajan. Saat henkilön NPSSO-tunnuksen kirjautumalla sivulle playstation.com ja avaamalla sitten osoitteen https://ca.account.sony.com/api/v1/ssocookie samassa selaimessa.",
+        "data": {
+          "keep": "PSN-tilit",
+          "person_id": "Henkilö",
+          "npsso": "NPSSO-tunnus"
+        },
+        "data_description": {
+          "keep": "Poista tilin valinta, niin sen synkronointi loppuu ja sen tunnus poistetaan.",
+          "person_id": "Valinnainen. Henkilö, joka kirjautuu. Uudelleen kirjautuva henkilö saa uuden tunnuksen.",
+          "npsso": "NPSSO-tunnuksen 64 merkkiä. Sitä ei näytetä uudelleen."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "Yhteyttä Twitchiin ei voi muodostaa. Yritä myöhemmin uudelleen.",
       "igdb_keys_incomplete": "Anna asiakastunnus ja asiakassalaisuus.",
       "console_incomplete": "Valitse uuden konsolin mediasoitin ja henkilö.",
-      "console_exists": "Tämä mediasoitin on jo konsoli."
+      "console_exists": "Tämä mediasoitin on jo konsoli.",
+      "psn_incomplete": "Valitse henkilö ja anna NPSSO-tunnus.",
+      "invalid_npsso": "PSN ei hyväksy NPSSO-tunnusta. Hae uusi tunnus ja yritä uudelleen.",
+      "psn_cannot_connect": "Yhteyttä PSN:ään ei voi muodostaa. Yritä myöhemmin uudelleen."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper on liian vanha",
       "description": "Pelit-välilehti ja lainatehtävät vaativat Home Keeperin version {version} tai uudemman. Kortti, entiteetit ja palvelut toimivat nyt. Päivitä Home Keeper."
+    },
+    "psn_token_invalid": {
+      "title": "Henkilön {person} PSN-tunnus ei toimi",
+      "description": "PSN ei hyväksy henkilön {person} NPSSO-tunnusta, joten kirjasto ei voi lukea tämän henkilön trofeita eikä peliaikaa. Tunnus lakkaa toimimasta noin 2 kuukauden kuluttua. Hae uusi tunnus, avaa Home Keeper Gamesin asetukset ja kirjaa {person} uudelleen sisään PSN-tilien vaiheessa."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "Synkronoi PSN",
+      "description": "Lukee nyt PSN-tilien trofeet ja peliajan. PSN:n peliaika korvaa kirjaston peliajan. Vain järjestelmänvalvojille.",
+      "fields": {
+        "person_id": {
+          "name": "Henkilö",
+          "description": "Vain tämän henkilön PSN-tili."
+        }
+      }
+    },
     "lend_game": {
       "name": "Lainaa peli",
       "description": "Lainaa kappale toiselle henkilölle.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "Pelillä {title} on jo tämä IGDB-peli."
+    },
+    "psn_auth": {
+      "message": "PSN ei hyväksy NPSSO-tunnusta. Kirjaudu uudelleen asetuksissa."
+    },
+    "psn_unavailable": {
+      "message": "PSN:ää ei voi lukea nyt. Yritä myöhemmin uudelleen."
+    },
+    "psn_account_not_found": {
+      "message": "Henkilöllä {person_id} ei ole PSN-tiliä asetuksissa."
     }
   }
 }

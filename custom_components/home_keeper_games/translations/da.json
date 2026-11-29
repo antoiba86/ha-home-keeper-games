@@ -60,6 +60,20 @@
           "person_id": "Personen, der spiller på den nye konsol.",
           "platform": "Platformen for den nye konsol."
         }
+      },
+      "psn": {
+        "title": "PSN-konti",
+        "description": "Biblioteket læser trofæerne og spilletiden for hver PSN-konto hver 6. time. Spilletiden fra PSN erstatter spilletiden i biblioteket. Du får NPSSO-tokenet for en spiller ved at logge ind på playstation.com og derefter åbne https://ca.account.sony.com/api/v1/ssocookie i den samme browser.",
+        "data": {
+          "keep": "PSN-konti",
+          "person_id": "Spiller",
+          "npsso": "NPSSO-token"
+        },
+        "data_description": {
+          "keep": "Fravælg en konto for at stoppe dens synkronisering og fjerne dens token.",
+          "person_id": "Valgfrit. Spilleren, der logger ind. En spiller, der logger ind igen, får det nye token.",
+          "npsso": "De 64 tegn i NPSSO-tokenet. Det vises ikke igen."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "Kan ikke oprette forbindelse til Twitch. Prøv igen senere.",
       "igdb_keys_incomplete": "Indtast klient-ID'et og klienthemmeligheden.",
       "console_incomplete": "Vælg medieafspilleren og personen for den nye konsol.",
-      "console_exists": "Denne medieafspiller er allerede en konsol."
+      "console_exists": "Denne medieafspiller er allerede en konsol.",
+      "psn_incomplete": "Vælg spilleren, og indtast NPSSO-tokenet.",
+      "invalid_npsso": "PSN accepterer ikke NPSSO-tokenet. Hent et nyt token, og prøv igen.",
+      "psn_cannot_connect": "Kan ikke oprette forbindelse til PSN. Prøv igen senere."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper er for gammel",
       "description": "Fanen Spil og udlånsopgaverne kræver Home Keeper version {version} eller nyere. Kortet, entiteterne og tjenesterne virker nu. Opdatér Home Keeper."
+    },
+    "psn_token_invalid": {
+      "title": "PSN-tokenet for {person} virker ikke",
+      "description": "PSN accepterer ikke NPSSO-tokenet for {person}, så biblioteket kan ikke læse trofæerne og spilletiden for denne spiller. Et token holder op med at virke efter cirka 2 måneder. Hent et nyt token, åbn derefter indstillingerne for Home Keeper Games, og log {person} ind igen i trinnet med PSN-konti."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "Synkroniser PSN",
+      "description": "Læs trofæerne og spilletiden for PSN-kontiene nu. Spilletiden fra PSN erstatter spilletiden i biblioteket. Kun for administratorer.",
+      "fields": {
+        "person_id": {
+          "name": "Spiller",
+          "description": "Kun PSN-kontoen for denne spiller."
+        }
+      }
+    },
     "lend_game": {
       "name": "Lån spil ud",
       "description": "Lån et eksemplar ud til en anden person.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} har allerede dette IGDB-spil."
+    },
+    "psn_auth": {
+      "message": "PSN accepterer ikke NPSSO-tokenet. Log ind igen i indstillingerne."
+    },
+    "psn_unavailable": {
+      "message": "Kan ikke læse PSN nu. Prøv igen senere."
+    },
+    "psn_account_not_found": {
+      "message": "Spilleren {person_id} har ingen PSN-konto i indstillingerne."
     }
   }
 }

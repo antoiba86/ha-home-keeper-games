@@ -7,7 +7,7 @@ implements:
   - custom_components/home_keeper_games/websocket_api.py
   - custom_components/home_keeper_games/events.py
 related: [people-privilege, store-models, entities, architecture]
-source_hash: deb5cf7a662f
+source_hash: 7f8954ac66f3
 ---
 
 # Services, websocket commands, events and the API surface
@@ -100,13 +100,15 @@ value of a setting of a person:
 | `loan_removed` | `events.loan_event_data` | the loan keys, as before the delete |
 | `person_settings_updated` | `events.person_settings_event_data` | no spine: `person_id`, `changed_fields`, `origin` |
 | `settings_updated` | `events.settings_event_data` | no spine: `changed_fields`, `currency`, `origin` |
+| `psn_synced` | `events.psn_synced_event_data` | no spine: `person_id`, `games_added`, `rows_updated`, `origin` |
 
 `copy_updated` fires for a copy change other than the shelf, and `copy_moved` for a new
 shelf. `progress_updated` fires for a change that keeps the play status, and `progress_changed`
 for a new play status. The loan keys are `loan_id`, `direction`, `copy_id`, `party`, `started`,
 `due` and `returned`. `settings_updated` is not a store change: the currency is on the
 entry. `coordinator.async_check_settings` fires it 1 time for each change, with `currency`
-in `changed_fields`.
+in `changed_fields`. `psn_synced` fires after the progress events of a PSN pass
+([psn-sync](psn-sync.md)).
 
 ### API surface
 

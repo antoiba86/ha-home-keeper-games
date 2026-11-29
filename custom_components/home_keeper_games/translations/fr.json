@@ -60,6 +60,20 @@
           "person_id": "La personne qui joue sur la nouvelle console.",
           "platform": "La plateforme de la nouvelle console."
         }
+      },
+      "psn": {
+        "title": "Comptes PSN",
+        "description": "La bibliothèque lit les trophées et le temps de jeu de chaque compte PSN toutes les 6 heures. Le temps de jeu de PSN remplace le temps de jeu de la bibliothèque. Pour obtenir le jeton NPSSO d'une personne, connectez-vous sur playstation.com, puis ouvrez https://ca.account.sony.com/api/v1/ssocookie dans le même navigateur.",
+        "data": {
+          "keep": "Comptes PSN",
+          "person_id": "Personne",
+          "npsso": "Jeton NPSSO"
+        },
+        "data_description": {
+          "keep": "Décochez un compte pour arrêter sa synchronisation et supprimer son jeton.",
+          "person_id": "Facultatif. La personne qui se connecte. Une personne qui se reconnecte reçoit le nouveau jeton.",
+          "npsso": "Les 64 caractères du jeton NPSSO. Il n'est plus affiché."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "Impossible de se connecter à Twitch. Réessayez plus tard.",
       "igdb_keys_incomplete": "Saisissez l'ID client et le secret client.",
       "console_incomplete": "Sélectionnez le lecteur multimédia et la personne de la nouvelle console.",
-      "console_exists": "Ce lecteur multimédia est déjà une console."
+      "console_exists": "Ce lecteur multimédia est déjà une console.",
+      "psn_incomplete": "Sélectionnez la personne et saisissez le jeton NPSSO.",
+      "invalid_npsso": "PSN n'accepte pas le jeton NPSSO. Obtenez un nouveau jeton et réessayez.",
+      "psn_cannot_connect": "Impossible de se connecter à PSN. Réessayez plus tard."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper est trop ancien",
       "description": "L'onglet Jeux et les tâches de prêt demandent Home Keeper version {version} ou plus récente. La carte, les entités et les services fonctionnent déjà. Mettez à jour Home Keeper."
+    },
+    "psn_token_invalid": {
+      "title": "Le jeton PSN de {person} ne fonctionne pas",
+      "description": "PSN n'accepte pas le jeton NPSSO de {person}, donc la bibliothèque ne peut pas lire les trophées ni le temps de jeu de cette personne. Un jeton cesse de fonctionner après environ 2 mois. Obtenez un nouveau jeton, ouvrez les options de Home Keeper Games et reconnectez {person} à l'étape des comptes PSN."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "Synchroniser PSN",
+      "description": "Lit maintenant les trophées et le temps de jeu des comptes PSN. Le temps de jeu de PSN remplace le temps de jeu de la bibliothèque. Réservé aux administrateurs.",
+      "fields": {
+        "person_id": {
+          "name": "Personne",
+          "description": "Seulement le compte PSN de cette personne."
+        }
+      }
+    },
     "lend_game": {
       "name": "Prêter un jeu",
       "description": "Prêter un exemplaire à une autre personne.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} a déjà ce jeu IGDB."
+    },
+    "psn_auth": {
+      "message": "PSN n'accepte pas le jeton NPSSO. Reconnectez-vous dans les options."
+    },
+    "psn_unavailable": {
+      "message": "Impossible de lire PSN pour le moment. Réessayez plus tard."
+    },
+    "psn_account_not_found": {
+      "message": "La personne {person_id} n'a pas de compte PSN dans les options."
     }
   }
 }

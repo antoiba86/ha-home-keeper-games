@@ -5,6 +5,16 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b14] - 2026-11-29
+
+### Added
+
+- **[PlayStation trophies](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/playstation#trophies-and-psn-play-time).**
+  Sign in each person with their PSN account in the options, and every 6 hours the
+  library reads the trophies and the PSN play time of their PS4 and PS5 games. The PSN
+  play time replaces the play time in the library, and a game that the library does not
+  have is added.
+
 ## [0.5.0b13] - 2026-11-27
 
 ### Added

@@ -60,6 +60,20 @@
           "person_id": "De persoon die op de nieuwe console speelt.",
           "platform": "Het platform van de nieuwe console."
         }
+      },
+      "psn": {
+        "title": "PSN-accounts",
+        "description": "De bibliotheek leest elke 6 uur de trofeeën en de speeltijd van elk PSN-account. De speeltijd van PSN vervangt de speeltijd in de bibliotheek. Voor het NPSSO-token van een persoon meld je je aan op playstation.com en open je daarna https://ca.account.sony.com/api/v1/ssocookie in dezelfde browser.",
+        "data": {
+          "keep": "PSN-accounts",
+          "person_id": "Persoon",
+          "npsso": "NPSSO-token"
+        },
+        "data_description": {
+          "keep": "Vink een account uit om de synchronisatie te stoppen en het token te verwijderen.",
+          "person_id": "Optioneel. De persoon die zich aanmeldt. Een persoon die zich opnieuw aanmeldt, krijgt het nieuwe token.",
+          "npsso": "De 64 tekens van het NPSSO-token. Het wordt niet opnieuw getoond."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "Kan geen verbinding maken met Twitch. Probeer het later opnieuw.",
       "igdb_keys_incomplete": "Voer de client-ID en het clientgeheim in.",
       "console_incomplete": "Kies de mediaspeler en de persoon van de nieuwe console.",
-      "console_exists": "Deze mediaspeler is al een console."
+      "console_exists": "Deze mediaspeler is al een console.",
+      "psn_incomplete": "Selecteer de persoon en voer het NPSSO-token in.",
+      "invalid_npsso": "PSN accepteert het NPSSO-token niet. Haal een nieuw token op en probeer het opnieuw.",
+      "psn_cannot_connect": "Kan geen verbinding maken met PSN. Probeer het later opnieuw."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper is te oud",
       "description": "Het tabblad Spellen en de uitleentaken hebben Home Keeper versie {version} of nieuwer nodig. De kaart, de entiteiten en de diensten werken nu. Werk Home Keeper bij."
+    },
+    "psn_token_invalid": {
+      "title": "Het PSN-token van {person} werkt niet",
+      "description": "PSN accepteert het NPSSO-token van {person} niet, dus de bibliotheek kan de trofeeën en de speeltijd van deze persoon niet lezen. Een token werkt na ongeveer 2 maanden niet meer. Haal een nieuw token op, open daarna de opties van Home Keeper Games en meld {person} opnieuw aan in de stap van de PSN-accounts."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "PSN synchroniseren",
+      "description": "Leest nu de trofeeën en de speeltijd van de PSN-accounts. De speeltijd van PSN vervangt de speeltijd in de bibliotheek. Alleen voor beheerders.",
+      "fields": {
+        "person_id": {
+          "name": "Persoon",
+          "description": "Alleen het PSN-account van deze persoon."
+        }
+      }
+    },
     "lend_game": {
       "name": "Spel uitlenen",
       "description": "Een exemplaar aan een andere persoon uitlenen.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} heeft deze IGDB-game al."
+    },
+    "psn_auth": {
+      "message": "PSN accepteert het NPSSO-token niet. Meld je opnieuw aan in de opties."
+    },
+    "psn_unavailable": {
+      "message": "Kan PSN nu niet lezen. Probeer het later opnieuw."
+    },
+    "psn_account_not_found": {
+      "message": "Persoon {person_id} heeft geen PSN-account in de opties."
     }
   }
 }

@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from .home_keeper import HomeKeeperLink
     from .igdb import IgdbClient
     from .loan_sync import LoanSync
+    from .psn_sync import PsnSync
     from .wishlist_sync import WishlistSync
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,6 +49,7 @@ class LibraryCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.wishlist_sync: WishlistSync
         self.loan_sync: LoanSync
         self.activity: ActivityListener
+        self.psn: PsnSync
         self.igdb: IgdbClient
         self.home_keeper: HomeKeeperLink
         self.tab_registered = False

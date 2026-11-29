@@ -176,6 +176,7 @@ SERVICES: tuple[ServiceSpec, ...] = (
     ServiceSpec("set_progress", response="optional", caller_scoped=True),
     ServiceSpec("log_session", response="optional", caller_scoped=True),
     ServiceSpec("delete_session", response="optional", caller_scoped=True),
+    ServiceSpec("sync_psn", response="optional", **_ADMIN),
     ServiceSpec("lend_game", response="optional", **_ADMIN),
     ServiceSpec("borrow_game", response="optional", **_ADMIN),
     ServiceSpec("return_loan", response="optional", **_ADMIN),
@@ -267,6 +268,12 @@ PAYLOAD_SPINES: dict[str, tuple[Field, ...]] = {
     "person_settings": (
         Field("person_id", "str", "The Home Assistant person."),
         Field("changed_fields", "list[str]", "The names of the changed settings."),
+        _ORIGIN,
+    ),
+    "psn_sync": (
+        Field("person_id", "str", "The Home Assistant person of the PSN account."),
+        Field("games_added", "int", "The games that the sync added to the library."),
+        Field("rows_updated", "int", "The progress rows that the sync changed."),
         _ORIGIN,
     ),
     "settings": (
@@ -392,6 +399,12 @@ EVENTS: tuple[EventSpec, ...] = (
         "game",
         "A play session was deleted. Its minutes left the progress row.",
         _SESSION,
+    ),
+    _event(
+        "EVENT_PSN_SYNCED",
+        "psn_sync",
+        "A PSN sync of a person was written. Each progress row that it changed "
+        "fired its own progress event first.",
     ),
     _event("EVENT_LOAN_STARTED", "game", "A game was lent or borrowed.", _LOAN),
     _event("EVENT_LOAN_RETURNED", "game", "A loan was returned.", _LOAN),

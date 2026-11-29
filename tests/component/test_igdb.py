@@ -471,10 +471,11 @@ async def _options(hass, entry, data: dict) -> dict:
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], {"currency": "EUR", **data}
     )
-    if result.get("step_id") == "consoles":
-        result = await hass.config_entries.options.async_configure(
-            result["flow_id"], {}
-        )
+    for step in ("consoles", "psn"):
+        if result.get("step_id") == step:
+            result = await hass.config_entries.options.async_configure(
+                result["flow_id"], {}
+            )
     return result
 
 

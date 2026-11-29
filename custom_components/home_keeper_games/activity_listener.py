@@ -38,6 +38,37 @@ _LOGGER = logging.getLogger(__name__)
 ORIGIN = "activity"
 
 
+async def async_add_game(hass: HomeAssistant, title: str, platform: str) -> str:
+    """Add a game that a console plays, and return its id.
+
+    With IGDB when it can, else with the title only. A new game gets a digital
+    copy on *platform*. The PSN sync uses it too.
+    """
+    try:
+        reply = await _call(
+            hass, "add_game", {"title": title, "lookup": True, "platform": platform}
+        )
+    except HomeAssistantError:
+        reply = await _call(hass, "add_game", {"title": title, "needs_details": True})
+    game = reply["game"]
+    if not reply.get("existing"):
+        await _call(
+            hass,
+            "add_copy",
+            {"game_id": game["id"], "platform": platform, "format": "digital"},
+        )
+    return str(game["id"])
+
+
+async def _call(
+    hass: HomeAssistant, service: str, data: dict[str, Any]
+) -> dict[str, Any]:
+    reply = await hass.services.async_call(
+        DOMAIN, service, data, blocking=True, return_response=True
+    )
+    return dict(reply or {})
+
+
 class _Track:
     """The open session of 1 console, in memory."""
 
@@ -182,7 +213,9 @@ class ActivityListener:
         try:
             game_id = activity.match_game(store.state, playing, c["source"])
             if game_id is None:
-                game_id = await self._add_game(playing["title"], c["platform"])
+                game_id = await async_add_game(
+                    self._hass, playing["title"], c["platform"]
+                )
             session = await store.start_session(
                 game_id=game_id,
                 person_id=c["person_id"],
@@ -201,27 +234,3 @@ class ActivityListener:
             "title": playing["title"],
         }
         track.restored = False
-
-    async def _add_game(self, title: str, platform: str) -> str:
-        """Add the game with IGDB if it can, else with the title only."""
-        try:
-            reply = await self._call(
-                "add_game", {"title": title, "lookup": True, "platform": platform}
-            )
-        except HomeAssistantError:
-            reply = await self._call(
-                "add_game", {"title": title, "needs_details": True}
-            )
-        game = reply["game"]
-        if not reply.get("existing"):
-            await self._call(
-                "add_copy",
-                {"game_id": game["id"], "platform": platform, "format": "digital"},
-            )
-        return str(game["id"])
-
-    async def _call(self, service: str, data: dict[str, Any]) -> dict[str, Any]:
-        reply = await self._hass.services.async_call(
-            DOMAIN, service, data, blocking=True, return_response=True
-        )
-        return dict(reply or {})

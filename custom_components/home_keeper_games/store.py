@@ -20,7 +20,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from . import events, models
+from . import events, models, psn
 from .const import (
     EVENT_COPY_ADDED,
     EVENT_COPY_MOVED,
@@ -40,6 +40,7 @@ from .const import (
     EVENT_PERSON_SETTINGS_UPDATED,
     EVENT_PROGRESS_CHANGED,
     EVENT_PROGRESS_UPDATED,
+    EVENT_PSN_SYNCED,
     EVENT_ROOM_ADDED,
     EVENT_ROOM_REMOVED,
     EVENT_ROOM_UPDATED,
@@ -449,6 +450,8 @@ class LibraryStore:
             s["id"] for s in self.state["sessions"].values() if s["game_id"] == game_id
         ]:
             del self.state["sessions"][session_id]
+        # The PSN sync skips the title of a deleted game, so it does not come back.
+        psn.forget_game(self.state["psn"], game_id)
         self._orphan_item(game.get("wishlist"))
         del self.state["games"][game_id]
         fired.append((EVENT_GAME_REMOVED, events.game_event_data(game, origin)))
@@ -800,6 +803,54 @@ class LibraryStore:
         return session
 
     # ── Loans ────────────────────────────────────────────────────────────────
+
+    # ── PSN sync ─────────────────────────────────────────────────────────────
+
+    async def apply_psn_sync(
+        self,
+        person_id: str,
+        rows: list[dict[str, Any]],
+        links: dict[str, Any],
+        *,
+        games_added: int,
+        origin: str | None = None,
+    ) -> None:
+        """Write the rows of a PSN sync plan and the links of the person.
+
+        Each row fires its progress event. ``psn_synced`` comes last.
+        """
+        fired: list[Event] = []
+        games = self.state["progress"].setdefault(person_id, {})
+        for item in rows:
+            game = self.state["games"].get(item["game_id"])
+            if game is None:
+                continue
+            games.setdefault(game["id"], {})[item["platform"]] = item["row"]
+            row, platform = item["row"], item["platform"]
+            if "play_status" in item["changed"]:
+                fired += self._progress_events(
+                    game, person_id, platform, row, item["previous"], origin
+                )
+            else:
+                payload = events.progress_updated_event_data(
+                    game,
+                    person_id,
+                    platform,
+                    row["play_status"],
+                    item["changed"],
+                    origin,
+                )
+                fired.append((EVENT_PROGRESS_UPDATED, payload))
+        if not games:
+            del self.state["progress"][person_id]
+        self.state["psn"][person_id] = {"synced_at": now(), "links": links}
+        fired.append(
+            (
+                EVENT_PSN_SYNCED,
+                events.psn_synced_event_data(person_id, games_added, len(rows), origin),
+            )
+        )
+        await self._commit(fired)
 
     async def add_loan(
         self, data: dict[str, Any], *, origin: str | None = None

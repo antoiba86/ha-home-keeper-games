@@ -60,6 +60,20 @@
           "person_id": "在新游戏机上玩游戏的人员。",
           "platform": "新游戏机的平台。"
         }
+      },
+      "psn": {
+        "title": "PSN 账户",
+        "description": "游戏库每 6 小时读取一次每个 PSN 账户的奖杯和游戏时间。PSN 的游戏时间会替换游戏库中的游戏时间。要获取某人的 NPSSO 令牌，请登录 playstation.com，然后在同一浏览器中打开 https://ca.account.sony.com/api/v1/ssocookie。",
+        "data": {
+          "keep": "PSN 账户",
+          "person_id": "人员",
+          "npsso": "NPSSO 令牌"
+        },
+        "data_description": {
+          "keep": "取消选择某个账户即可停止其同步并删除其令牌。",
+          "person_id": "可选。要登录的人员。再次登录的人员会获得新的令牌。",
+          "npsso": "NPSSO 令牌的 64 个字符。之后不会再显示。"
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "无法连接到 Twitch。请稍后重试。",
       "igdb_keys_incomplete": "请输入客户端 ID 和客户端密钥。",
       "console_incomplete": "请选择新游戏机的媒体播放器和人员。",
-      "console_exists": "此媒体播放器已经是一台游戏机。"
+      "console_exists": "此媒体播放器已经是一台游戏机。",
+      "psn_incomplete": "请选择人员并输入 NPSSO 令牌。",
+      "invalid_npsso": "PSN 不接受该 NPSSO 令牌。请获取新的令牌后重试。",
+      "psn_cannot_connect": "无法连接到 PSN。请稍后重试。"
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper 版本过旧",
       "description": "游戏选项卡和借阅任务需要 Home Keeper {version} 或更高版本。卡片、实体和服务现在可以使用。请更新 Home Keeper。"
+    },
+    "psn_token_invalid": {
+      "title": "{person} 的 PSN 令牌无效",
+      "description": "PSN 不接受 {person} 的 NPSSO 令牌，因此游戏库无法读取此人的奖杯和游戏时间。令牌大约 2 个月后失效。请获取新的令牌，然后打开 Home Keeper Games 的选项，在 PSN 账户步骤中让 {person} 重新登录。"
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "同步 PSN",
+      "description": "立即读取 PSN 账户的奖杯和游戏时间。PSN 的游戏时间会替换游戏库中的游戏时间。仅限管理员。",
+      "fields": {
+        "person_id": {
+          "name": "人员",
+          "description": "仅此人员的 PSN 账户。"
+        }
+      }
+    },
     "lend_game": {
       "name": "借出游戏",
       "description": "将藏本借给另一个人。",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} 已有此 IGDB 游戏。"
+    },
+    "psn_auth": {
+      "message": "PSN 不接受该 NPSSO 令牌。请在选项中重新登录。"
+    },
+    "psn_unavailable": {
+      "message": "现在无法读取 PSN。请稍后重试。"
+    },
+    "psn_account_not_found": {
+      "message": "人员 {person_id} 在选项中没有 PSN 账户。"
     }
   }
 }
