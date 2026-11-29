@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN-konton",
-        "description": "Biblioteket läser troféerna och speltiden för varje PSN-konto var 6:e timme. Speltiden från PSN ersätter speltiden i biblioteket. Du får NPSSO-token för en spelare genom att logga in på playstation.com och sedan öppna https://ca.account.sony.com/api/v1/ssocookie i samma webbläsare.",
+        "description": "Biblioteket läser troféerna och speltiden för varje PSN-konto var 6:e timme. Speltiden från PSN ersätter speltiden i biblioteket. Du får NPSSO-token för en spelare genom att logga in på playstation.com och sedan öppna {sso_url} i samma webbläsare.",
         "data": {
           "keep": "PSN-konton",
           "person_id": "Spelare",

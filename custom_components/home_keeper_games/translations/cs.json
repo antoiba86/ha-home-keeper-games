@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "Účty PSN",
-        "description": "Knihovna každých 6 hodin načte trofeje a herní čas každého účtu PSN. Herní čas z PSN nahradí herní čas v knihovně. Token NPSSO osoby získáte takto: přihlaste se na playstation.com a ve stejném prohlížeči otevřete https://ca.account.sony.com/api/v1/ssocookie.",
+        "description": "Knihovna každých 6 hodin načte trofeje a herní čas každého účtu PSN. Herní čas z PSN nahradí herní čas v knihovně. Token NPSSO osoby získáte takto: přihlaste se na playstation.com a ve stejném prohlížeči otevřete {sso_url}.",
         "data": {
           "keep": "Účty PSN",
           "person_id": "Osoba",

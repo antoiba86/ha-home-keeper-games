@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "Account PSN",
-        "description": "La libreria legge i trofei e il tempo di gioco di ogni account PSN ogni 6 ore. Il tempo di gioco di PSN sostituisce il tempo di gioco della libreria. Per ottenere il token NPSSO di una persona, accedi a playstation.com e poi apri https://ca.account.sony.com/api/v1/ssocookie nello stesso browser.",
+        "description": "La libreria legge i trofei e il tempo di gioco di ogni account PSN ogni 6 ore. Il tempo di gioco di PSN sostituisce il tempo di gioco della libreria. Per ottenere il token NPSSO di una persona, accedi a playstation.com e poi apri {sso_url} nello stesso browser.",
         "data": {
           "keep": "Account PSN",
           "person_id": "Persona",

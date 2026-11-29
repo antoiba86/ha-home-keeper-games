@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "Comptes de PSN",
-        "description": "La biblioteca llegeix els trofeus i el temps de joc de cada compte de PSN cada 6 hores. El temps de joc de PSN substitueix el temps de joc de la biblioteca. Per obtenir el testimoni NPSSO d'una persona, inicia la sessió a playstation.com i obre https://ca.account.sony.com/api/v1/ssocookie al mateix navegador.",
+        "description": "La biblioteca llegeix els trofeus i el temps de joc de cada compte de PSN cada 6 hores. El temps de joc de PSN substitueix el temps de joc de la biblioteca. Per obtenir el testimoni NPSSO d'una persona, inicia la sessió a playstation.com i obre {sso_url} al mateix navegador.",
         "data": {
           "keep": "Comptes de PSN",
           "person_id": "Persona",

@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "Cuentas de PSN",
-        "description": "La biblioteca lee los trofeos y el tiempo de juego de cada cuenta de PSN cada 6 horas. El tiempo de juego de PSN sustituye al tiempo de juego de la biblioteca. Para obtener el token NPSSO de una persona, inicia sesión en playstation.com y abre https://ca.account.sony.com/api/v1/ssocookie en el mismo navegador.",
+        "description": "La biblioteca lee los trofeos y el tiempo de juego de cada cuenta de PSN cada 6 horas. El tiempo de juego de PSN sustituye al tiempo de juego de la biblioteca. Para obtener el token NPSSO de una persona, inicia sesión en playstation.com y abre {sso_url} en el mismo navegador.",
         "data": {
           "keep": "Cuentas de PSN",
           "person_id": "Persona",

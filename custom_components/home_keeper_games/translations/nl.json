@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN-accounts",
-        "description": "De bibliotheek leest elke 6 uur de trofeeën en de speeltijd van elk PSN-account. De speeltijd van PSN vervangt de speeltijd in de bibliotheek. Voor het NPSSO-token van een persoon meld je je aan op playstation.com en open je daarna https://ca.account.sony.com/api/v1/ssocookie in dezelfde browser.",
+        "description": "De bibliotheek leest elke 6 uur de trofeeën en de speeltijd van elk PSN-account. De speeltijd van PSN vervangt de speeltijd in de bibliotheek. Voor het NPSSO-token van een persoon meld je je aan op playstation.com en open je daarna {sso_url} in dezelfde browser.",
         "data": {
           "keep": "PSN-accounts",
           "person_id": "Persoon",

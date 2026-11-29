@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "Comptes PSN",
-        "description": "La bibliothèque lit les trophées et le temps de jeu de chaque compte PSN toutes les 6 heures. Le temps de jeu de PSN remplace le temps de jeu de la bibliothèque. Pour obtenir le jeton NPSSO d'une personne, connectez-vous sur playstation.com, puis ouvrez https://ca.account.sony.com/api/v1/ssocookie dans le même navigateur.",
+        "description": "La bibliothèque lit les trophées et le temps de jeu de chaque compte PSN toutes les 6 heures. Le temps de jeu de PSN remplace le temps de jeu de la bibliothèque. Pour obtenir le jeton NPSSO d'une personne, connectez-vous sur playstation.com, puis ouvrez {sso_url} dans le même navigateur.",
         "data": {
           "keep": "Comptes PSN",
           "person_id": "Personne",

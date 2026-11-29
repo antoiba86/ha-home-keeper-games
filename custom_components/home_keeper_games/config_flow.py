@@ -64,6 +64,8 @@ from .models import LibraryError
 from .psn import clean_accounts
 
 _IGDB_KEYS = (CONF_IGDB_CLIENT_ID, CONF_IGDB_CLIENT_SECRET)
+# The page that shows the NPSSO token of the PSN account that is signed in.
+PSN_SSO_URL = "https://ca.account.sony.com/api/v1/ssocookie"
 _FLOW_ERRORS = {"invalid_igdb_auth": "invalid_igdb_auth"}
 
 
@@ -377,4 +379,5 @@ class LibraryOptionsFlow(OptionsFlow):
             step_id="psn",
             data_schema=_psn_schema(accounts, people.persons(self.hass)),
             errors=errors,
+            description_placeholders={"sso_url": PSN_SSO_URL},
         )

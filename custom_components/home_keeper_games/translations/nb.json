@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN-kontoer",
-        "description": "Biblioteket leser troféene og spilletiden for hver PSN-konto hver 6. time. Spilletiden fra PSN erstatter spilletiden i biblioteket. Du får NPSSO-tokenet til en spiller ved å logge inn på playstation.com og deretter åpne https://ca.account.sony.com/api/v1/ssocookie i den samme nettleseren.",
+        "description": "Biblioteket leser troféene og spilletiden for hver PSN-konto hver 6. time. Spilletiden fra PSN erstatter spilletiden i biblioteket. Du får NPSSO-tokenet til en spiller ved å logge inn på playstation.com og deretter åpne {sso_url} i den samme nettleseren.",
         "data": {
           "keep": "PSN-kontoer",
           "person_id": "Spiller",

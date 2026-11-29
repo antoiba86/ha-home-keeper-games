@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN accounts",
-        "description": "The library reads the trophies and the play time of each PSN account every 6 hours. The PSN play time replaces the play time in the library. To get the NPSSO token of a person, sign in at playstation.com, then open https://ca.account.sony.com/api/v1/ssocookie in the same browser.",
+        "description": "The library reads the trophies and the play time of each PSN account every 6 hours. The PSN play time replaces the play time in the library. To get the NPSSO token of a person, sign in at playstation.com, then open {sso_url} in the same browser.",
         "data": {
           "keep": "PSN accounts",
           "person_id": "Person",

@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN-tilit",
-        "description": "Kirjasto lukee jokaisen PSN-tilin trofeet ja peliajan 6 tunnin välein. PSN:n peliaika korvaa kirjaston peliajan. Saat henkilön NPSSO-tunnuksen kirjautumalla sivulle playstation.com ja avaamalla sitten osoitteen https://ca.account.sony.com/api/v1/ssocookie samassa selaimessa.",
+        "description": "Kirjasto lukee jokaisen PSN-tilin trofeet ja peliajan 6 tunnin välein. PSN:n peliaika korvaa kirjaston peliajan. Saat henkilön NPSSO-tunnuksen kirjautumalla sivulle playstation.com ja avaamalla sitten osoitteen {sso_url} samassa selaimessa.",
         "data": {
           "keep": "PSN-tilit",
           "person_id": "Henkilö",

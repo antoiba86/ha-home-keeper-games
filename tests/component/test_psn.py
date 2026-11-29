@@ -135,6 +135,9 @@ async def _psn_step(hass, entry) -> dict[str, Any]:
     result = await flows.async_configure(result["flow_id"], {"currency": "EUR"})
     result = await flows.async_configure(result["flow_id"], {})
     assert result["step_id"] == "psn"
+    assert result["description_placeholders"] == {
+        "sso_url": "https://ca.account.sony.com/api/v1/ssocookie"
+    }
     return result
 
 

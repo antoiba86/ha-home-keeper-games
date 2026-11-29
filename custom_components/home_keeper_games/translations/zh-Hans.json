@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN 账户",
-        "description": "游戏库每 6 小时读取一次每个 PSN 账户的奖杯和游戏时间。PSN 的游戏时间会替换游戏库中的游戏时间。要获取某人的 NPSSO 令牌，请登录 playstation.com，然后在同一浏览器中打开 https://ca.account.sony.com/api/v1/ssocookie。",
+        "description": "游戏库每 6 小时读取一次每个 PSN 账户的奖杯和游戏时间。PSN 的游戏时间会替换游戏库中的游戏时间。要获取某人的 NPSSO 令牌，请登录 playstation.com，然后在同一浏览器中打开 {sso_url}。",
         "data": {
           "keep": "PSN 账户",
           "person_id": "人员",

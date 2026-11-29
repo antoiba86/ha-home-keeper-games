@@ -63,7 +63,7 @@
       },
       "psn": {
         "title": "PSN-Konten",
-        "description": "Die Bibliothek liest alle 6 Stunden die Trophäen und die Spielzeit jedes PSN-Kontos. Die Spielzeit von PSN ersetzt die Spielzeit in der Bibliothek. Für das NPSSO-Token eines Spielers meldest du dich bei playstation.com an und öffnest dann https://ca.account.sony.com/api/v1/ssocookie im selben Browser.",
+        "description": "Die Bibliothek liest alle 6 Stunden die Trophäen und die Spielzeit jedes PSN-Kontos. Die Spielzeit von PSN ersetzt die Spielzeit in der Bibliothek. Für das NPSSO-Token eines Spielers meldest du dich bei playstation.com an und öffnest dann {sso_url} im selben Browser.",
         "data": {
           "keep": "PSN-Konten",
           "person_id": "Spieler",
