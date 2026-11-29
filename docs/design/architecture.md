@@ -9,7 +9,7 @@ implements:
   - custom_components/home_keeper_games/backend_i18n.py
   - custom_components/home_keeper_games/manifest.json
 related: [store-models, people-privilege, events-api, home-keeper-dependency, frontend-tab-card]
-source_hash: 7b416dc60399
+source_hash: da516c753aec
 ---
 
 # Architecture
@@ -64,7 +64,7 @@ logic. `api_surface.py` declares each surface that an integrator sees
 `async_setup` does nothing. `CONFIG_SCHEMA` is `cv.config_entry_only_config_schema`.
 
 The manifest has `lovelace` in `after_dependencies`, because the card writes a Lovelace
-resource.
+resource. Its 1 requirement is `PSNAWP`, for the PSN sync ([psn-sync](psn-sync.md)).
 
 `async_setup_entry` runs these steps in order:
 
