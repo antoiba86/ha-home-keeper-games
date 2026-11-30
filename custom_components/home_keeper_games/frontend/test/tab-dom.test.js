@@ -455,6 +455,56 @@ describe('game detail', () => {
   });
 });
 
+describe('trophies', () => {
+  // The seed has 2 PSN rows of Alex on PS5: Elden Ring (86%) and Hi-Fi Rush (38%).
+  it('shows the trophy line and marks the PSN fields of a synced row', async () => {
+    const state = fixture();
+    await mount(`/games/${gameId(state, 'Elden Ring')}`, { state });
+    expect($('.hkl-trophies').getAttribute('aria-label')).toBe('Trophies');
+    expect($('.hkl-trophies-pct').textContent).toBe('86%');
+    expect($('.hkl-trophies-bar > i').getAttribute('style')).toBe('width:86%');
+    expect($$('.hkl-grade').map((g) => g.title)).toEqual(['Platinum: 0 of 1', 'Gold: 6 of 7', 'Silver: 10 of 10', 'Bronze: 21 of 24']);
+    expect($$('.hkl-grade-dot').map((d) => d.className)).toEqual(['hkl-grade-dot platinum', 'hkl-grade-dot gold', 'hkl-grade-dot silver', 'hkl-grade-dot bronze']);
+    expect($('.hkl-grade').textContent).toBe('0/1Platinum: 0 of 1');
+    const keys = $$('.hkl-field-src').map((n) => n.closest('label').querySelector('input').dataset.key);
+    expect(keys).toEqual(['playtime_minutes', 'last_played_at']);
+    expect($('.hkl-field-src').textContent).toBe('From PSN');
+  });
+
+  it('shows only the grades that the game has', async () => {
+    const state = fixture();
+    const game = state.games.find((g) => g.title === 'Elden Ring');
+    game.progress[ALEX].ps5.trophies.defined.platinum = 0;
+    await mount(`/games/${game.id}`, { state });
+    expect($$('.hkl-grade').map((g) => g.title)).toEqual(['Gold: 6 of 7', 'Silver: 10 of 10', 'Bronze: 21 of 24']);
+  });
+
+  it('marks the PSN fields of a synced game with no trophies', async () => {
+    const state = fixture();
+    const game = state.games.find((g) => g.title === 'Outer Wilds');
+    game.progress[ALEX].pc.trophies = null;
+    await mount(`/games/${game.id}`, { state });
+    expect($('.hkl-trophies')).toBeNull();
+    expect($$('.hkl-field-src')).toHaveLength(2);
+  });
+
+  it('shows no trophies and no PSN mark on a row that a person made', async () => {
+    const state = fixture();
+    await mount(`/games/${gameId(state, 'Outer Wilds')}`, { state });
+    expect($('.hkl-trophies')).toBeNull();
+    expect($('.hkl-field-src')).toBeNull();
+  });
+
+  it('shows the trophy percent in the play log rows', async () => {
+    await mount('/playlog', { replies: { list_sessions: { sessions: [] } } });
+    const badges = $$('.hkl-trophy');
+    expect(badges.map((b) => b.textContent)).toEqual(['38%', '86%']);
+    expect(badges[0].getAttribute('aria-label')).toBe('Trophies: 38%');
+    expect(badges[0].closest('.hkl-logrow').textContent).toContain('Hi-Fi Rush');
+    expect(badges[1].closest('.hkl-logrow').textContent).toContain('Elden Ring');
+  });
+});
+
 describe('shelves, loans, wishlist and settings', () => {
   it('draws a spine for each game on a shelf', async () => {
     await mount('/shelves');

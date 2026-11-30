@@ -201,6 +201,13 @@ test('record the Library walkthrough', async ({ browser }) => {
     await expect(log.locator('.hkl-session')).toHaveCount(3);
     await beat(page, 2);
 
+    // 6b. The PSN trophies and play time of a PS5 game.
+    const elden = await gameByTitle('Elden Ring');
+    const detail = await openTab(page, `/games/${elden.id}`);
+    await detail.locator('.hkl-trophies').scrollIntoViewIfNeeded();
+    await expect(detail.locator('.hkl-trophies')).toContainText('86%');
+    await beat(page, 3);
+
     // 7. The card on a dashboard.
     await openCard(page);
     await beat(page, 3);

@@ -1,6 +1,6 @@
 // The Games view (grid and rows) and the Game detail view.
 
-import { formatDate, formatMoney, t, tn } from './i18n';
+import { formatDate, formatMoney, formatPercent, t, tn } from './i18n';
 import { markdownBlock } from './markdown';
 import {
   button,
@@ -16,7 +16,7 @@ import {
   statusPill,
 } from './markup';
 import type { ViewCtx } from './tab-types';
-import type { Game, Copy, Loan, Platform } from './types';
+import type { Game, Copy, Loan, Platform, Trophies } from './types';
 import {
   allGenres,
   copyPlatforms,
@@ -27,6 +27,7 @@ import {
   dueState,
   escapeHTML,
   filterGames,
+  fromPsn,
   hasFilters,
   locationLabel,
   PLATFORMS,
@@ -38,6 +39,7 @@ import {
   shelfPath,
   shortLocation,
   SORT_KEYS,
+  TROPHY_GRADES,
   STATUS_FILTERS,
   statusCounts,
   statusOf,
@@ -264,9 +266,29 @@ export function progressTarget(ctx: ViewCtx, game: Game): { pid: string | null; 
   return { pid, platform: wanted ?? chips[0] ?? defaultPlatform(copies), chips };
 }
 
-function field(label: string, key: string, type: 'number' | 'date', value: unknown): string {
+function field(label: string, key: string, type: 'number' | 'date', value: unknown, psn = false): string {
   const num = type === 'number' ? ' min="0" inputmode="numeric"' : '';
-  return `<label class="hkl-field small">${escapeHTML(label)}<input type="${type}"${num} data-chg="progress-field" data-key="${key}" data-k="r-${key}" value="${escapeHTML(value ?? '')}" /></label>`;
+  const note = psn ? `<span class="hkl-field-src">${escapeHTML(t('game.from_psn'))}</span>` : '';
+  return `<label class="hkl-field small">${escapeHTML(label)}<input type="${type}"${num} data-chg="progress-field" data-key="${key}" data-k="r-${key}" value="${escapeHTML(value ?? '')}" />${note}</label>`;
+}
+
+/** The trophy line of a PSN row: the cup, the percent, a bar and each grade that the game has. */
+function trophyLine(trophies: Trophies | null | undefined): string {
+  if (!trophies) return '';
+  const pct = formatPercent(trophies.progress);
+  const grades = TROPHY_GRADES.filter((g) => trophies.defined[g] > 0)
+    .map((g) => {
+      const earned = trophies.earned[g];
+      const defined = trophies.defined[g];
+      const label = t('game.trophy_grade', { grade: t(`trophy.${g}`), earned, defined });
+      return `<span class="hkl-grade" title="${escapeHTML(label)}"><i class="hkl-grade-dot ${g}" aria-hidden="true"></i><span aria-hidden="true">${earned}/${defined}</span><span class="hkl-sr">${escapeHTML(label)}</span></span>`;
+    })
+    .join('');
+  return `<div class="hkl-trophies" role="group" aria-label="${escapeHTML(t('game.trophies'))}">
+      <span class="hkl-trophies-pct">${ICONS.trophy}${escapeHTML(pct)}</span>
+      <span class="hkl-trophies-bar" aria-hidden="true"><i style="width:${trophies.progress}%"></i></span>
+      <span class="hkl-grades">${grades}</span>
+    </div>`;
 }
 
 function progressSection(ctx: ViewCtx, game: Game): string {
@@ -306,11 +328,12 @@ function progressSection(ctx: ViewCtx, game: Game): string {
   const pick = ctx.lib.people.length > 1
     ? `<label class="hkl-inline">${escapeHTML(t('common.person'))} <select data-chg="progress-person" data-k="rp">${options(ctx.lib.people.map((p) => [p.id, p.name]), pid)}</select></label>`
     : `<span class="hkl-muted">${escapeHTML(t('common.person'))} ${escapeHTML(ctx.idx.person.get(pid ?? '')?.name ?? '')}</span>`;
+  const psn = fromPsn(row);
   const fields = [
-    field(t('game.playtime'), 'playtime_minutes', 'number', row?.playtime_minutes),
+    field(t('game.playtime'), 'playtime_minutes', 'number', row?.playtime_minutes, psn),
     field(t('game.started'), 'started_at', 'date', row?.started_at),
     field(t('game.completed_at'), 'completed_at', 'date', row?.completed_at),
-    field(t('game.last_played'), 'last_played_at', 'date', row?.last_played_at),
+    field(t('game.last_played'), 'last_played_at', 'date', row?.last_played_at, psn),
     field(t('game.completions'), 'completion_count', 'number', row?.completion_count ?? 0),
   ].join('');
   const clear = row ? button(escapeHTML(t('game.remove_platform')), 'progress-clear', 'text', 'data-k="progress-clear"') : '';
@@ -322,6 +345,7 @@ function progressSection(ctx: ViewCtx, game: Game): string {
       ${stars(row?.rating ?? null)}
       ${facts.length ? `<span class="hkl-muted">${escapeHTML(facts.join(' · '))}</span>` : ''}
     </div>
+    ${trophyLine(row?.trophies)}
     <div class="hkl-fields">${fields}</div>
     ${clear}
     ${household ? `<span class="hkl-eyebrow">${escapeHTML(t('game.household'))}</span><div class="hkl-household">${household}</div>` : ''}

@@ -23,19 +23,20 @@ const IDENTICAL = new Set(['card.name', 'copy.steelbook', 'wishlist.list_for', '
 // words in the languages listed.
 // Danish uses "Note" and the verb "Scan". German and Dutch use "Barcode".
 // "Manual" (es, ca, pt-BR) and "session" (ca, fr, da, sv) are the native words.
+// The trophy grades "Bronze" (ca, da, de, fr, pt-BR), "Gold" (de) and "Silver" (sv) are too.
 const COGNATES = {
-  'pt-BR': ['format.kind_digital', 'playlog.source_manual'],
+  'pt-BR': ['format.kind_digital', 'playlog.source_manual', 'trophy.bronze'],
   es: ['format.kind_digital', 'playlog.source_manual'],
-  ca: ['copy.format', 'format.kind_digital', 'playlog.source_manual', 'playlog.sessions.other'],
+  ca: ['copy.format', 'format.kind_digital', 'playlog.source_manual', 'playlog.sessions.other', 'trophy.bronze'],
   cs: ['copy.region', 'settings.export'],
-  da: ['action.scan', 'common.person', 'common.version', 'copy.format', 'copy.note', 'copy.platform', 'copy.region', 'filter.genre', 'filter.status_label', 'format.kind_digital', 'game.franchise', 'game.platform', 'scan.scan_shelf', 'sort.franchise', 'playlog.sessions.one'],
-  de: ['common.optional', 'common.person', 'common.version', 'copy.edition', 'copy.format', 'copy.region', 'dialog.name', 'filter.genre', 'filter.status_label', 'format.kind_digital', 'game.barcode', 'game.barcode_label', 'game.franchise', 'game.genres', 'scan.barcode', 'settings.export', 'sort.franchise'],
-  fr: ['common.version', 'copy.format', 'editor.sections', 'filter.genre', 'game.franchise', 'game.genres', 'sort.franchise', 'playlog.sessions.one', 'playlog.sessions.other'],
+  da: ['action.scan', 'common.person', 'common.version', 'copy.format', 'copy.note', 'copy.platform', 'copy.region', 'filter.genre', 'filter.status_label', 'format.kind_digital', 'game.franchise', 'game.platform', 'scan.scan_shelf', 'sort.franchise', 'playlog.sessions.one', 'trophy.bronze'],
+  de: ['common.optional', 'common.person', 'common.version', 'copy.edition', 'copy.format', 'copy.region', 'dialog.name', 'filter.genre', 'filter.status_label', 'format.kind_digital', 'game.barcode', 'game.barcode_label', 'game.franchise', 'game.genres', 'scan.barcode', 'settings.export', 'sort.franchise', 'trophy.gold', 'trophy.bronze'],
+  fr: ['common.version', 'copy.format', 'editor.sections', 'filter.genre', 'game.franchise', 'game.genres', 'sort.franchise', 'playlog.sessions.one', 'playlog.sessions.other', 'trophy.bronze'],
   it: ['dialog.area', 'game.franchise', 'shelves.area', 'sort.franchise'],
   nb: ['common.person', 'copy.format', 'copy.region', 'filter.status_label', 'format.kind_digital', 'game.franchise', 'sort.franchise'],
   nl: ['copy.platform', 'filter.genre', 'filter.status_label', 'game.barcode', 'game.barcode_label', 'game.franchise', 'game.genres', 'game.platform', 'scan.barcode', 'sort.franchise'],
   pl: ['copy.format', 'copy.region'],
-  sv: ['common.person', 'common.version', 'copy.format', 'copy.region', 'filter.genre', 'filter.status_label', 'format.kind_digital', 'game.franchise', 'settings.export', 'sort.franchise', 'playlog.sessions.one'],
+  sv: ['common.person', 'common.version', 'copy.format', 'copy.region', 'filter.genre', 'filter.status_label', 'format.kind_digital', 'game.franchise', 'settings.export', 'sort.franchise', 'playlog.sessions.one', 'trophy.silver'],
 };
 
 const tokens = (s) => [...new Set(String(s).match(/\{\w+\}/g) ?? [])].sort();

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { formatAgo, formatDate, formatMoney, formatNumber, formatTime, getLanguage, setLanguage, t, tn } from '../src/i18n.ts';
+import { formatAgo, formatDate, formatMoney, formatNumber, formatPercent, formatTime, getLanguage, setLanguage, t, tn } from '../src/i18n.ts';
 import { DEFAULT_LOCALE, LOCALES } from '../src/locales/index.ts';
 
 // Behaviour of the i18n module. The translation gates (parity, leaks, key usage)
@@ -129,6 +129,14 @@ describe('formatters', () => {
     expect(formatAgo(3)).toBe('3 days ago');
     setLanguage('de');
     expect(formatNumber(3890)).toBe('3.890');
+  });
+  it('formats a whole percent from 0 to 100', () => {
+    expect(formatPercent(72)).toBe('72%');
+    expect(formatPercent(0)).toBe('0%');
+    expect(formatPercent(100)).toBe('100%');
+    expect(formatPercent(33.6)).toBe('34%');
+    setLanguage('fr');
+    expect(formatPercent(72)).toBe('72\u00a0%');
   });
 });
 

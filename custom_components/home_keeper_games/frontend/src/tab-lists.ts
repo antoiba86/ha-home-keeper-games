@@ -1,7 +1,7 @@
 // The Loans, Wishlist and Settings views.
 
 import { formatDate, formatTime, t, tn } from './i18n';
-import { button, cover, navBar, options, personDot, statusLabel, taskLinkHtml } from './markup';
+import { button, cover, navBar, options, personDot, statusLabel, taskLinkHtml, trophyBadge } from './markup';
 import { navCounts } from './tab-games';
 import type { ViewCtx } from './tab-types';
 import type { Game, Loan, Session } from './types';
@@ -145,7 +145,7 @@ function playLogRow(ctx: ViewCtx, row: PlayLogRow): string {
   return `<div class="hkl-logrow${open ? ' open' : ''}">
     <button class="hkl-logrow-head" data-act="playlog-toggle" data-id="${key}" data-k="pl-${key}" aria-expanded="${open}">
       ${cover(row.game, 'thumb')}
-      <span class="hkl-row-main"><span class="hkl-row-title">${escapeHTML(row.game.title)}</span><span class="hkl-row-sub">${escapeHTML(row.status ? statusLabel(row.status) : '')}</span></span>
+      <span class="hkl-row-main"><span class="hkl-row-title">${escapeHTML(row.game.title)}</span><span class="hkl-row-sub">${escapeHTML(row.status ? statusLabel(row.status) : '')}${trophyBadge(row.trophies)}</span></span>
       <span><span class="hkl-pill">${escapeHTML(platformLabel(row.platform))}</span></span>
       <span class="hkl-log-time">${escapeHTML(formatPlaytime(row.minutes))}</span>
       <span class="hkl-muted">${escapeHTML(tn('playlog.sessions', count))}</span>

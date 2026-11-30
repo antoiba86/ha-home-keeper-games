@@ -21,6 +21,8 @@ import type {
   ScanResult,
   Session,
   Shelf,
+  Trophies,
+  TrophyGrade,
 } from './types';
 
 // ── Text ─────────────────────────────────────────────────────────────────────
@@ -426,6 +428,8 @@ export interface PlayLogRow {
   minutes: number;
   last: string | null;
   status: PlayStatus | null;
+  /** The PSN trophies of the progress row, or null. */
+  trophies: Trophies | null;
   /** The newest first. */
   sessions: Session[];
 }
@@ -450,6 +454,7 @@ export function playLog(games: Game[], personId: string | null | undefined, sess
         minutes: progress?.playtime_minutes ?? 0,
         last: progress?.last_played_at ?? null,
         status: progress?.play_status ?? null,
+        trophies: progress?.trophies ?? null,
         sessions: [],
       };
       rows.set(key, row);
@@ -481,6 +486,14 @@ export function playLog(games: Game[], personId: string | null | undefined, sess
 export function progressOf(game: Game, personId: string | null | undefined, platform: string | null | undefined): ProgressRow | null {
   if (!personId || !platform) return null;
   return game.progress?.[personId]?.[platform as Platform] ?? null;
+}
+
+/** The trophy grades, the highest first. */
+export const TROPHY_GRADES: readonly TrophyGrade[] = ['platinum', 'gold', 'silver', 'bronze'];
+
+/** True when the PSN sync wrote *row*: it sets the play time and the last played date. */
+export function fromPsn(row: ProgressRow | null | undefined): boolean {
+  return row?.trophies !== undefined;
 }
 
 /** The status that sums up the rows of *personId* for *game*: playing, then completed, backlog, abandoned. */

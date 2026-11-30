@@ -26,6 +26,10 @@ export const TOKENS = `
   --hkl-ring-completed: #43a047;
   --hkl-ring-playing: #fb8c00;
   --hkl-star: #f9a825;
+  --hkl-trophy-platinum: #6f9cc4;
+  --hkl-trophy-gold: #d4a017;
+  --hkl-trophy-silver: #9aa3ab;
+  --hkl-trophy-bronze: #b5764a;
   --hkl-wood: color-mix(in srgb, #8d6e63 70%, var(--hkl-surface));
   --hkl-radius: 12px;
   --hkl-font: var(--ha-font-family-body, Roboto, 'Noto Sans', sans-serif);
@@ -193,6 +197,20 @@ button { font: inherit; color: inherit; }
 .hkl-star svg { fill: none; stroke: var(--hkl-muted); stroke-width: 1.5; }
 .hkl-star.on svg { fill: var(--hkl-star); stroke: var(--hkl-star); }
 .hkl-fields { display: flex; flex-wrap: wrap; gap: 12px; }
+.hkl-field-src { font-size: 11px; color: var(--hkl-tonal-ink); }
+.hkl-trophies { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hkl-trophies-pct { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hkl-trophies-pct svg, .hkl-trophy svg { color: var(--hkl-trophy-gold); }
+.hkl-trophies-bar { flex: 1 1 120px; max-width: 280px; height: 8px; border-radius: 4px; background: var(--hkl-chip); overflow: hidden; }
+.hkl-trophies-bar > i { display: block; height: 100%; background: var(--hkl-primary); }
+.hkl-grades { display: flex; flex-wrap: wrap; gap: 6px; }
+.hkl-grade { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 12px; background: var(--hkl-chip); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hkl-grade-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hkl-grade-dot.platinum { background: var(--hkl-trophy-platinum); }
+.hkl-grade-dot.gold { background: var(--hkl-trophy-gold); }
+.hkl-grade-dot.silver { background: var(--hkl-trophy-silver); }
+.hkl-grade-dot.bronze { background: var(--hkl-trophy-bronze); }
+.hkl-trophy { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-variant-numeric: tabular-nums; }
 .hkl-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--hkl-muted); flex: 1 1 180px; min-width: 0; }
 .hkl-field.small { flex: 0 1 140px; }
 .hkl-field.wide { flex: 1 1 100%; }

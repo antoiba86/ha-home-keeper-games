@@ -1,8 +1,8 @@
 // Markup helpers that the tab views share. Each helper returns an HTML string
 // and escapes every user value.
 
-import { t } from './i18n';
-import type { Game, Lib, Person, PlayStatus } from './types';
+import { formatPercent, t } from './i18n';
+import type { Game, Lib, Person, PlayStatus, Trophies } from './types';
 import type { LibraryApi } from './api';
 import { COVER_SIGN_SECONDS, coverColors, CoverUrls, escapeHTML, FORMATS, initials, PLATFORMS, platformLabel, type TabRoute } from './utils';
 
@@ -13,6 +13,7 @@ const svg = (d: string, size = 18) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
 export const ICONS = {
+  trophy: svg('<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/>', 14),
   scan: svg('<path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/>'),
   search: svg('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>'),
   grid: svg('<rect x="4" y="4" width="6" height="7"/><rect x="14" y="4" width="6" height="7"/><rect x="4" y="14" width="6" height="7"/><rect x="14" y="14" width="6" height="7"/>', 16),
@@ -156,4 +157,11 @@ export function navBar(route: TabRoute, counts: { loans: number; wishlist: numbe
 /** A button. `weight` is primary, tonal or text. */
 export function button(label: string, act: string, weight: 'primary' | 'tonal' | 'text' | 'outline' | 'danger' = 'tonal', attrs = ''): string {
   return `<button class="hkl-btn ${weight}" data-act="${act}" ${attrs}>${label}</button>`;
+}
+
+/** The cup and the trophy percent, for the meta line of a row. Empty with no trophies. */
+export function trophyBadge(trophies: Trophies | null | undefined): string {
+  if (!trophies) return '';
+  const label = t('game.trophies_pct', { pct: formatPercent(trophies.progress) });
+  return `<span class="hkl-trophy" role="img" title="${escapeHTML(label)}" aria-label="${escapeHTML(label)}">${ICONS.trophy}${escapeHTML(formatPercent(trophies.progress))}</span>`;
 }
