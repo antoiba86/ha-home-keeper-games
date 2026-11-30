@@ -167,6 +167,8 @@ async def test_options_add_keep_and_remove_a_console(hass, setup_entry) -> None:
     result = await flows.async_configure(
         result["flow_id"], {"entity_id": PS5, "person_id": BOB, "platform": "ps4"}
     )
+    assert result["step_id"] == "psn"
+    result = await flows.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert setup_entry.options[CONF_CURRENCY] == "EUR"
     assert setup_entry.options[CONF_CONSOLES] == [
@@ -179,5 +181,6 @@ async def test_options_add_keep_and_remove_a_console(hass, setup_entry) -> None:
     )
     assert result["errors"] == {"base": "console_exists"}
     result = await flows.async_configure(result["flow_id"], {"keep": []})
+    result = await flows.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert setup_entry.options[CONF_CONSOLES] == []

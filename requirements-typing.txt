@@ -12,3 +12,6 @@ mypy
 # Home Assistant itself. Strict typing against the real Home Assistant API is a
 # Platinum quality-scale practice.
 homeassistant
+# The PSN sync calls it (psn_client.py). It ships its types (py.typed). Keep the
+# range of manifest.json.
+PSNAWP>=3.0.0,<4

@@ -56,6 +56,7 @@ Names follow `home_keeper_games_<noun>_<verb>`.
 | `home_keeper_games_data_imported` | The library section of a Home Keeper import is written. |
 | `home_keeper_games_person_settings_updated` | The library settings of a person change. |
 | `home_keeper_games_settings_updated` | The options of the library change, such as the currency. |
+| `home_keeper_games_psn_synced` | A PSN sync of a person is written. |
 
 ## Payloads
 
@@ -105,6 +106,9 @@ The other keys of each event are in the generated API reference and in
 - `settings_updated` has `changed_fields`, `currency` and `origin`. The
   `set_settings` service and the options flow fire it. `changed_fields` names
   `currency`.
+- `psn_synced` has `person_id`, `games_added`, `rows_updated` and `origin`
+  (`psn`), and no PSN account data. Each progress row that the sync changes fires its
+  own `progress_changed` or `progress_updated` event first.
 
 ## Rules
 

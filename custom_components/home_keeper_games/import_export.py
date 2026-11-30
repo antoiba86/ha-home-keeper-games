@@ -94,6 +94,11 @@ EXCLUDED_KEYS: dict[str, tuple[tuple[str, str], ...]] = {
             "the play sessions are not in format 1 of the export yet (IDEAS.md); "
             "the play time of each progress row is",
         ),
+        (
+            "psn",
+            "the links of the PSN titles of each person; the next PSN sync makes "
+            "them again",
+        ),
     ),
     "loans": (
         (

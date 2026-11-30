@@ -289,6 +289,7 @@ def _built() -> dict[str, dict[str, Any]]:
         const.EVENT_SETTINGS_UPDATED: events.settings_event_data(
             ["currency"], "EUR", None
         ),
+        const.EVENT_PSN_SYNCED: events.psn_synced_event_data("p1", 2, 5, None),
         const.EVENT_WISHLIST_ADDED: events.wishlist_event_data(_GAME, entry, None),
         const.EVENT_WISHLIST_REMOVED: events.wishlist_event_data(_GAME, entry, None),
         const.EVENT_IMPORT_COMPLETED: events.import_completed_event_data(

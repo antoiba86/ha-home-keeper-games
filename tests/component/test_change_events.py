@@ -127,6 +127,7 @@ async def test_settings_updated(hass, setup_entry, call) -> None:
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], {"currency": "GBP"}
     )
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {})
     await hass.config_entries.options.async_configure(result["flow_id"], {})
     await hass.async_block_till_done()
     assert [e.data["currency"] for e in updated] == ["USD", "GBP"]

@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/store.py
   - custom_components/home_keeper_games/models.py
 related: [architecture, events-api, people-privilege, csv-import-export]
-source_hash: c8c271197022
+source_hash: 30714f1a074a
 ---
 
 # Store and models
@@ -43,10 +43,11 @@ only code that changes the document.
 | `shelves` | `{id: shelf}` | `unit_id`, `name`, `order` |
 | `games` | `{id: game}` | `models.GAME_FIELDS`, `cover`, `wishlist`, time stamps |
 | `copies` | `{id: copy}` | `game_id` and `models.COPY_FIELDS` |
-| `progress` | `{person_id: {game_id: {platform: row}}}` | `models.PROGRESS_FIELDS`, `updated_at` |
+| `progress` | `{person_id: {game_id: {platform: row}}}` | `models.PROGRESS_FIELDS`, `trophies`, `updated_at` |
 | `loans` | `{id: loan}` | `direction`, `game_id`, `copy_id`, `party`, dates, `hk_task_id` |
 | `people` | `{person_id: settings}` | `models.PERSON_FIELDS` |
 | `sessions` | `{id: session}` | `person_id`, `game_id`, `platform`, `source`, `started_at`, `ended_at`, `date`, `minutes` |
+| `psn` | `{person_id: record}` | `synced_at`, `links` of the PSN titles ([psn-sync](psn-sync.md)) |
 | `todo_orphans` | `[{entity_id, uid}]` | To-do items that the wishlist sync must remove |
 
 `models.normalize_state` runs on every load and in the storage migration hook. It gives
@@ -93,7 +94,8 @@ listener. A listener that fails is logged and the others still run. The listener
   fail to delete with a localized error, unless `force: true`. With `force`, each child
   is removed and each copy moves to no shelf.
 - **Game delete.** Deleting a game deletes its copies, progress rows, loans and play
-  sessions, and the cover file. Its wishlist to-do item goes to `todo_orphans`.
+  sessions, and the cover file. Its wishlist to-do item goes to `todo_orphans`, and each
+  PSN link to it gets `game_id: null`, so the PSN sync does not add it again.
 - **Progress.** A person has 1 row for each platform of a game. `set_progress` with
   `play_status: none` removes the row. With no `platform`, the store uses the platform of
   the copies if they have only 1, else it refuses with `platform_required`. `completed`
@@ -106,6 +108,9 @@ listener. A listener that fails is logged and the others still run. The listener
   sessions; `list_sessions` reads them, the newest first.
   `start_session` and `end_session` open and close a session of a console listener
   ([console-activity](console-activity.md)). An open session has `minutes: null`.
+- **PSN sync.** `apply_psn_sync` writes the rows of a PSN pass and the `psn` record of the
+  person. Only it sets `trophies`. The PSN values replace the play time and the last
+  played date of a row ([psn-sync](psn-sync.md)).
 - **Loans.** A copy has at most 1 open loan. A lent copy keeps its shelf.
 - **Overdue.** `fire_overdue` marks each loan that passed its due date with
   `overdue_fired`, so `loan_overdue` fires once for each due date.

@@ -42,7 +42,7 @@ PLATFORMS = ["sensor", "todo"]
 
 # PANEL_VERSION is the same string as the manifest version. release.yml checks it,
 # and rollup.config.mjs reads it.
-PANEL_VERSION = "0.5.0b13"
+PANEL_VERSION = "0.5.0b14"
 
 # The built bundles are in frontend/dist/ and Home Assistant serves them here.
 STATIC_URL = "/home_keeper_games_static"
@@ -81,6 +81,14 @@ CONF_IGDB_CLIENT_SECRET = "igdb_client_secret"
 # The consoles that the activity listener watches: a list of
 # ``{entity_id, person_id, platform, source}`` in the options.
 CONF_CONSOLES = "consoles"
+# The PSN sign-in of each person: ``{person_id: npsso}`` in the entry data, never
+# in the options, so no service, event, reply or diagnostics has it. The options
+# have the online ID of each account, ``[{person_id, online_id}]``, for the form.
+CONF_PSN_NPSSO = "psn_npsso"
+CONF_PSN_ACCOUNTS = "psn_accounts"
+# The repair issue of a PSN token that PSN does not accept. The issue id adds
+# ``_<person_id>``.
+ISSUE_PSN_TOKEN_INVALID = "psn_token_invalid"
 IGDB_API_URL = "https://api.igdb.com/v4"
 IGDB_TOKEN_URL = "https://id.twitch.tv/oauth2/token"
 IGDB_IMAGES_URL = "https://images.igdb.com/igdb/image/upload"
@@ -105,6 +113,8 @@ MAX_IMPORT_ROW_RESULTS = 200
 
 # The overdue loan check interval.
 OVERDUE_CHECK_INTERVAL_S = 60 * 60
+# The PSN sync interval: trophies and play time of each PSN account.
+PSN_SYNC_INTERVAL_S = 6 * 60 * 60
 
 # The number of titles that the "Playing now" sensor lists.
 PLAYING_NOW_MAX_TITLES = 10
@@ -137,6 +147,7 @@ EVENT_GAME_COMPLETED = f"{DOMAIN}_game_completed"
 EVENT_SESSION_STARTED = f"{DOMAIN}_session_started"
 EVENT_SESSION_LOGGED = f"{DOMAIN}_session_logged"
 EVENT_SESSION_DELETED = f"{DOMAIN}_session_deleted"
+EVENT_PSN_SYNCED = f"{DOMAIN}_psn_synced"
 EVENT_LOAN_STARTED = f"{DOMAIN}_loan_started"
 EVENT_LOAN_RETURNED = f"{DOMAIN}_loan_returned"
 EVENT_LOAN_OVERDUE = f"{DOMAIN}_loan_overdue"

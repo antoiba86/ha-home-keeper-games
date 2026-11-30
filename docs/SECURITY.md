@@ -48,8 +48,10 @@ no user, as Home Assistant does. An automation makes that kind of call.
 | `set_settings`, `import_csv`, `export_csv` | Admin |
 | `export_data`, `import_data` | Admin |
 | `set_progress` | Open, for the caller's own person. An admin can name any person. |
+| `log_session`, `delete_session` | Open, for the caller's own person. An admin can name any person. |
+| `sync_psn` | Admin. It uses the stored PSN tokens and changes the progress of many people. |
 | `set_person_settings` | Open, for the caller's own person, with no `wishlist_todo`. An admin can set each field of any person. |
-| `list_games`, `get_game`, `list_locations`, `list_loans`, `list_people` | Open, projected |
+| `list_games`, `get_game`, `list_locations`, `list_loans`, `list_people`, `list_sessions` | Open, projected |
 
 `wishlist_todo` is admin-only because it sends game titles to a to-do list. Import and
 export are admin-only because they read or write the whole library.
@@ -95,11 +97,16 @@ projection:
 
 The game records, the shared notes and the covers are open to every user. Only an admin
 can download the diagnostics. The download redacts the loan
-parties, the notes and `acquired_from`.
+parties, the notes, `acquired_from` and the PSN online IDs.
 
 The IGDB keys come in only through the config flow and the options flow. They are in the
 config entry data. No service field, event, reply, log line or diagnostics download has
 the secret. The client sends the secret only in the body of the Twitch token request.
+
+The PSN token (NPSSO) of each person comes in only through the options flow. It is in the
+config entry data. No service field, event, reply, log line or diagnostics download has
+it. Only `psn_client.py` uses it, to sign in to PSN. The trophies and the PSN play time
+are part of the progress, so `share_progress` covers them.
 
 ## Entities
 

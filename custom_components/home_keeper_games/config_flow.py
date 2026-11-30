@@ -4,14 +4,20 @@ The integration has 1 config entry. The flow first checks Home Keeper. If Home
 Keeper is not installed, not set up or too old, the flow stops with the reason
 and a link. The settings are the currency of the prices and values of the copies,
 with the currency of Home Assistant as default, and the optional IGDB keys.
-The options flow has the same fields, then a second step for the consoles of the
-activity listener: keep or remove the consoles, and add 1. It merges its input
-into the stored options, so a key that the form does not show stays.
+The options flow has the same fields, then a step for the consoles of the
+activity listener (keep or remove the consoles, and add 1), then a step for the
+PSN accounts of the PSN sync (keep or remove the accounts, and sign in 1 person).
+It merges its input into the stored options, so a key that the form does not
+show stays.
 
 The IGDB keys are a Twitch client ID and client secret. The flow gets a token with
 them before it saves them, in the entry data. The secret field never shows the
 stored secret: an empty secret with the same client ID keeps it, and an empty
 client ID removes both keys.
+
+The PSN sign-in of a person is an NPSSO token. The flow signs in with it before
+it saves it, in the entry data. The options keep only the online ID. A person who
+signs in again gets the new token in place of the old one.
 """
 
 from __future__ import annotations
@@ -39,13 +45,15 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from . import people
+from . import people, psn_client
 from .activity import CONSOLE_PLATFORMS, clean_consoles
 from .const import (
     CONF_CONSOLES,
     CONF_CURRENCY,
     CONF_IGDB_CLIENT_ID,
     CONF_IGDB_CLIENT_SECRET,
+    CONF_PSN_ACCOUNTS,
+    CONF_PSN_NPSSO,
     DEFAULT_CURRENCY,
     DOMAIN,
     NAME,
@@ -53,8 +61,11 @@ from .const import (
 from .home_keeper import async_check, placeholders
 from .igdb import IgdbClient, igdb_urls
 from .models import LibraryError
+from .psn import clean_accounts
 
 _IGDB_KEYS = (CONF_IGDB_CLIENT_ID, CONF_IGDB_CLIENT_SECRET)
+# The page that shows the NPSSO token of the PSN account that is signed in.
+PSN_SSO_URL = "https://ca.account.sony.com/api/v1/ssocookie"
 _FLOW_ERRORS = {"invalid_igdb_auth": "invalid_igdb_auth"}
 
 
@@ -221,8 +232,72 @@ def consoles_from_input(
     return clean_consoles([*out, new]), None
 
 
+def _psn_schema(
+    accounts: list[dict[str, str]], persons: list[dict[str, Any]]
+) -> vol.Schema:
+    names = {p["person_id"]: str(p["name"]) for p in persons}
+    fields: dict[Any, Any] = {}
+    if accounts:
+        keep = [
+            SelectOptionDict(
+                value=a["person_id"],
+                label=" · ".join(
+                    (names.get(a["person_id"], a["person_id"]), a["online_id"])
+                ),
+            )
+            for a in accounts
+        ]
+        fields[vol.Optional("keep", default=[a["person_id"] for a in accounts])] = (
+            SelectSelector(SelectSelectorConfig(options=keep, multiple=True))
+        )
+    fields[vol.Optional("person_id")] = SelectSelector(
+        SelectSelectorConfig(
+            options=[
+                SelectOptionDict(value=p["person_id"], label=str(p["name"]))
+                for p in persons
+            ]
+        )
+    )
+    fields[vol.Optional("npsso")] = TextSelector(
+        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+    )
+    return vol.Schema(fields)
+
+
+async def async_psn_from_input(
+    hass: HomeAssistant,
+    accounts: list[dict[str, str]],
+    tokens: Mapping[str, str],
+    user_input: dict[str, Any],
+) -> tuple[list[dict[str, str]], dict[str, str], str | None]:
+    """The accounts and the tokens after the form, and an error key or None.
+
+    A new token gets a sign-in first, so a wrong token never gets into the entry.
+    """
+    keep = set(user_input.get("keep", [a["person_id"] for a in accounts]))
+    out = [a for a in accounts if a["person_id"] in keep]
+    kept = {a["person_id"]: str(tokens.get(a["person_id"]) or "") for a in out}
+    person_id = str(user_input.get("person_id") or "")
+    npsso = str(user_input.get("npsso") or "").strip()
+    if not person_id and not npsso:
+        return out, kept, None
+    if not person_id or not npsso:
+        return out, kept, "psn_incomplete"
+    try:
+        online_id = await hass.async_add_executor_job(psn_client.check_token, npsso)
+    except LibraryError as err:
+        return (
+            out,
+            kept,
+            ("invalid_npsso" if err.key == "psn_auth" else "psn_cannot_connect"),
+        )
+    out = [a for a in out if a["person_id"] != person_id]
+    out.append({"person_id": person_id, "online_id": online_id})
+    return clean_accounts(out), {**kept, person_id: npsso}, None
+
+
 class LibraryOptionsFlow(OptionsFlow):
-    """Change the currency, the IGDB keys and the consoles."""
+    """Change the currency, the IGDB keys, the consoles and the PSN accounts."""
 
     def __init__(self) -> None:
         self._options: dict[str, Any] = {}
@@ -267,15 +342,42 @@ class LibraryOptionsFlow(OptionsFlow):
         if user_input is not None:
             result, error = consoles_from_input(consoles, user_input)
             if error is None:
-                return self.async_create_entry(
-                    data=merge_flow_input(
-                        self.config_entry,
-                        {**self._options, CONF_CONSOLES: result},
-                    )
-                )
+                self._options[CONF_CONSOLES] = result
+                return await self.async_step_psn()
             errors["base"] = error
         return self.async_show_form(
             step_id="consoles",
             data_schema=_consoles_schema(consoles, people.persons(self.hass)),
             errors=errors,
+        )
+
+    async def async_step_psn(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Keep, remove or sign in the PSN accounts of the PSN sync."""
+        entry = self.config_entry
+        accounts = clean_accounts(entry.options.get(CONF_PSN_ACCOUNTS))
+        tokens = dict(entry.data.get(CONF_PSN_NPSSO) or {})
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            result, new_tokens, error = await async_psn_from_input(
+                self.hass, accounts, tokens, user_input
+            )
+            if error is None:
+                if new_tokens != tokens:
+                    data = {k: v for k, v in entry.data.items() if k != CONF_PSN_NPSSO}
+                    if new_tokens:
+                        data[CONF_PSN_NPSSO] = new_tokens
+                    self.hass.config_entries.async_update_entry(entry, data=data)
+                return self.async_create_entry(
+                    data=merge_flow_input(
+                        entry, {**self._options, CONF_PSN_ACCOUNTS: result}
+                    )
+                )
+            errors["base"] = error
+        return self.async_show_form(
+            step_id="psn",
+            data_schema=_psn_schema(accounts, people.persons(self.hass)),
+            errors=errors,
+            description_placeholders={"sso_url": PSN_SSO_URL},
         )

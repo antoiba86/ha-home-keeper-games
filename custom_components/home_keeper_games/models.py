@@ -36,6 +36,7 @@ STATE_SECTIONS = (
     "loans",
     "people",
     "sessions",
+    "psn",
 )
 
 FORMATS = ("physical", "digital", "other")

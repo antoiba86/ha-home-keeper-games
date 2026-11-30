@@ -1,7 +1,8 @@
 """Diagnostics of Home Keeper Games.
 
 The download has the config entry, the counts and the library document. The
-names of the loan parties, all notes and the reviews are redacted.
+names of the loan parties, all notes, the reviews and the PSN online IDs are
+redacted. The entry data, with the IGDB keys and the PSN tokens, is not in it.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ TO_REDACT = {
     "review",
     "shared_notes",
     "acquired_from",
+    "online_id",
 }
 
 
@@ -32,7 +34,7 @@ async def async_get_config_entry_diagnostics(
         "entry": {
             "title": entry.title,
             "version": entry.version,
-            "options": dict(entry.options),
+            "options": async_redact_data(dict(entry.options), TO_REDACT),
         },
         "tab_registered": coordinator.tab_registered,
         "revision": coordinator.store.revision,

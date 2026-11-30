@@ -4,8 +4,8 @@ summary: How the activity listener turns the media player of a PlayStation conso
 implements:
   - custom_components/home_keeper_games/activity.py
   - custom_components/home_keeper_games/activity_listener.py
-related: [store-models, catalog-igdb, events-api]
-source_hash: c34d5703d354
+related: [store-models, catalog-igdb, events-api, psn-sync]
+source_hash: a6fb498bbc0d
 ---
 
 # Console activity
@@ -29,8 +29,9 @@ the console stops, the session closes and its minutes go on the play time.
 
 ## Non-goals
 
-- A direct connection to PSN. The listener reads the core PlayStation Network
-  integration. Trophies and the list of played games are a later step with an own client.
+- A direct connection to PSN in the listener. It reads the core PlayStation Network
+  integration. The trophies and the PSN play time come from the PSN sync
+  ([psn-sync](psn-sync.md)).
 - Nintendo and other sources. The console record has a `source`, so a later source
   adds a value, not a new shape.
 - Sessions shorter than 1 minute. They are deleted.
@@ -78,11 +79,12 @@ session is deleted. At `homeassistant_stop` each open session closes.
 ### Games
 
 `activity.match_game` returns the game of the newest session of the source with the
-same title id, else the oldest game with the same title. With no match, the listener
-calls `add_game` with `lookup: true` and the platform, so IGDB adds the details when it
-has a game with that title. When IGDB is not set up, it calls `add_game` with
-`needs_details: true`. A new game gets a digital copy on the platform of the console.
-"Change IGDB game" in the tab corrects a wrong match.
+same title id, else the oldest game with the same title. With no match,
+`activity_listener.async_add_game` calls `add_game` with `lookup: true` and the platform,
+so IGDB adds the details when it has a game with that title. When IGDB is not set up, it
+calls `add_game` with `needs_details: true`. A new game gets a digital copy on the
+platform of the console. "Change IGDB game" in the tab corrects a wrong match. The PSN
+sync adds its games with the same function.
 
 ## Trade-offs
 

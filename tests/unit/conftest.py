@@ -47,6 +47,7 @@ _PURE_MODULES = (
     "import_export",
     "wishlist",
     "activity",
+    "psn",
     "loan_tasks",
     "card_resource",
     "backend_i18n",

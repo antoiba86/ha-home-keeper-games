@@ -60,6 +60,20 @@
           "person_id": "A pessoa que joga no console novo.",
           "platform": "A plataforma do console novo."
         }
+      },
+      "psn": {
+        "title": "Contas da PSN",
+        "description": "A biblioteca lê os troféus e o tempo de jogo de cada conta da PSN a cada 6 horas. O tempo de jogo da PSN substitui o tempo de jogo da biblioteca. Para obter o token NPSSO de uma pessoa, entre em playstation.com e depois abra {sso_url} no mesmo navegador.",
+        "data": {
+          "keep": "Contas da PSN",
+          "person_id": "Pessoa",
+          "npsso": "Token NPSSO"
+        },
+        "data_description": {
+          "keep": "Desmarque uma conta para parar a sincronização e remover o token.",
+          "person_id": "Opcional. A pessoa que entra. Uma pessoa que entra de novo recebe o novo token.",
+          "npsso": "Os 64 caracteres do token NPSSO. Ele não é mostrado de novo."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "Não é possível conectar à Twitch. Tente novamente mais tarde.",
       "igdb_keys_incomplete": "Insira o ID do cliente e o segredo do cliente.",
       "console_incomplete": "Selecione o reprodutor de mídia e a pessoa do console novo.",
-      "console_exists": "Este reprodutor de mídia já é um console."
+      "console_exists": "Este reprodutor de mídia já é um console.",
+      "psn_incomplete": "Selecione a pessoa e digite o token NPSSO.",
+      "invalid_npsso": "A PSN não aceita o token NPSSO. Obtenha um novo token e tente novamente.",
+      "psn_cannot_connect": "Não é possível conectar à PSN. Tente novamente mais tarde."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "O Home Keeper é antigo demais",
       "description": "A aba Jogos e as tarefas de empréstimo precisam do Home Keeper versão {version} ou posterior. O cartão, as entidades e os serviços já funcionam. Atualize o Home Keeper."
+    },
+    "psn_token_invalid": {
+      "title": "O token da PSN de {person} não funciona",
+      "description": "A PSN não aceita o token NPSSO de {person}, então a biblioteca não pode ler os troféus nem o tempo de jogo dessa pessoa. Um token para de funcionar depois de cerca de 2 meses. Obtenha um novo token, abra as opções do Home Keeper Games e faça {person} entrar de novo na etapa das contas da PSN."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "Sincronizar PSN",
+      "description": "Lê agora os troféus e o tempo de jogo das contas da PSN. O tempo de jogo da PSN substitui o tempo de jogo da biblioteca. Somente para administradores.",
+      "fields": {
+        "person_id": {
+          "name": "Pessoa",
+          "description": "Somente a conta da PSN dessa pessoa."
+        }
+      }
+    },
     "lend_game": {
       "name": "Emprestar jogo",
       "description": "Emprestar um exemplar para outra pessoa.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} já tem este jogo do IGDB."
+    },
+    "psn_auth": {
+      "message": "A PSN não aceita o token NPSSO. Entre de novo nas opções."
+    },
+    "psn_unavailable": {
+      "message": "Não é possível ler a PSN agora. Tente novamente mais tarde."
+    },
+    "psn_account_not_found": {
+      "message": "A pessoa {person_id} não tem conta da PSN nas opções."
     }
   }
 }

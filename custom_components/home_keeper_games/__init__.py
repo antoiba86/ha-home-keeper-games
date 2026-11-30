@@ -6,7 +6,8 @@ Setup order:
 2. Make the coordinator, the IGDB client and the syncs.
 3. Register the frontend, the websocket commands and the cover views.
 4. Set up the entity platforms and register the services.
-5. Start the to-do and loan syncs and the overdue check.
+5. Start the to-do, loan and PSN syncs, the console listener and the overdue
+   check.
 6. Link to Home Keeper: the tab, the companion, the loan tasks or a repair.
 """
 
@@ -31,6 +32,7 @@ from .const import DOMAIN, OVERDUE_CHECK_INTERVAL_S, PLATFORMS, SIGNAL_STORE_CHA
 from .coordinator import LibraryCoordinator
 from .igdb import IgdbClient, igdb_urls
 from .loan_sync import LoanSync
+from .psn_sync import PsnSync
 from .services import async_register_services
 from .store import LibraryStore, today
 from .wishlist_sync import WishlistSync
@@ -89,6 +91,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: LibraryConfigEntry) -> b
     coordinator.activity = ActivityListener(hass, entry, coordinator)
     await coordinator.activity.async_start()
     entry.async_on_unload(lambda: coordinator.activity.async_stop())
+    coordinator.psn = PsnSync(hass, entry, coordinator)
+    coordinator.psn.async_start()
+    entry.async_on_unload(lambda: coordinator.psn.async_stop())
     # The link checks Home Keeper now and when it changes. It adds the tab and
     # turns the loan tasks on only while Home Keeper can take them.
     link = home_keeper.HomeKeeperLink(hass, entry, coordinator)
@@ -120,12 +125,15 @@ async def _async_entry_updated(hass: HomeAssistant, entry: LibraryConfigEntry) -
     """Fire ``settings_updated`` when the options flow changes the currency.
 
     The activity listener reads the consoles again. The open sessions stay in the
-    store, so a session that plays now continues.
+    store, so a session that plays now continues. The PSN sync reads the accounts
+    again.
     """
     coordinator = entry.runtime_data
     coordinator.async_check_settings()
     coordinator.activity.async_stop()
     await coordinator.activity.async_start()
+    coordinator.psn.async_stop()
+    coordinator.psn.async_start()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: LibraryConfigEntry) -> bool:

@@ -249,6 +249,7 @@ SERVICE_FIELDS: dict[str, dict[Any, Any]] = {
         vol.Optional("date"): _OPT_STR,
     },
     "delete_session": {vol.Required("session_id"): cv.string},
+    "sync_psn": {vol.Optional("person_id"): cv.string},
     "lend_game": {vol.Required("copy_id"): cv.string, **_LOAN_FIELDS},
     "borrow_game": {
         **_GAME_REF,
@@ -696,6 +697,11 @@ async def _delete_session(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
     return {"session": await ctx.store.delete_session(session["id"])}
 
 
+async def _sync_psn(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
+    """Sync the PSN accounts now: all of them, or the account of ``person_id``."""
+    return await ctx.coordinator.psn.async_sync(data.get("person_id"))
+
+
 async def _list_sessions(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
     return {
         "sessions": projections.visible_sessions(
@@ -1134,6 +1140,7 @@ SERVICE_HANDLERS: dict[str, Handler] = {
     "set_progress": _set_progress,
     "log_session": _log_session,
     "delete_session": _delete_session,
+    "sync_psn": _sync_psn,
     "lend_game": _lend_game,
     "borrow_game": _borrow_game,
     "return_loan": _return_loan,

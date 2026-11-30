@@ -643,6 +643,12 @@ delete_session:
       selector:
         text:
 
+sync_psn:
+  fields:
+    person_id:
+      selector:
+        text:
+
 lend_game:
   fields:
     copy_id:

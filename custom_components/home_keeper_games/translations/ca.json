@@ -60,6 +60,20 @@
           "person_id": "La persona que juga a la consola nova.",
           "platform": "La plataforma de la consola nova."
         }
+      },
+      "psn": {
+        "title": "Comptes de PSN",
+        "description": "La biblioteca llegeix els trofeus i el temps de joc de cada compte de PSN cada 6 hores. El temps de joc de PSN substitueix el temps de joc de la biblioteca. Per obtenir el testimoni NPSSO d'una persona, inicia la sessió a playstation.com i obre {sso_url} al mateix navegador.",
+        "data": {
+          "keep": "Comptes de PSN",
+          "person_id": "Persona",
+          "npsso": "Testimoni NPSSO"
+        },
+        "data_description": {
+          "keep": "Desmarca un compte per aturar la sincronització i eliminar el testimoni.",
+          "person_id": "Opcional. La persona que inicia la sessió. Una persona que torna a iniciar la sessió rep el testimoni nou.",
+          "npsso": "Els 64 caràcters del testimoni NPSSO. No es torna a mostrar."
+        }
       }
     },
     "error": {
@@ -68,7 +82,10 @@
       "cannot_connect": "No es pot connectar amb Twitch. Torna-ho a provar més tard.",
       "igdb_keys_incomplete": "Introdueix l'ID de client i el secret de client.",
       "console_incomplete": "Selecciona el reproductor multimèdia i la persona de la consola nova.",
-      "console_exists": "Aquest reproductor multimèdia ja és una consola."
+      "console_exists": "Aquest reproductor multimèdia ja és una consola.",
+      "psn_incomplete": "Selecciona la persona i introdueix el testimoni NPSSO.",
+      "invalid_npsso": "PSN no accepta el testimoni NPSSO. Obtén un testimoni nou i torna-ho a provar.",
+      "psn_cannot_connect": "No es pot connectar amb PSN. Torna-ho a provar més tard."
     }
   },
   "entity": {
@@ -107,6 +124,10 @@
     "home_keeper_too_old": {
       "title": "Home Keeper és massa antic",
       "description": "La pestanya Jocs i les tasques de préstec necessiten Home Keeper versió {version} o posterior. La targeta, les entitats i els serveis ja funcionen. Actualitza Home Keeper."
+    },
+    "psn_token_invalid": {
+      "title": "El testimoni de PSN de {person} no funciona",
+      "description": "PSN no accepta el testimoni NPSSO de {person}, per tant la biblioteca no pot llegir els trofeus ni el temps de joc d'aquesta persona. Un testimoni deixa de funcionar al cap d'uns 2 mesos. Obtén un testimoni nou, obre les opcions de Home Keeper Games i torna a iniciar la sessió de {person} al pas dels comptes de PSN."
     }
   },
   "services": {
@@ -708,6 +729,16 @@
         }
       }
     },
+    "sync_psn": {
+      "name": "Sincronitza PSN",
+      "description": "Llegeix ara els trofeus i el temps de joc dels comptes de PSN. El temps de joc de PSN substitueix el temps de joc de la biblioteca. Només per a administradors.",
+      "fields": {
+        "person_id": {
+          "name": "Persona",
+          "description": "Només el compte de PSN d'aquesta persona."
+        }
+      }
+    },
     "lend_game": {
       "name": "Presta un joc",
       "description": "Presta un exemplar a una altra persona.",
@@ -1264,6 +1295,15 @@
     },
     "igdb_in_use": {
       "message": "{title} ja té aquest joc d'IGDB."
+    },
+    "psn_auth": {
+      "message": "PSN no accepta el testimoni NPSSO. Torna a iniciar la sessió a les opcions."
+    },
+    "psn_unavailable": {
+      "message": "Ara no es pot llegir PSN. Torna-ho a provar més tard."
+    },
+    "psn_account_not_found": {
+      "message": "La persona {person_id} no té cap compte de PSN a les opcions."
     }
   }
 }

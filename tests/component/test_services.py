@@ -47,6 +47,7 @@ _ADMIN_DATA = {
     "import_csv": {"content": "title\nx\n", "person_id": BOB},
     "export_csv": {},
     "export_data": {},
+    "sync_psn": {},
     "import_data": {"document": {}},
     "set_settings": {"currency": "USD"},
 }
