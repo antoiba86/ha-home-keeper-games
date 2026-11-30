@@ -104,6 +104,11 @@ export function formatNumber(value: number): string {
   return new Intl.NumberFormat(currentLang).format(value);
 }
 
+/** A whole percent (0 to 100) in the active locale: "72%", "72 %". */
+export function formatPercent(value: number): string {
+  return new Intl.NumberFormat(currentLang, { style: 'percent', maximumFractionDigits: 0 }).format(value / 100);
+}
+
 /** "3 days ago", "yesterday" and so on, in the active locale. */
 export function formatAgo(days: number): string {
   return new Intl.RelativeTimeFormat(currentLang, { numeric: 'auto' }).format(-days, 'day');

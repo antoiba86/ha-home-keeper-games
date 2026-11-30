@@ -31,6 +31,15 @@ export interface Shelf {
   order: number;
 }
 
+export type TrophyGrade = 'platinum' | 'gold' | 'silver' | 'bronze';
+
+/** The trophies of a PSN game: the percent and the count of each grade. */
+export interface Trophies {
+  progress: number;
+  earned: Record<TrophyGrade, number>;
+  defined: Record<TrophyGrade, number>;
+}
+
 /** The progress of 1 person on 1 platform of a game. */
 export interface ProgressRow {
   play_status: PlayStatus;
@@ -42,6 +51,8 @@ export interface ProgressRow {
   completion_count: number;
   /** Absent for a non-admin user who reads the row of another person. */
   review?: string;
+  /** Only the PSN sync sets it, null for a PSN game with no trophies. Absent on other rows. */
+  trophies?: Trophies | null;
   updated_at: string;
 }
 

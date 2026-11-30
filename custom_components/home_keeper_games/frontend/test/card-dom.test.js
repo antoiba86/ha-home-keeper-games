@@ -49,6 +49,15 @@ describe('card', () => {
     expect(text()).toContain('2 days ago');
   });
 
+  it('shows the trophy percent of a playing PSN game', async () => {
+    await mount();
+    const badges = $$('.hkl-trophy');
+    expect(badges).toHaveLength(1);
+    expect(badges[0].textContent).toBe('38%');
+    expect(badges[0].getAttribute('title')).toBe('Trophies: 38%');
+    expect(badges[0].closest('.item').textContent).toContain('Hi-Fi Rush');
+  });
+
   it('hides the household rows of a person who does not share', async () => {
     const state = fixture();
     state.people[SAM].share_progress = false;

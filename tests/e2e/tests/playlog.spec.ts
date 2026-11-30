@@ -1,5 +1,5 @@
 import { library } from '../ha-ws';
-import { gameByTitle, expect, openTab, test } from './helpers';
+import { gameByTitle, expect, openCard, openTab, test } from './helpers';
 
 /**
  * The Play log view: the rows of a person, the sessions of a row, and a logged
@@ -45,5 +45,29 @@ test.describe('Play log', { tag: '@responsive' }, () => {
     await expect(tab.locator('.hkl-session')).toHaveCount(0);
     // The delete takes the minutes off. Clear the progress row that the log made.
     await library('set_progress', { game_id: game.id, person_id: 'alex', platform: 'switch', play_status: 'none' });
+  });
+});
+
+/**
+ * The PSN trophies. The seed has 2 rows that the PSN sync wrote for Alex on PS5:
+ * Elden Ring (completed, 86%) and Hi-Fi Rush (playing, 38%).
+ */
+test.describe('PSN trophies', { tag: '@responsive' }, () => {
+  test('shows the trophies on the game page, in the Play log and on the card', async ({ page }) => {
+    const elden = await gameByTitle('Elden Ring');
+    const tab = await openTab(page, `/games/${elden.id}`);
+    const line = tab.locator('.hkl-trophies');
+    await expect(line).toContainText('86%');
+    await expect(line.locator('.hkl-grade')).toHaveCount(4);
+    await expect(line.locator('.hkl-grade').first()).toHaveAttribute('title', 'Platinum: 0 of 1');
+    await expect(tab.locator('.hkl-field-src')).toHaveCount(2);
+    await expect(tab.locator('[data-k="r-playtime_minutes"]')).toHaveValue('5880');
+
+    const log = await openTab(page, '/playlog');
+    await expect(log.locator(`[data-k="pl-${elden.id}|ps5"] .hkl-trophy`)).toHaveText('86%');
+
+    const card = await openCard(page);
+    await expect(card.locator('.hkl-trophy')).toHaveText('38%');
+    await expect(card.locator('.hkl-trophy')).toHaveAttribute('aria-label', 'Trophies: 38%');
   });
 });

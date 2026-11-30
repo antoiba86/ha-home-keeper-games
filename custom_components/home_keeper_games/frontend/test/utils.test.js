@@ -918,6 +918,20 @@ describe('play log', () => {
     started_at: null, ended_at: null, date, minutes, created_at: created, title: '',
   });
 
+  it('knows a PSN row by its trophies key', () => {
+    expect(u.fromPsn(null)).toBe(false);
+    expect(u.fromPsn(prog(10, null))).toBe(false);
+    expect(u.fromPsn({ ...prog(10, null), trophies: null })).toBe(true);
+    expect(u.TROPHY_GRADES).toEqual(['platinum', 'gold', 'silver', 'bronze']);
+  });
+
+  it('keeps the trophies of the progress row', () => {
+    const trophies = { progress: 72, earned: { platinum: 0, gold: 3, silver: 9, bronze: 22 }, defined: { platinum: 0, gold: 5, silver: 14, bronze: 26 } };
+    const games = [game('a', { title: 'Alpha', progress: { me: { ps5: { ...prog(100, '2026-10-01'), trophies }, ps4: prog(5, null) } } })];
+    const rows = u.playLog(games, 'me', [session('s1', 'a', 'switch', '2026-10-02', 20)]);
+    expect(rows.map((r) => [r.platform, r.trophies])).toEqual([['switch', null], ['ps5', trophies], ['ps4', null]]);
+  });
+
   it('formats a play time', () => {
     expect(u.formatPlaytime(0)).toBe('0 min');
     expect(u.formatPlaytime(45)).toBe('45 min');

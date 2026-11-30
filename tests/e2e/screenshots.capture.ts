@@ -188,6 +188,12 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   await openLendError(page);
   await shot(page, 'dialog-error-desktop');
 
+  // The PSN trophies of Alex on Elden Ring: the trophy line and the "From PSN" marks.
+  const elden = await gameByTitle('Elden Ring');
+  tab = await openTab(page, `/games/${elden.id}`);
+  await expect(tab.locator('.hkl-trophies')).toBeVisible();
+  await shotOf(page, tab.locator('section.hkl-card:has(.hkl-plats)'), 'trophies-desktop');
+
   // Rooms and shelves.
   await openTab(page, '/shelves');
   await shot(page, 'shelves-desktop');
@@ -254,6 +260,15 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   igdbGame = await openIgdbDialog(page);
   await shot(page, 'igdb-dialog-mobile');
   await library('delete_game', { game_id: igdbGame });
+
+  await openTab(page, `/games/${elden.id}`);
+  await expect(libraryTab(page).locator('.hkl-trophies')).toBeVisible();
+  await shotOf(page, libraryTab(page).locator('section.hkl-card:has(.hkl-plats)'), 'trophies-mobile');
+
+  // The Playing rows of the card of Alex, with the trophy percent of Hi-Fi Rush.
+  const alexCard = await openCard(page);
+  await expect(alexCard.locator('.hkl-trophy')).toHaveText('38%');
+  await shotOf(page, alexCard.locator('.sec').filter({ hasText: 'Playing' }).first(), 'card-trophies-mobile');
 
   await openTab(page, '/shelves');
   await shot(page, 'shelves-mobile');

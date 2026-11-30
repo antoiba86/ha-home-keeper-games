@@ -20,8 +20,6 @@ Nothing here is committed scope. When an item ships, remove it. The design docs 
 - **Play sessions in the export.** `export_data` and `import_data` do not hold the play
   sessions (`import_export.EXCLUDED_KEYS`). Add a `sessions` section to the export
   format, with a check of the game and the person of each session.
-- **Trophies in the UI.** The PSN sync stores the trophies of each progress row. Show
-  them in the Games tab, the Play log and the card.
 - **Nintendo play time.** A source for the Nintendo Switch Parental Controls or Presence
   integration, with the same consoles list.
 

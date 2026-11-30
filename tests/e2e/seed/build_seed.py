@@ -368,7 +368,27 @@ PROGRESS = [
 
 # (game, person, index in PROGRESS of that game and person) to platform, for a
 # person with rows on more than 1 platform.
-PROGRESS_PLATFORM = {("left_hand", ALEX, 1): "switch"}
+PROGRESS_PLATFORM = {("left_hand", ALEX, 1): "switch", ("spinning", ALEX, 0): "ps5"}
+
+
+def _grades(platinum: int, gold: int, silver: int, bronze: int) -> dict[str, int]:
+    return {"platinum": platinum, "gold": gold, "silver": silver, "bronze": bronze}
+
+
+# (game, person, platform) to the values that the PSN sync writes: the play time, the
+# last played date and the trophies. The row must be in PROGRESS on that platform.
+PSN_ROWS = {
+    ("spinning", ALEX, "ps5"): (
+        610,
+        "2026-10-02",
+        {"progress": 38, "earned": _grades(0, 1, 4, 11), "defined": _grades(1, 4, 9, 36)},
+    ),
+    ("fifth_season", ALEX, "ps5"): (
+        5880,
+        "2026-05-14",
+        {"progress": 86, "earned": _grades(0, 6, 10, 21), "defined": _grades(1, 7, 10, 24)},
+    ),
+}
 
 # (key, direction, game, copy index of the game or None, party, person, format,
 #  started, due, returned, note)
@@ -535,6 +555,9 @@ def build_store(models: types.ModuleType) -> dict[str, Any]:
                 "review": review,
             }
         )
+        psn = PSN_ROWS.get((game, person, platform))
+        if psn:
+            row["playtime_minutes"], row["last_played_at"], row["trophies"] = psn
         games = state["progress"].setdefault(person, {})
         games.setdefault(seed_id("book", game), {})[platform] = row
     for (

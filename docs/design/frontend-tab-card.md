@@ -25,7 +25,7 @@ implements:
   - custom_components/home_keeper_games/frontend/src/styles.ts
   - custom_components/home_keeper_games/frontend/src/global.d.ts
 related: [home-keeper-dependency, scan-and-barcode, csv-import-export, people-privilege]
-source_hash: b2d54d84c713
+source_hash: 5914dd30863d
 ---
 
 # Tab and card
@@ -74,12 +74,12 @@ The removal of the entry deletes the resource, and an unload keeps it.
 ### State
 
 `api.ts` wraps the websocket commands. The tab and the card call `get_state`, then `subscribe`, and
-read `get_state` again after each `changed` message. If the element leaves the page before
-`subscribe` replies, it ends the subscription. `utils.normalizeState` turns the reply into arrays in
-display order, and `utils.buildIndex` makes the lookups of a render. A cover upload posts the file
-with `fetchWithAuth` and calls `set_cover` with the returned `file_id`. A CSV file above
-`MAX_WS_IMPORT_BYTES` (3 MB) goes to the `import_csv` service over REST, because Home Assistant
-closes a websocket that gets a message of 4 MB or more.
+call `get_state` again on each `changed` message. An element that leaves the page before the
+`subscribe` reply ends it. `utils.normalizeState` turns the reply into arrays in display order, and
+`utils.buildIndex` makes the lookups of a render. A cover upload posts the file with
+`fetchWithAuth`, then calls `set_cover` with its `file_id`. A CSV file above `MAX_WS_IMPORT_BYTES`
+(3 MB) goes to the `import_csv` service over REST, because Home Assistant closes a websocket on a
+message of 4 MB or more.
 
 ### The tab
 
@@ -107,16 +107,17 @@ reads the `data-act`, `data-chg`, `data-input` and `data-form` attributes. The d
 `tab-dialogs.ts` are a separate layer, so a data push does not clear a form. An error keeps the
 typed input. A failed command shows the stored values. A [sheet](scan-and-barcode.md#title-sheet)
 has no close button. The Progress part of a game edits 1 row: 1 person on 1 platform
-(`tab-games.progressTarget`). A chip for each platform with a row or a copy is over the form, and a
-select adds another. The form sends `set_progress` with that `platform`.
+(`tab-games.progressTarget`), with a chip for each platform with a row or a copy and a select for
+another. It sends `set_progress` with that `platform`. On a row of the [PSN sync](psn-sync.md)
+(`utils.fromPsn`), it shows the trophies and marks the play time and last played date "From PSN".
 
 ### The card
 
 `home-keeper-games-card` shows the person of the user, or the `person` of the config for an admin.
-Its sections are search with the location of each result, Playing with the play time and a Completed
-button for each platform, Backlog with a random pick, the yearly goal and the household activity of
-the people who share their progress. Each section has a toggle in the visual editor. The card calls
-`set_progress` with no `person_id` for its own person, and with the `platform` of the row.
+Its sections are search with the location of each result, Playing with the play time, the trophies
+and a Completed button for each platform, Backlog with a random pick, the yearly goal and the
+activity of the people who share their progress. Each section has a toggle in the visual editor. It
+calls `set_progress` for its own person with no `person_id`, on the `platform` of the row.
 
 ### Markup, text and style
 
@@ -146,5 +147,4 @@ the people who share their progress. Each section has a toggle in the visual edi
   bundle names `games-tab.js` and `games-card.js`.
 - The tab paths and the `;key=value` filter keys, because a user can bookmark them.
 - The Lovelace resource of type `module` at `/home_keeper_games_static/games-card.js`.
-- The card config keys `person`, `title`, `search`, `playing`, `backlog`, `goal` and
-  `household`.
+- The card config keys `person`, `title`, `search`, `playing`, `backlog`, `goal` and `household`.

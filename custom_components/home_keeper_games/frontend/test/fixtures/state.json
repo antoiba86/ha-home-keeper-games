@@ -386,13 +386,28 @@
      "ps5": {
       "play_status": "completed",
       "rating": 5,
-      "playtime_minutes": null,
+      "playtime_minutes": 5880,
       "started_at": null,
       "completed_at": "2026-05-14",
-      "last_played_at": null,
+      "last_played_at": "2026-05-14",
       "completion_count": 1,
       "review": "",
-      "updated_at": "2026-05-14T22:00:00+00:00"
+      "updated_at": "2026-05-14T22:00:00+00:00",
+      "trophies": {
+       "progress": 86,
+       "earned": {
+        "platinum": 0,
+        "gold": 6,
+        "silver": 10,
+        "bronze": 21
+       },
+       "defined": {
+        "platinum": 1,
+        "gold": 7,
+        "silver": 10,
+        "bronze": 24
+       }
+      }
      }
     }
    }
@@ -541,16 +556,31 @@
    "cover_url": null,
    "progress": {
     "alex": {
-     "other": {
+     "ps5": {
       "play_status": "playing",
       "rating": null,
-      "playtime_minutes": 64,
+      "playtime_minutes": 610,
       "started_at": "2026-09-21",
       "completed_at": null,
-      "last_played_at": null,
+      "last_played_at": "2026-10-02",
       "completion_count": 0,
       "review": "",
-      "updated_at": "2026-10-01T20:00:00+00:00"
+      "updated_at": "2026-10-01T20:00:00+00:00",
+      "trophies": {
+       "progress": 38,
+       "earned": {
+        "platinum": 0,
+        "gold": 1,
+        "silver": 4,
+        "bronze": 11
+       },
+       "defined": {
+        "platinum": 1,
+        "gold": 4,
+        "silver": 9,
+        "bronze": 36
+       }
+      }
      }
     }
    }

@@ -5,6 +5,15 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b15] - 2026-11-30
+
+### Added
+
+- **[Trophies in the Games tab](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/playstation#see-the-trophies).**
+  A PS4 or PS5 game shows its PSN trophies on the game page: the percent and the count of
+  each grade. The Play log and the card show the trophy percent, and the game page marks
+  the play time and the last played date that the next PSN sync sets.
+
 ## [0.5.0b14] - 2026-11-29
 
 ### Added

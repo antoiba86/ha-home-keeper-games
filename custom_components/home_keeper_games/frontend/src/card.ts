@@ -7,7 +7,7 @@
 import { errorText, LibraryApi } from './api';
 import { renderKeepFocus } from './dom';
 import { formatAgo, setLanguage, t, tn } from './i18n';
-import { cover, personDot, statusLabel, wireCovers } from './markup';
+import { cover, personDot, statusLabel, trophyBadge, wireCovers } from './markup';
 import { TOKENS } from './styles';
 import type { Game, HomeAssistant, Lib, Platform } from './types';
 import {
@@ -67,6 +67,8 @@ ha-card { display: block; background: var(--ha-card-background, var(--hkl-surfac
 .btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .bar { height: 6px; border-radius: 3px; background: var(--hkl-chip); overflow: hidden; }
 .bar > span { display: block; height: 100%; background: var(--hkl-primary); }
+.hkl-trophy { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-variant-numeric: tabular-nums; }
+.hkl-trophy svg { color: var(--hkl-trophy-gold); }
 .pill { font-size: 11px; background: var(--hkl-chip); border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
 .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
 .pick { outline: 3px solid var(--hkl-primary); outline-offset: 2px; border-radius: 6px; }
@@ -252,12 +254,13 @@ export class HomeKeeperGamesCard extends HTMLElement {
         .map(({ game, platform, row }) => {
           const time = row.playtime_minutes != null ? t('game.minutes_n', { n: row.playtime_minutes }) : '';
           const meta = [platformLabel(platform), time].filter(Boolean).join(' · ');
+          const trophies = trophyBadge(row.trophies);
           const id = escapeHTML(game.id);
           const key = escapeHTML(`${game.id}:${platform}`);
           const timeForm = this._timeFor === `${game.id}:${platform}`
             ? `<form class="time" data-game="${id}" data-platform="${escapeHTML(platform)}"><input name="minutes" type="number" min="0" inputmode="numeric" data-k="time-${key}" value="${escapeHTML(row.playtime_minutes ?? '')}" aria-label="${escapeHTML(t('game.playtime'))}" /><button class="btn" type="submit">${escapeHTML(t('action.save'))}</button></form>`
             : `<div class="btns"><button class="btn" data-act="time" data-id="${id}" data-platform="${escapeHTML(platform)}" data-k="st-${key}">${escapeHTML(t('card.set_time'))}</button><button class="btn" data-act="completed" data-id="${id}" data-platform="${escapeHTML(platform)}" data-k="cp-${key}">${escapeHTML(t('status.completed'))}</button></div>`;
-          return `<div class="item big">${cover(game, 'thumb')}<div class="main"><b>${escapeHTML(game.title)}</b><span class="muted small">${escapeHTML(meta)}</span>${timeForm}</div></div>`;
+          return `<div class="item big">${cover(game, 'thumb')}<div class="main"><b>${escapeHTML(game.title)}</b><span class="muted small">${escapeHTML(meta)}${trophies}</span>${timeForm}</div></div>`;
         })
         .join('');
       parts.push(`<div class="sec"><span class="eyebrow">${escapeHTML(t('status.playing'))}</span>${rows || `<span class="muted">${escapeHTML(t('card.no_playing'))}</span>`}</div>`);

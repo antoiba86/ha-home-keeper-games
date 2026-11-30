@@ -88,6 +88,21 @@ PS3 and PS Vita games are not in the sync, because PSN has no play time for them
 trophies are part of the progress, so a person who does not share their progress does
 not share their trophies.
 
+### See the trophies
+
+Open a PS4 or PS5 game in the Games tab. In the **Progress** part, a trophy line shows
+the percent and the earned and total count of each grade. **From PSN** under the play
+time and the last played date tells you that the next sync sets them.
+
+![The Progress part of a game with its PSN trophies](../../images/trophies-desktop.png)
+
+![The trophies at phone width](../../images/trophies-mobile.png)
+
+The [Play log](../start/work-in-progress.md#play-log) rows and the **Playing** rows of
+the [card](../views/dashboard-card.md) show the trophy percent next to a cup.
+
+![The Playing rows of the card, with the trophy percent of a PS5 game](../../images/card-trophies-mobile.png)
+
 ### When the token stops
 
 A token stops after about 2 months. Then a repair shows in **Settings → Repairs**: "The
