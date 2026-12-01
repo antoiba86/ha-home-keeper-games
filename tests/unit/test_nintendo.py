@@ -31,12 +31,14 @@ def test_usage_apps_reads_each_game_once() -> None:
             "not an app",
             _app("mario kart world", 10),
             _app("Zelda", 2000),
+            _app("Tetris", 1),
         ]
     }
     assert n.usage_apps(reply) == [
         {"title": "Mario Kart World", "minutes": 52},
         {"title": "Hades", "minutes": 17},
         {"title": "Zelda", "minutes": 1440},
+        {"title": "Tetris", "minutes": 1},
     ]
 
 
@@ -80,22 +82,24 @@ def test_build_day_session_shape() -> None:
         "created_at": NOW,
     }
     assert session["id"]
+    assert _day(minutes=1)["minutes"] == 1
 
 
 @pytest.mark.parametrize(
-    ("data", "key"),
+    ("data", "key", "field"),
     [
-        ({"minutes": 0}, "out_of_range"),
-        ({"minutes": 1441}, "out_of_range"),
-        ({"platform": "dreamcast"}, "invalid_choice"),
-        ({"source": "steam"}, "invalid_choice"),
-        ({"day": "soon"}, "invalid_date"),
+        ({"minutes": 0}, "out_of_range", "minutes"),
+        ({"minutes": 1441}, "out_of_range", "minutes"),
+        ({"minutes": None}, "field_required", "minutes"),
+        ({"platform": "dreamcast"}, "invalid_choice", "platform"),
+        ({"source": "steam"}, "invalid_choice", "source"),
+        ({"day": "soon"}, "invalid_date", "date"),
     ],
 )
-def test_build_day_session_refuses(data, key) -> None:
+def test_build_day_session_refuses(data, key, field) -> None:
     with pytest.raises(m.LibraryError) as info:
         _day(**data)
-    assert info.value.key == key
+    assert (info.value.key, info.value.placeholders["field"]) == (key, field)
 
 
 def test_day_session_finds_the_session_of_the_day() -> None:
