@@ -21,6 +21,7 @@ export const USER_SECTIONS = [
   {slug: 'services', title: 'Services and events', group: 'automation'},
   {slug: 'telegram', title: 'Telegram', group: 'automation'},
   {slug: 'playstation', title: 'PlayStation', group: 'automation'},
+  {slug: 'nintendo', title: 'Nintendo Switch', group: 'automation'},
 ];
 
 // Sidebar categories for the User Guide, in order. Each USER_SECTIONS entry names

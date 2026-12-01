@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Consoles",
-        "description": "The library logs play sessions from each console: the media player of a PlayStation Network console, or the player sensor of Nintendo Switch Parental Controls. For a Nintendo player, it sets the play time of each game for each day.",
+        "description": "The library logs play sessions from the media player of each PlayStation Network console. From the sensor of a Nintendo Switch Parental Controls player, it logs the play time of each game for each day.",
         "data": {
           "keep": "Consoles",
           "entity_id": "New console",
