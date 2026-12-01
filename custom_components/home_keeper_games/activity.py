@@ -14,7 +14,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from .models import PLATFORMS, SESSION_SOURCES, title_key
+from .models import PLATFORMS, title_key
+from .nintendo import NINTENDO_PLATFORMS, SENSOR_PREFIX
 
 STEP_KEEP = "keep"
 STEP_OPEN = "open"
@@ -30,6 +31,13 @@ MEDIA_PLAYER_PREFIX = "media_player."
 #: The platforms that a PSN console can be, in the options form.
 CONSOLE_PLATFORMS = ("ps5", "ps4", "ps3", "pc")
 
+#: The entity domain and the platforms of the consoles of each source. A
+#: ``nintendo`` console is a player sensor (``nintendo_listener.py``).
+CONSOLE_SOURCES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "psn": (MEDIA_PLAYER_PREFIX, PLATFORMS),
+    "nintendo": (SENSOR_PREFIX, NINTENDO_PLATFORMS),
+}
+
 
 def clean_consoles(raw: Any) -> list[dict[str, str]]:
     """The valid consoles of the options, 1 for each entity, in their order."""
@@ -42,14 +50,14 @@ def clean_consoles(raw: Any) -> list[dict[str, str]]:
         person_id = item.get("person_id")
         platform = item.get("platform")
         source = item.get("source", "psn")
+        prefix, platforms = CONSOLE_SOURCES.get(source, ("", ()))
         if not (
-            isinstance(entity_id, str)
-            and entity_id.startswith(MEDIA_PLAYER_PREFIX)
+            prefix
+            and isinstance(entity_id, str)
+            and entity_id.startswith(prefix)
             and isinstance(person_id, str)
             and person_id
-            and platform in PLATFORMS
-            and source in SESSION_SOURCES
-            and source != "manual"
+            and platform in platforms
             and entity_id not in seen
         ):
             continue

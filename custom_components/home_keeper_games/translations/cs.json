@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Konzole",
-        "description": "Knihovna zapisuje herní relace z přehrávače médií každé konzole integrace PlayStation Network.",
+        "description": "Knihovna zaznamenává herní relace z každé konzole: z přehrávače médií konzole PlayStation Network nebo ze senzoru hráče Rodičovské kontroly Nintendo Switch. U hráče Nintendo ukládá herní čas každé hry za každý den.",
         "data": {
           "keep": "Konzole",
           "entity_id": "Nová konzole",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Zrušte výběr konzole, aby se její herní relace přestaly zapisovat.",
-          "entity_id": "Volitelné. Přehrávač médií konzole PlayStation.",
+          "entity_id": "Volitelné. Přehrávač médií konzole PlayStation nebo senzor využitého času hráče Nintendo.",
           "person_id": "Osoba, která hraje na nové konzoli.",
           "platform": "Platforma nové konzole."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch nepřijímá ID klienta a tajný klíč klienta.",
       "cannot_connect": "Nelze se připojit k Twitch. Zkuste to později.",
       "igdb_keys_incomplete": "Zadejte ID klienta a tajný klíč klienta.",
-      "console_incomplete": "Vyberte přehrávač médií a osobu nové konzole.",
-      "console_exists": "Tento přehrávač médií už je konzole.",
+      "console_incomplete": "Vyberte entitu a osobu nové konzole.",
+      "console_exists": "Tato entita už je konzole.",
+      "console_platform": "Pro hráče Nintendo vyberte platformu Switch a pro přehrávač médií platformu PlayStation nebo PC.",
       "psn_incomplete": "Vyberte osobu a zadejte token NPSSO.",
       "invalid_npsso": "PSN nepřijímá token NPSSO. Získejte nový token a zkuste to znovu.",
       "psn_cannot_connect": "Nelze se připojit k PSN. Zkuste to později."

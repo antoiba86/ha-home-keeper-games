@@ -42,7 +42,7 @@ PLATFORMS = ["sensor", "todo"]
 
 # PANEL_VERSION is the same string as the manifest version. release.yml checks it,
 # and rollup.config.mjs reads it.
-PANEL_VERSION = "0.5.0b15"
+PANEL_VERSION = "0.5.0b16"
 
 # The built bundles are in frontend/dist/ and Home Assistant serves them here.
 STATIC_URL = "/home_keeper_games_static"
@@ -146,6 +146,7 @@ EVENT_PROGRESS_UPDATED = f"{DOMAIN}_progress_updated"
 EVENT_GAME_COMPLETED = f"{DOMAIN}_game_completed"
 EVENT_SESSION_STARTED = f"{DOMAIN}_session_started"
 EVENT_SESSION_LOGGED = f"{DOMAIN}_session_logged"
+EVENT_SESSION_UPDATED = f"{DOMAIN}_session_updated"
 EVENT_SESSION_DELETED = f"{DOMAIN}_session_deleted"
 EVENT_PSN_SYNCED = f"{DOMAIN}_psn_synced"
 EVENT_LOAN_STARTED = f"{DOMAIN}_loan_started"

@@ -7,7 +7,7 @@ implements:
   - custom_components/home_keeper_games/websocket_api.py
   - custom_components/home_keeper_games/events.py
 related: [people-privilege, store-models, entities, architecture]
-source_hash: 7f8954ac66f3
+source_hash: a3ed1da713b9
 ---
 
 # Services, websocket commands, events and the API surface
@@ -96,6 +96,7 @@ value of a setting of a person:
 | `loan_updated` | `events.loan_updated_event_data` | the loan keys, `changed_fields` |
 | `session_started` | `events.session_event_data` | `session_id`, `platform`, `source`, `date`, `minutes` (null) |
 | `session_logged` | `events.session_event_data` | `session_id`, `platform`, `source`, `date`, `minutes` |
+| `session_updated` | `events.session_event_data` | `session_id`, `platform`, `source`, `date`, `minutes` (the new total) |
 | `session_deleted` | `events.session_event_data` | the session keys, as before the delete |
 | `loan_removed` | `events.loan_event_data` | the loan keys, as before the delete |
 | `person_settings_updated` | `events.person_settings_event_data` | no spine: `person_id`, `changed_fields`, `origin` |

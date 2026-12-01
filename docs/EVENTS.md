@@ -44,6 +44,7 @@ Names follow `home_keeper_games_<noun>_<verb>`.
 | `home_keeper_games_game_completed` | The play status of a person on a platform becomes `completed`. |
 | `home_keeper_games_session_started` | A console starts a play session. `minutes` is `null`. |
 | `home_keeper_games_session_logged` | A play session is added or a console session ends. Its minutes go on the play time. |
+| `home_keeper_games_session_updated` | A daily usage report gives more minutes for a session of that day. `minutes` is the new total, and the added minutes go on the play time. |
 | `home_keeper_games_session_deleted` | A play session is deleted. Its minutes leave the play time. |
 | `home_keeper_games_loan_started` | A game is lent or borrowed. |
 | `home_keeper_games_loan_returned` | A loan is returned. |

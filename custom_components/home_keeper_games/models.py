@@ -755,7 +755,7 @@ def apply_progress(
 # ── Play sessions ────────────────────────────────────────────────────────────
 
 # Where a session comes from: a person (``log_session``) or a console listener.
-SESSION_SOURCES = ("manual", "psn")
+SESSION_SOURCES = ("manual", "psn", "nintendo")
 MAX_SESSION_MINUTES = 24 * 60
 MAX_SESSION_LIST = 500
 DEFAULT_SESSION_LIST = 50
@@ -815,6 +815,61 @@ def build_live_session(
         "minutes": None,
         "created_at": started_at,
     }
+
+
+def build_day_session(
+    *,
+    game_id: str,
+    person_id: str,
+    platform: str,
+    source: str,
+    day: str,
+    minutes: int,
+    now: str,
+) -> dict[str, Any]:
+    """A closed session of the play time of 1 day, from a daily usage report.
+
+    The report has no start and no end, so both are None. A later report of the
+    same day changes ``minutes`` (:func:`day_session`).
+    """
+    return {
+        "id": new_id(),
+        "person_id": person_id,
+        "game_id": game_id,
+        "platform": choice(platform, "platform", PLATFORMS),
+        "source": choice(source, "source", SESSION_SOURCES),
+        "external_id": None,
+        "started_at": None,
+        "ended_at": None,
+        "date": iso_date(day, "date"),
+        "minutes": integer(
+            minutes, "minutes", low=1, high=MAX_SESSION_MINUTES, nullable=False
+        ),
+        "created_at": now,
+    }
+
+
+def day_session(
+    state: dict[str, Any],
+    *,
+    source: str,
+    person_id: str,
+    game_id: str,
+    platform: str,
+    day: str,
+) -> dict[str, Any] | None:
+    """The session of *source* for the person, game, platform and day, or None."""
+    for session in state["sessions"].values():
+        if (
+            isinstance(session, dict)
+            and session.get("source") == source
+            and session.get("person_id") == person_id
+            and session.get("game_id") == game_id
+            and session.get("platform") == platform
+            and session.get("date") == day
+        ):
+            return session
+    return None
 
 
 def session_minutes(started_at: str, ended_at: str) -> int:

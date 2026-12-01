@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Konsolen",
-        "description": "Die Bibliothek erfasst Spielsitzungen vom Mediaplayer jeder Konsole der Integration PlayStation Network.",
+        "description": "Die Bibliothek erfasst Spielsitzungen von jeder Konsole: vom Mediaplayer einer PlayStation-Network-Konsole oder vom Spielersensor der Nintendo-Switch-Jugendschutzeinstellungen. Für einen Nintendo-Spieler speichert sie die Spielzeit jedes Spiels für jeden Tag.",
         "data": {
           "keep": "Konsolen",
           "entity_id": "Neue Konsole",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Eine Konsole abwählen, um ihre Spielsitzungen zu stoppen.",
-          "entity_id": "Optional. Der Mediaplayer einer PlayStation-Konsole.",
+          "entity_id": "Optional. Der Mediaplayer einer PlayStation-Konsole oder der Sensor für die genutzte Bildschirmzeit eines Nintendo-Spielers.",
           "person_id": "Die Person, die auf der neuen Konsole spielt.",
           "platform": "Die Plattform der neuen Konsole."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch akzeptiert die Client-ID und das Client-Secret nicht.",
       "cannot_connect": "Keine Verbindung zu Twitch. Versuche es später erneut.",
       "igdb_keys_incomplete": "Gib die Client-ID und das Client-Secret ein.",
-      "console_incomplete": "Den Mediaplayer und die Person der neuen Konsole auswählen.",
-      "console_exists": "Dieser Mediaplayer ist schon eine Konsole.",
+      "console_incomplete": "Die Entität und die Person der neuen Konsole auswählen.",
+      "console_exists": "Diese Entität ist schon eine Konsole.",
+      "console_platform": "Für einen Nintendo-Spieler eine Switch-Plattform und für einen Mediaplayer eine PlayStation- oder PC-Plattform auswählen.",
       "psn_incomplete": "Wähle den Spieler und gib das NPSSO-Token ein.",
       "invalid_npsso": "PSN akzeptiert das NPSSO-Token nicht. Hole ein neues Token und versuche es erneut.",
       "psn_cannot_connect": "Keine Verbindung zu PSN. Versuche es später erneut."

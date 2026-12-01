@@ -299,7 +299,9 @@ _SESSION = (
     Field("session_id", "str"),
     Field("platform", "str"),
     Field(
-        "source", "str", "manual for a session that a person logs, psn for a console."
+        "source",
+        "str",
+        "manual for a session that a person logs, psn or nintendo for a console.",
     ),
     Field("date", "str", "YYYY-MM-DD."),
     Field("minutes", "int | None", "None for a session that is still open."),
@@ -392,6 +394,13 @@ EVENTS: tuple[EventSpec, ...] = (
         "game",
         "A play session was added or a console session ended. Its minutes went on "
         "the progress row.",
+        _SESSION,
+    ),
+    _event(
+        "EVENT_SESSION_UPDATED",
+        "game",
+        "A daily usage report gave more minutes for a session of that day. minutes "
+        "is the new total, and the added minutes went on the progress row.",
         _SESSION,
     ),
     _event(

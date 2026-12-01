@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Consoles de joc",
-        "description": "La biblioteca registra sessions de joc des del reproductor multimèdia de cada consola de la integració PlayStation Network.",
+        "description": "La biblioteca registra sessions de joc de cada consola: el reproductor multimèdia d'una consola de PlayStation Network o el sensor de jugador del Control parental de Nintendo Switch. Per a un jugador de Nintendo, desa el temps de joc de cada joc per dia.",
         "data": {
           "keep": "Consoles de joc",
           "entity_id": "Consola nova",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Desmarca una consola per aturar-ne les sessions de joc.",
-          "entity_id": "Opcional. El reproductor multimèdia d'una consola PlayStation.",
+          "entity_id": "Opcional. El reproductor multimèdia d'una consola PlayStation o el sensor de temps d'ús d'un jugador de Nintendo.",
           "person_id": "La persona que juga a la consola nova.",
           "platform": "La plataforma de la consola nova."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch no accepta l'ID de client i el secret de client.",
       "cannot_connect": "No es pot connectar amb Twitch. Torna-ho a provar més tard.",
       "igdb_keys_incomplete": "Introdueix l'ID de client i el secret de client.",
-      "console_incomplete": "Selecciona el reproductor multimèdia i la persona de la consola nova.",
-      "console_exists": "Aquest reproductor multimèdia ja és una consola.",
+      "console_incomplete": "Selecciona l'entitat i la persona de la consola nova.",
+      "console_exists": "Aquesta entitat ja és una consola.",
+      "console_platform": "Selecciona una plataforma Switch per a un jugador de Nintendo i una plataforma PlayStation o PC per a un reproductor multimèdia.",
       "psn_incomplete": "Selecciona la persona i introdueix el testimoni NPSSO.",
       "invalid_npsso": "PSN no accepta el testimoni NPSSO. Obtén un testimoni nou i torna-ho a provar.",
       "psn_cannot_connect": "No es pot connectar amb PSN. Torna-ho a provar més tard."

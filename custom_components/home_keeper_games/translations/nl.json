@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Spelconsoles",
-        "description": "De bibliotheek legt speelsessies vast vanuit de mediaspeler van elke console van de integratie PlayStation Network.",
+        "description": "De bibliotheek legt speelsessies vast van elke console: de mediaspeler van een PlayStation Network-console of de spelersensor van Nintendo Switch Ouderlijk toezicht. Voor een Nintendo-speler slaat ze de speeltijd van elk spel per dag op.",
         "data": {
           "keep": "Spelconsoles",
           "entity_id": "Nieuwe console",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Vink een console uit om de speelsessies ervan te stoppen.",
-          "entity_id": "Optioneel. De mediaspeler van een PlayStation-console.",
+          "entity_id": "Optioneel. De mediaspeler van een PlayStation-console of de sensor voor gebruikte schermtijd van een Nintendo-speler.",
           "person_id": "De persoon die op de nieuwe console speelt.",
           "platform": "Het platform van de nieuwe console."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch accepteert de client-ID en het clientgeheim niet.",
       "cannot_connect": "Kan geen verbinding maken met Twitch. Probeer het later opnieuw.",
       "igdb_keys_incomplete": "Voer de client-ID en het clientgeheim in.",
-      "console_incomplete": "Kies de mediaspeler en de persoon van de nieuwe console.",
-      "console_exists": "Deze mediaspeler is al een console.",
+      "console_incomplete": "Selecteer de entiteit en de persoon van de nieuwe console.",
+      "console_exists": "Deze entiteit is al een console.",
+      "console_platform": "Selecteer een Switch-platform voor een Nintendo-speler en een PlayStation- of pc-platform voor een mediaspeler.",
       "psn_incomplete": "Selecteer de persoon en voer het NPSSO-token in.",
       "invalid_npsso": "PSN accepteert het NPSSO-token niet. Haal een nieuw token op en probeer het opnieuw.",
       "psn_cannot_connect": "Kan geen verbinding maken met PSN. Probeer het later opnieuw."

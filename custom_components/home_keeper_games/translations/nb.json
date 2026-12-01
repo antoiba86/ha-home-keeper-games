@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Konsoller",
-        "description": "Biblioteket registrerer spilløkter fra mediespilleren til hver konsoll i integrasjonen PlayStation Network.",
+        "description": "Biblioteket logger spilløkter fra hver konsoll: mediespilleren på en PlayStation Network-konsoll eller spillersensoren i Nintendo Switch foreldrekontroll. For en Nintendo-spiller lagrer det spilletiden for hvert spill for hver dag.",
         "data": {
           "keep": "Konsoller",
           "entity_id": "Ny konsoll",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Fjern valget av en konsoll for å stoppe spilløktene fra den.",
-          "entity_id": "Valgfritt. Mediespilleren til en PlayStation-konsoll.",
+          "entity_id": "Valgfritt. Mediespilleren på en PlayStation-konsoll eller sensoren for brukt skjermtid for en Nintendo-spiller.",
           "person_id": "Personen som spiller på den nye konsollen.",
           "platform": "Plattformen til den nye konsollen."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch godtar ikke klient-ID-en og klienthemmeligheten.",
       "cannot_connect": "Kan ikke koble til Twitch. Prøv igjen senere.",
       "igdb_keys_incomplete": "Skriv inn klient-ID-en og klienthemmeligheten.",
-      "console_incomplete": "Velg mediespilleren og personen for den nye konsollen.",
-      "console_exists": "Denne mediespilleren er allerede en konsoll.",
+      "console_incomplete": "Velg entiteten og personen for den nye konsollen.",
+      "console_exists": "Denne entiteten er allerede en konsoll.",
+      "console_platform": "Velg en Switch-plattform for en Nintendo-spiller og en PlayStation- eller PC-plattform for en mediespiller.",
       "psn_incomplete": "Velg spilleren, og skriv inn NPSSO-tokenet.",
       "invalid_npsso": "PSN godtar ikke NPSSO-tokenet. Hent et nytt token, og prøv igjen.",
       "psn_cannot_connect": "Kan ikke koble til PSN. Prøv igjen senere."

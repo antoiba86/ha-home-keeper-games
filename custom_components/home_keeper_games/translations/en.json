@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Consoles",
-        "description": "The library logs play sessions from the media player of each console of the PlayStation Network integration.",
+        "description": "The library logs play sessions from each console: the media player of a PlayStation Network console, or the player sensor of Nintendo Switch Parental Controls. For a Nintendo player, it sets the play time of each game for each day.",
         "data": {
           "keep": "Consoles",
           "entity_id": "New console",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Clear a console to stop its play sessions.",
-          "entity_id": "Optional. The media player of a PlayStation console.",
+          "entity_id": "Optional. The media player of a PlayStation console, or the used screen time sensor of a Nintendo player.",
           "person_id": "The person who plays on the new console.",
           "platform": "The platform of the new console."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch does not accept the client ID and the client secret.",
       "cannot_connect": "Cannot connect to Twitch. Try again later.",
       "igdb_keys_incomplete": "Enter the client ID and the client secret.",
-      "console_incomplete": "Select the media player and the person of the new console.",
-      "console_exists": "This media player is already a console.",
+      "console_incomplete": "Select the entity and the person of the new console.",
+      "console_exists": "This entity is already a console.",
+      "console_platform": "Select a Switch platform for a Nintendo player, and a PlayStation or PC platform for a media player.",
       "psn_incomplete": "Select the person and enter the NPSSO token.",
       "invalid_npsso": "PSN does not accept the NPSSO token. Get a new token and try again.",
       "psn_cannot_connect": "Cannot connect to PSN. Try again later."

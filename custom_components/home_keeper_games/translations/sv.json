@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Konsoler",
-        "description": "Biblioteket registrerar spelsessioner från mediaspelaren för varje konsol i integrationen PlayStation Network.",
+        "description": "Biblioteket loggar spelsessioner från varje konsol: mediaspelaren på en PlayStation Network-konsol eller spelarsensorn i Nintendo Switch föräldrakontroll. För en Nintendo-spelare sparar det speltiden för varje spel för varje dag.",
         "data": {
           "keep": "Konsoler",
           "entity_id": "Ny konsol",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Avmarkera en konsol för att stoppa dess spelsessioner.",
-          "entity_id": "Valfritt. Mediaspelaren för en PlayStation-konsol.",
+          "entity_id": "Valfritt. Mediaspelaren på en PlayStation-konsol eller sensorn för använd skärmtid för en Nintendo-spelare.",
           "person_id": "Personen som spelar på den nya konsolen.",
           "platform": "Plattformen för den nya konsolen."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch godtar inte klient-ID:t och klienthemligheten.",
       "cannot_connect": "Det går inte att ansluta till Twitch. Försök igen senare.",
       "igdb_keys_incomplete": "Ange klient-ID:t och klienthemligheten.",
-      "console_incomplete": "Välj mediaspelaren och personen för den nya konsolen.",
-      "console_exists": "Den här mediaspelaren är redan en konsol.",
+      "console_incomplete": "Välj entiteten och personen för den nya konsolen.",
+      "console_exists": "Den här entiteten är redan en konsol.",
+      "console_platform": "Välj en Switch-plattform för en Nintendo-spelare och en PlayStation- eller PC-plattform för en mediaspelare.",
       "psn_incomplete": "Välj spelaren och ange NPSSO-token.",
       "invalid_npsso": "PSN godtar inte NPSSO-token. Hämta en ny token och försök igen.",
       "psn_cannot_connect": "Det går inte att ansluta till PSN. Försök igen senare."

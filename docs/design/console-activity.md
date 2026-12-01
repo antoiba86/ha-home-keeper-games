@@ -1,11 +1,13 @@
 ---
 title: Console activity
-summary: How the activity listener turns the media player of a PlayStation console into play sessions, and how it finds or adds the game.
+summary: How the activity listener turns the media player of a PlayStation console into play sessions, how the Nintendo listener sets the daily play time of a Switch player, and how both find or add the game.
 implements:
   - custom_components/home_keeper_games/activity.py
   - custom_components/home_keeper_games/activity_listener.py
+  - custom_components/home_keeper_games/nintendo.py
+  - custom_components/home_keeper_games/nintendo_listener.py
 related: [store-models, catalog-igdb, events-api, psn-sync]
-source_hash: a6fb498bbc0d
+source_hash: a23b7d3145bf
 ---
 
 # Console activity
@@ -13,7 +15,9 @@ source_hash: a6fb498bbc0d
 An admin adds a console in the options of the integration: a media player of the
 PlayStation Network integration, the person who plays on it, and its platform. While the
 console plays a game, the listener keeps a play session open. When the game changes or
-the console stops, the session closes and its minutes go on the play time.
+the console stops, the session closes and its minutes go on the play time. A console can
+also be a player of Nintendo Switch Parental Controls: then the library sets 1 session for
+each game and day from the daily usage report of that player.
 
 ## Goals
 
@@ -32,8 +36,10 @@ the console stops, the session closes and its minutes go on the play time.
 - A direct connection to PSN in the listener. It reads the core PlayStation Network
   integration. The trophies and the PSN play time come from the PSN sync
   ([psn-sync](psn-sync.md)).
-- Nintendo and other sources. The console record has a `source`, so a later source
-  adds a value, not a new shape.
+- Other sources, such as Xbox or Steam. The console record has a `source`, so a later
+  source adds a value, not a new shape.
+- The start and the end of a Nintendo session. The usage report gives only the minutes of
+  each game for today.
 - Sessions shorter than 1 minute. They are deleted.
 
 ## Design
@@ -86,11 +92,30 @@ calls `add_game` with `needs_details: true`. A new game gets a digital copy on t
 platform of the console. "Change IGDB game" in the tab corrects a wrong match. The PSN
 sync adds its games with the same function.
 
+### Nintendo
+
+A console of source `nintendo` is the player sensor of Nintendo Switch Parental Controls
+(`sensor.*`, the used screen time of 1 player), on `switch2` or `switch`. The form finds
+the source from the entity domain. `nintendo_listener.NintendoListener` watches the
+sensor. A change calls `nintendo_parental_controls.player_usage_report` with the sensor
+and its device, at most 1 time in 5 minutes and 1 more time at the end of the 5 minutes
+(a `Debouncer`). A pass also runs 30 s after the start. The reply is the apps of today
+with their minutes and no id. `nintendo.usage_apps` keeps the titles with 1 minute or
+more, 1 time each. `activity.match_game` finds the game by its title, else
+`async_add_game` adds it. `store.set_day_session` keeps 1 closed session for each person,
+game, platform and day (`models.day_session`), with no start and no end. The first report
+adds it (`session_logged`). A report with more minutes changes it (`session_updated`),
+and only the added minutes go on the play time. A report with the same or fewer minutes
+changes nothing.
+
 ## Trade-offs
 
 - **The core PSN integration** over **an own PSN client**: no token in this
   integration, and Home Assistant keeps the login. The cost is a poll interval of that
   integration, so a session can start or end up to 1 poll late.
+- **1 session for each day** over **1 session for each report**: the Play log shows 1
+  row for each game and day. The cost is that the minutes after the last report of a day
+  are lost when the sensor starts the next day.
 - **Close at stop** over **keep open over a restart**: a restart splits a session in 2,
   and the time of the restart does not count as play.
 
@@ -98,4 +123,6 @@ sync adds its games with the same function.
 
 - The option key `consoles` and its record keys.
 - The session `source` value `psn` and the meaning of `external_id` (the PSN title id).
-- The event `session_started`.
+- The session `source` value `nintendo`, 1 session for each person, game, platform and day.
+- A console record of source `nintendo` with a `sensor.*` entity.
+- The events `session_started` and `session_updated`.

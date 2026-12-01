@@ -101,8 +101,12 @@ class ActivityListener:
 
     @property
     def consoles(self) -> list[dict[str, str]]:
-        """The valid consoles of the options."""
-        return activity.clean_consoles(self._entry.options.get(CONF_CONSOLES))
+        """The valid PSN consoles of the options."""
+        return [
+            c
+            for c in activity.clean_consoles(self._entry.options.get(CONF_CONSOLES))
+            if c["source"] == "psn"
+        ]
 
     async def async_start(self) -> None:
         """Restore the open sessions and watch the consoles."""

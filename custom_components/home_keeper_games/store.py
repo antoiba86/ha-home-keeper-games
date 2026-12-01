@@ -47,6 +47,7 @@ from .const import (
     EVENT_SESSION_DELETED,
     EVENT_SESSION_LOGGED,
     EVENT_SESSION_STARTED,
+    EVENT_SESSION_UPDATED,
     EVENT_SETTINGS_UPDATED,
     EVENT_SHELF_ADDED,
     EVENT_SHELF_REMOVED,
@@ -784,6 +785,61 @@ class LibraryStore:
             (EVENT_SESSION_LOGGED, events.session_event_data(game, session, origin))
         ]
         fired += self._session_progress(game, session, minutes, origin)
+        await self._commit(fired)
+        return dict(session)
+
+    async def set_day_session(
+        self,
+        *,
+        game_id: str,
+        person_id: str,
+        platform: str,
+        source: str,
+        day: str,
+        minutes: int,
+        origin: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Set the play time of 1 day from a daily usage report.
+
+        The first report of the day adds a closed session (``session_logged``).
+        A later report with more minutes changes it (``session_updated``), and
+        only the added minutes go on the progress row. A report with the same or
+        fewer minutes changes nothing. Less than 1 minute adds no session, and the
+        reply is None.
+        """
+        game = self.game(game_id)
+        session = models.day_session(
+            self.state,
+            source=source,
+            person_id=person_id,
+            game_id=game_id,
+            platform=platform,
+            day=day,
+        )
+        if session is None:
+            if minutes < 1:
+                return None
+            session = models.build_day_session(
+                game_id=game_id,
+                person_id=person_id,
+                platform=platform,
+                source=source,
+                day=day,
+                minutes=minutes,
+                now=now(),
+            )
+            event, added = EVENT_SESSION_LOGGED, session["minutes"]
+        else:
+            added = min(minutes, models.MAX_SESSION_MINUTES) - int(
+                session["minutes"] or 0
+            )
+            if added < 1:
+                return dict(session)
+            session = {**session, "minutes": session["minutes"] + added}
+            event = EVENT_SESSION_UPDATED
+        self.state["sessions"][session["id"]] = session
+        fired: list[Event] = [(event, events.session_event_data(game, session, origin))]
+        fired += self._session_progress(game, session, added, origin)
         await self._commit(fired)
         return dict(session)
 

@@ -32,6 +32,7 @@ from .const import DOMAIN, OVERDUE_CHECK_INTERVAL_S, PLATFORMS, SIGNAL_STORE_CHA
 from .coordinator import LibraryCoordinator
 from .igdb import IgdbClient, igdb_urls
 from .loan_sync import LoanSync
+from .nintendo_listener import NintendoListener
 from .psn_sync import PsnSync
 from .services import async_register_services
 from .store import LibraryStore, today
@@ -91,6 +92,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: LibraryConfigEntry) -> b
     coordinator.activity = ActivityListener(hass, entry, coordinator)
     await coordinator.activity.async_start()
     entry.async_on_unload(lambda: coordinator.activity.async_stop())
+    coordinator.nintendo = NintendoListener(hass, entry, coordinator)
+    coordinator.nintendo.async_start()
+    entry.async_on_unload(lambda: coordinator.nintendo.async_stop())
     coordinator.psn = PsnSync(hass, entry, coordinator)
     coordinator.psn.async_start()
     entry.async_on_unload(lambda: coordinator.psn.async_stop())
@@ -132,6 +136,8 @@ async def _async_entry_updated(hass: HomeAssistant, entry: LibraryConfigEntry) -
     coordinator.async_check_settings()
     coordinator.activity.async_stop()
     await coordinator.activity.async_start()
+    coordinator.nintendo.async_stop()
+    coordinator.nintendo.async_start()
     coordinator.psn.async_stop()
     coordinator.psn.async_start()
 

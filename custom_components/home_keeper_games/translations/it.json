@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Console di gioco",
-        "description": "La biblioteca registra le sessioni di gioco dal lettore multimediale di ogni console dell'integrazione PlayStation Network.",
+        "description": "La libreria registra le sessioni di gioco di ogni console: il lettore multimediale di una console PlayStation Network o il sensore del giocatore del Filtro famiglia di Nintendo Switch. Per un giocatore Nintendo, salva il tempo di gioco di ogni gioco per ogni giorno.",
         "data": {
           "keep": "Console di gioco",
           "entity_id": "Nuova console",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Deseleziona una console per fermare le sue sessioni di gioco.",
-          "entity_id": "Facoltativo. Il lettore multimediale di una console PlayStation.",
+          "entity_id": "Facoltativo. Il lettore multimediale di una console PlayStation o il sensore del tempo di utilizzo di un giocatore Nintendo.",
           "person_id": "La persona che gioca sulla nuova console.",
           "platform": "La piattaforma della nuova console."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch non accetta l'ID client e il segreto client.",
       "cannot_connect": "Impossibile connettersi a Twitch. Riprova più tardi.",
       "igdb_keys_incomplete": "Inserisci l'ID client e il segreto client.",
-      "console_incomplete": "Seleziona il lettore multimediale e la persona della nuova console.",
-      "console_exists": "Questo lettore multimediale è già una console.",
+      "console_incomplete": "Seleziona l'entità e la persona della nuova console.",
+      "console_exists": "Questa entità è già una console.",
+      "console_platform": "Seleziona una piattaforma Switch per un giocatore Nintendo e una piattaforma PlayStation o PC per un lettore multimediale.",
       "psn_incomplete": "Seleziona la persona e inserisci il token NPSSO.",
       "invalid_npsso": "PSN non accetta il token NPSSO. Ottieni un nuovo token e riprova.",
       "psn_cannot_connect": "Impossibile connettersi a PSN. Riprova più tardi."

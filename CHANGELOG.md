@@ -5,6 +5,15 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b16] - 2026-12-01
+
+### Added
+
+- **[Nintendo Switch play time](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/nintendo).**
+  Add the player of Nintendo Switch Parental Controls as a console in the options, and the
+  library logs the play time of each Switch game for each day. A game that the library
+  does not have is added.
+
 ## [0.5.0b15] - 2026-11-30
 
 ### Added
