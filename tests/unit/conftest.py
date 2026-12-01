@@ -46,6 +46,7 @@ _PURE_MODULES = (
     "csv_io",
     "import_export",
     "wishlist",
+    "nintendo",
     "activity",
     "psn",
     "loan_tasks",

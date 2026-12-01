@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Consoles de jeu",
-        "description": "La bibliothèque enregistre les sessions de jeu depuis le lecteur multimédia de chaque console de l'intégration PlayStation Network.",
+        "description": "La bibliothèque enregistre les sessions de jeu de chaque console : le lecteur multimédia d'une console PlayStation Network ou le capteur de joueur du Contrôle parental Nintendo Switch. Pour un joueur Nintendo, elle enregistre le temps de jeu de chaque jeu pour chaque jour.",
         "data": {
           "keep": "Consoles de jeu",
           "entity_id": "Nouvelle console",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Décochez une console pour arrêter ses sessions de jeu.",
-          "entity_id": "Facultatif. Le lecteur multimédia d'une console PlayStation.",
+          "entity_id": "Facultatif. Le lecteur multimédia d'une console PlayStation ou le capteur de temps d'écran d'un joueur Nintendo.",
           "person_id": "La personne qui joue sur la nouvelle console.",
           "platform": "La plateforme de la nouvelle console."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch n'accepte pas l'ID client et le secret client.",
       "cannot_connect": "Impossible de se connecter à Twitch. Réessayez plus tard.",
       "igdb_keys_incomplete": "Saisissez l'ID client et le secret client.",
-      "console_incomplete": "Sélectionnez le lecteur multimédia et la personne de la nouvelle console.",
-      "console_exists": "Ce lecteur multimédia est déjà une console.",
+      "console_incomplete": "Sélectionnez l'entité et la personne de la nouvelle console.",
+      "console_exists": "Cette entité est déjà une console.",
+      "console_platform": "Sélectionnez une plateforme Switch pour un joueur Nintendo et une plateforme PlayStation ou PC pour un lecteur multimédia.",
       "psn_incomplete": "Sélectionnez la personne et saisissez le jeton NPSSO.",
       "invalid_npsso": "PSN n'accepte pas le jeton NPSSO. Obtenez un nouveau jeton et réessayez.",
       "psn_cannot_connect": "Impossible de se connecter à PSN. Réessayez plus tard."

@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "游戏机",
-        "description": "游戏库会从 PlayStation Network 集成中每台游戏机的媒体播放器记录游戏时段。",
+        "description": "媒体库会记录每台主机的游戏时段：PlayStation Network 主机的媒体播放器，或 Nintendo Switch 家长控制的玩家传感器。对于 Nintendo 玩家，它会按天保存每个游戏的游戏时间。",
         "data": {
           "keep": "游戏机",
           "entity_id": "新游戏机",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "取消选择一台游戏机即可停止记录它的游戏时段。",
-          "entity_id": "可选。PlayStation 游戏机的媒体播放器。",
+          "entity_id": "可选。PlayStation 主机的媒体播放器，或 Nintendo 玩家的已用屏幕时间传感器。",
           "person_id": "在新游戏机上玩游戏的人员。",
           "platform": "新游戏机的平台。"
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch 不接受该客户端 ID 和客户端密钥。",
       "cannot_connect": "无法连接到 Twitch。请稍后重试。",
       "igdb_keys_incomplete": "请输入客户端 ID 和客户端密钥。",
-      "console_incomplete": "请选择新游戏机的媒体播放器和人员。",
-      "console_exists": "此媒体播放器已经是一台游戏机。",
+      "console_incomplete": "请选择新主机的实体和人员。",
+      "console_exists": "此实体已经是主机。",
+      "console_platform": "请为 Nintendo 玩家选择 Switch 平台，为媒体播放器选择 PlayStation 或 PC 平台。",
       "psn_incomplete": "请选择人员并输入 NPSSO 令牌。",
       "invalid_npsso": "PSN 不接受该 NPSSO 令牌。请获取新的令牌后重试。",
       "psn_cannot_connect": "无法连接到 PSN。请稍后重试。"

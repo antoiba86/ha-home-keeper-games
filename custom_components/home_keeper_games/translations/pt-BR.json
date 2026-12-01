@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Consoles de jogo",
-        "description": "A biblioteca registra sessões de jogo a partir do reprodutor de mídia de cada console da integração PlayStation Network.",
+        "description": "A biblioteca registra sessões de jogo de cada console: o reprodutor de mídia de um console da PlayStation Network ou o sensor de jogador do Controle parental do Nintendo Switch. Para um jogador da Nintendo, ela salva o tempo de jogo de cada jogo por dia.",
         "data": {
           "keep": "Consoles de jogo",
           "entity_id": "Console novo",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Desmarque um console para parar as sessões de jogo dele.",
-          "entity_id": "Opcional. O reprodutor de mídia de um console PlayStation.",
+          "entity_id": "Opcional. O reprodutor de mídia de um console PlayStation ou o sensor de tempo de uso de um jogador da Nintendo.",
           "person_id": "A pessoa que joga no console novo.",
           "platform": "A plataforma do console novo."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "A Twitch não aceita o ID do cliente e o segredo do cliente.",
       "cannot_connect": "Não é possível conectar à Twitch. Tente novamente mais tarde.",
       "igdb_keys_incomplete": "Insira o ID do cliente e o segredo do cliente.",
-      "console_incomplete": "Selecione o reprodutor de mídia e a pessoa do console novo.",
-      "console_exists": "Este reprodutor de mídia já é um console.",
+      "console_incomplete": "Selecione a entidade e a pessoa do novo console.",
+      "console_exists": "Esta entidade já é um console.",
+      "console_platform": "Selecione uma plataforma Switch para um jogador da Nintendo e uma plataforma PlayStation ou PC para um reprodutor de mídia.",
       "psn_incomplete": "Selecione a pessoa e digite o token NPSSO.",
       "invalid_npsso": "A PSN não aceita o token NPSSO. Obtenha um novo token e tente novamente.",
       "psn_cannot_connect": "Não é possível conectar à PSN. Tente novamente mais tarde."

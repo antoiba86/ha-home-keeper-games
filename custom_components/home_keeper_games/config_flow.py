@@ -61,6 +61,7 @@ from .const import (
 from .home_keeper import async_check, placeholders
 from .igdb import IgdbClient, igdb_urls
 from .models import LibraryError
+from .nintendo import NINTENDO_PLATFORMS, SENSOR_PREFIX, USAGE_DOMAIN
 from .psn import clean_accounts
 
 _IGDB_KEYS = (CONF_IGDB_CLIENT_ID, CONF_IGDB_CLIENT_SECRET)
@@ -162,7 +163,14 @@ class LibraryConfigFlow(ConfigFlow, domain=DOMAIN):
         return LibraryOptionsFlow()
 
 
-_PLATFORM_LABELS = {"ps5": "PS5", "ps4": "PS4", "ps3": "PS3", "pc": "PC"}
+_PLATFORM_LABELS = {
+    "ps5": "PS5",
+    "ps4": "PS4",
+    "ps3": "PS3",
+    "pc": "PC",
+    "switch2": "Switch 2",
+    "switch": "Switch",
+}
 
 
 def _consoles_schema(
@@ -188,7 +196,12 @@ def _consoles_schema(
             SelectSelector(SelectSelectorConfig(options=keep, multiple=True))
         )
     fields[vol.Optional("entity_id")] = EntitySelector(
-        EntitySelectorConfig(domain="media_player")
+        EntitySelectorConfig(
+            filter=[
+                {"domain": "media_player"},
+                {"domain": "sensor", "integration": USAGE_DOMAIN},
+            ]
+        )
     )
     fields[vol.Optional("person_id")] = SelectSelector(
         SelectSelectorConfig(
@@ -202,7 +215,7 @@ def _consoles_schema(
         SelectSelectorConfig(
             options=[
                 SelectOptionDict(value=key, label=_PLATFORM_LABELS[key])
-                for key in CONSOLE_PLATFORMS
+                for key in (*CONSOLE_PLATFORMS, *NINTENDO_PLATFORMS)
             ]
         )
     )
@@ -223,11 +236,18 @@ def consoles_from_input(
         return out, "console_incomplete"
     if any(c["entity_id"] == entity_id for c in out):
         return out, "console_exists"
+    # A player sensor of Nintendo Switch Parental Controls is a Nintendo console.
+    source = "nintendo" if entity_id.startswith(SENSOR_PREFIX) else "psn"
+    platform = str(user_input.get("platform") or "ps5")
+    if platform not in (
+        NINTENDO_PLATFORMS if source == "nintendo" else CONSOLE_PLATFORMS
+    ):
+        return out, "console_platform"
     new = {
         "entity_id": entity_id,
         "person_id": person_id,
-        "platform": str(user_input.get("platform") or "ps5"),
-        "source": "psn",
+        "platform": platform,
+        "source": source,
     }
     return clean_consoles([*out, new]), None
 

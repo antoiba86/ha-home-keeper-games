@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/store.py
   - custom_components/home_keeper_games/models.py
 related: [architecture, events-api, people-privilege, csv-import-export]
-source_hash: 30714f1a074a
+source_hash: 4a3f618adb62
 ---
 
 # Store and models
@@ -108,6 +108,8 @@ listener. A listener that fails is logged and the others still run. The listener
   sessions; `list_sessions` reads them, the newest first.
   `start_session` and `end_session` open and close a session of a console listener
   ([console-activity](console-activity.md)). An open session has `minutes: null`.
+  `set_day_session` keeps 1 session for each day of a daily usage report and adds only
+  the new minutes.
 - **PSN sync.** `apply_psn_sync` writes the rows of a PSN pass and the `psn` record of the
   person. Only it sets `trophies`. The PSN values replace the play time and the last
   played date of a row ([psn-sync](psn-sync.md)).

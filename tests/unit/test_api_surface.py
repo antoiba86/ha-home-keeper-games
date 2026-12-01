@@ -275,6 +275,7 @@ def _built() -> dict[str, dict[str, Any]]:
         ),
         const.EVENT_SESSION_STARTED: events.session_event_data(_GAME, _SESSION, None),
         const.EVENT_SESSION_LOGGED: events.session_event_data(_GAME, _SESSION, None),
+        const.EVENT_SESSION_UPDATED: events.session_event_data(_GAME, _SESSION, None),
         const.EVENT_SESSION_DELETED: events.session_event_data(_GAME, _SESSION, None),
         const.EVENT_LOAN_STARTED: events.loan_event_data(_GAME, _LOAN, None),
         const.EVENT_LOAN_RETURNED: events.loan_event_data(_GAME, _LOAN, None),

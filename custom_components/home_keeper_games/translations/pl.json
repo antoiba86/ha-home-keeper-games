@@ -47,7 +47,7 @@
       },
       "consoles": {
         "title": "Konsole",
-        "description": "Biblioteka zapisuje sesje gry z odtwarzacza multimediów każdej konsoli integracji PlayStation Network.",
+        "description": "Biblioteka zapisuje sesje gry z każdej konsoli: z odtwarzacza multimedialnego konsoli PlayStation Network lub z czujnika gracza Kontroli rodzicielskiej Nintendo Switch. Dla gracza Nintendo zapisuje czas gry każdej gry za każdy dzień.",
         "data": {
           "keep": "Konsole",
           "entity_id": "Nowa konsola",
@@ -56,7 +56,7 @@
         },
         "data_description": {
           "keep": "Odznacz konsolę, aby zatrzymać jej sesje gry.",
-          "entity_id": "Opcjonalne. Odtwarzacz multimediów konsoli PlayStation.",
+          "entity_id": "Opcjonalnie. Odtwarzacz multimedialny konsoli PlayStation lub czujnik wykorzystanego czasu gracza Nintendo.",
           "person_id": "Osoba, która gra na nowej konsoli.",
           "platform": "Platforma nowej konsoli."
         }
@@ -81,8 +81,9 @@
       "invalid_igdb_auth": "Twitch nie akceptuje identyfikatora klienta i sekretu klienta.",
       "cannot_connect": "Nie można połączyć się z Twitch. Spróbuj ponownie później.",
       "igdb_keys_incomplete": "Wpisz identyfikator klienta i sekret klienta.",
-      "console_incomplete": "Wybierz odtwarzacz multimediów i osobę nowej konsoli.",
-      "console_exists": "Ten odtwarzacz multimediów jest już konsolą.",
+      "console_incomplete": "Wybierz encję i osobę nowej konsoli.",
+      "console_exists": "Ta encja jest już konsolą.",
+      "console_platform": "Wybierz platformę Switch dla gracza Nintendo, a platformę PlayStation lub PC dla odtwarzacza multimedialnego.",
       "psn_incomplete": "Wybierz osobę i wpisz token NPSSO.",
       "invalid_npsso": "PSN nie akceptuje tokenu NPSSO. Uzyskaj nowy token i spróbuj ponownie.",
       "psn_cannot_connect": "Nie można połączyć się z PSN. Spróbuj ponownie później."

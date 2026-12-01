@@ -144,7 +144,7 @@ def progress_updated_event_data(
 def session_event_data(
     game: dict[str, Any], session: dict[str, Any], origin: str | None
 ) -> dict[str, Any]:
-    """The payload of ``session_logged`` and ``session_deleted``."""
+    """The payload of the ``session_logged``, ``_updated`` and ``_deleted`` events."""
     return {
         **game_event_data(game, origin, session["person_id"]),
         "session_id": session["id"],
