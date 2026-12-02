@@ -65,6 +65,9 @@ def test_source_order(first, token, order) -> None:
             "Ni no Kuni: La ira de la Bruja Blanca",
         ),
         ("Gran Turismo 7 \u2014 PlayStation 4", "Gran Turismo 7"),
+        ("Super   Mario  Odyssey", "Super Mario Odyssey"),
+        ("Hades: PS5 - Rift", "Hades - Rift"),
+        ("Hades - PS5 - Bonus Pack", "Hades - Bonus Pack"),
         ("PlayStation 5", ""),
         ("", ""),
         (None, ""),
@@ -76,6 +79,8 @@ def test_clean_title(text, title) -> None:
 
 def test_clean_title_cuts_a_long_title() -> None:
     assert b.clean_title("A" * 300) == "A" * 200
+    # A cut that ends in a separator drops it.
+    assert b.clean_title("A" * 198 + " - B") == "A" * 198
 
 
 @pytest.mark.parametrize(
