@@ -425,7 +425,7 @@ async def test_user_flow_stores_checked_keys(
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {"igdb_client_id": "cid", "igdb_client_secret": "s"}
-    assert result["options"] == {"currency": "EUR"}
+    assert result["options"] == {"currency": "EUR", "barcode_source": "scandex"}
 
 
 async def test_user_flow_with_no_keys(hass, persons, hk_entry, aioclient_mock) -> None:

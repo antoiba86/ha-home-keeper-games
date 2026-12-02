@@ -27,7 +27,7 @@ test.describe('Loans', { tag: '@responsive' }, () => {
     const dialog = tab.locator('.hkl-dialog');
     await expect(dialog.locator('h2')).toHaveText('Lend game');
     await dialog.locator('[name="party"]').fill(PARTY);
-    await dialog.locator('[name="due"]').fill('2026-12-01');
+    await dialog.locator('[name="due"]').fill('2099-12-01');
     await expect(dialog.locator('[name="add_task"]')).toBeChecked();
     await dialog.locator('[data-k="d-submit"]').click();
     await expect(dialog).toHaveCount(0);

@@ -5,6 +5,15 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b17] - 2026-12-02
+
+### Added
+
+- **[Barcode lookup](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress#barcode-lookup).**
+  For a new barcode, ScanDex or UPCitemdb gives the game name, and IGDB gives the details
+  and the cover. With a ScanDex token in Configure, you select the service that the
+  library asks first; with no token, the library uses UPCitemdb.
+
 ## [0.5.0b16] - 2026-12-01
 
 ### Added
