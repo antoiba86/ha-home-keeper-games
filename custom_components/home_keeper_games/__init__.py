@@ -28,6 +28,7 @@ from homeassistant.helpers.typing import ConfigType
 from . import backend_i18n, card, covers, frontend_assets, home_keeper, websocket_api
 from .activity_listener import ActivityListener
 from .api_surface import SERVICE_NAMES
+from .barcode_client import BarcodeClient, barcode_urls
 from .const import DOMAIN, OVERDUE_CHECK_INTERVAL_S, PLATFORMS, SIGNAL_STORE_CHANGED
 from .coordinator import LibraryCoordinator
 from .igdb import IgdbClient, igdb_urls
@@ -59,6 +60,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: LibraryConfigEntry) -> b
     coordinator = LibraryCoordinator(hass, entry, store)
     coordinator.igdb = IgdbClient(
         hass, lambda: coordinator.igdb_keys, **igdb_urls(os.environ)
+    )
+    coordinator.barcodes = BarcodeClient(
+        hass,
+        lambda: coordinator.scandex_token,
+        lambda: coordinator.barcode_source,
+        **barcode_urls(os.environ),
     )
     coordinator.wishlist_sync = WishlistSync(hass, coordinator)
     coordinator.loan_sync = LoanSync(hass, coordinator)

@@ -7,12 +7,16 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-client-ID",
-          "igdb_client_secret": "Twitch-clientgeheim"
+          "igdb_client_secret": "Twitch-clientgeheim",
+          "scandex_token": "ScanDex-token",
+          "barcode_source": "Bron voor barcodes"
         },
         "data_description": {
           "currency": "Een code van 3 letters, bijvoorbeeld EUR of USD.",
           "igdb_client_id": "Optioneel. Maak een applicatie op dev.twitch.tv om de IGDB-sleutels te krijgen.",
-          "igdb_client_secret": "Optioneel. Laat leeg om het opgeslagen geheim te houden."
+          "igdb_client_secret": "Optioneel. Laat leeg om het opgeslagen geheim te houden.",
+          "scandex_token": "Optioneel. Het API-token van je ScanDex-account. Laat leeg om het opgeslagen token te houden. Zonder token gebruikt de bibliotheek UPCitemdb.",
+          "barcode_source": "De dienst die het opzoeken van barcodes eerst vraagt. De andere dienst is de reserve."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Voer een valutacode van 3 letters in.",
       "invalid_igdb_auth": "Twitch accepteert de client-ID en het clientgeheim niet.",
       "cannot_connect": "Kan geen verbinding maken met Twitch. Probeer het later opnieuw.",
-      "igdb_keys_incomplete": "Voer de client-ID en het clientgeheim in."
+      "igdb_keys_incomplete": "Voer de client-ID en het clientgeheim in.",
+      "invalid_scandex_token": "ScanDex accepteert het token niet.",
+      "scandex_cannot_connect": "Kan geen verbinding maken met ScanDex. Probeer het later opnieuw."
     },
     "abort": {
       "already_configured": "Home Keeper Games is al ingesteld.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-client-ID",
-          "igdb_client_secret": "Twitch-clientgeheim"
+          "igdb_client_secret": "Twitch-clientgeheim",
+          "scandex_token": "ScanDex-token",
+          "scandex_remove": "ScanDex-token verwijderen",
+          "barcode_source": "Bron voor barcodes"
         },
         "data_description": {
           "currency": "Een code van 3 letters, bijvoorbeeld EUR of USD.",
           "igdb_client_id": "Optioneel. Maak een applicatie op dev.twitch.tv om de IGDB-sleutels te krijgen.",
-          "igdb_client_secret": "Optioneel. Laat leeg om het opgeslagen geheim te houden."
+          "igdb_client_secret": "Optioneel. Laat leeg om het opgeslagen geheim te houden.",
+          "scandex_token": "Optioneel. Het API-token van je ScanDex-account. Laat leeg om het opgeslagen token te houden. Zonder token gebruikt de bibliotheek UPCitemdb.",
+          "scandex_remove": "Verwijdert het opgeslagen token. De bibliotheek gebruikt dan UPCitemdb.",
+          "barcode_source": "De dienst die het opzoeken van barcodes eerst vraagt. De andere dienst is de reserve."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch accepteert de client-ID en het clientgeheim niet.",
       "cannot_connect": "Kan geen verbinding maken met Twitch. Probeer het later opnieuw.",
       "igdb_keys_incomplete": "Voer de client-ID en het clientgeheim in.",
+      "invalid_scandex_token": "ScanDex accepteert het token niet.",
+      "scandex_cannot_connect": "Kan geen verbinding maken met ScanDex. Probeer het later opnieuw.",
       "console_incomplete": "Selecteer de entiteit en de persoon van de nieuwe console.",
       "console_exists": "Deze entiteit is al een console.",
       "console_platform": "Selecteer een Switch-platform voor een Nintendo-speler en een PlayStation- of pc-platform voor een mediaspeler.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Opzoeken in IGDB",
-          "description": "Zoekt de titel in IGDB. Gebruikt de IGDB-game alleen als de titel gelijk is. Anders wordt alleen de titel toegevoegd en de game als onvolledig gemarkeerd."
+          "description": "Zoek de titel in IGDB. Met een barcode en zonder titel wordt eerst de naam van de barcode bij ScanDex of UPCitemdb opgehaald. Gebruik het IGDB-spel alleen als de titel gelijk is. Anders wordt alleen de titel toegevoegd en het spel als onvolledig gemarkeerd."
         },
         "platform": {
           "name": "Platform",

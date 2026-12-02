@@ -1,12 +1,14 @@
 ---
 title: Scan and barcode
-summary: The barcode rules, the camera scanner with its lazy decoder chunk, the scan flow of the tab, and the scan_barcode service with its duplicate choices.
+summary: The barcode rules, the camera scanner with its lazy decoder chunk, the scan flow of the tab, the barcode lookup with ScanDex and UPCitemdb, and the scan_barcode service with its duplicate choices.
 implements:
   - custom_components/home_keeper_games/frontend/src/scanner.ts
   - custom_components/home_keeper_games/frontend/src/zxing-decoder.ts
   - custom_components/home_keeper_games/frontend/src/tab-scan.ts
+  - custom_components/home_keeper_games/barcode.py
+  - custom_components/home_keeper_games/barcode_client.py
 related: [covers, store-models, frontend-tab-card, loans-home-keeper]
-source_hash: caad69b2e062
+source_hash: 38a0be0a3d9a
 ---
 
 # Scan and barcode
@@ -24,11 +26,13 @@ cannot read is typed by hand. Each scan calls the `scan_barcode` service.
 - **G3. Duplicates are a choice.** A game that is already in the library asks for Move
   here, Add 2nd copy or Skip.
 - **G4. A small bundle.** The barcode decoder loads only on a browser that needs it.
+- **G5. A name from the code.** A new code gets its game name from a barcode service, so
+  most scans need no typing. A failed lookup never stops a scan.
 
 ## Non-goals
 
-- Details from a barcode. A scan of a new code saves the code as the title, and the
-  user types the title. A lookup service is later work ([IDEAS.md](../../IDEAS.md)).
+- The IGDB id of ScanDex. Its terms do not allow it for other uses, so only the name
+  and the platform go to the IGDB search.
 - A photo of a whole shelf. That is in [IDEAS.md](../../IDEAS.md#shelf-photo).
 - Scans from the card. Scanning changes the catalog, so it is in the admin tab.
 
@@ -50,17 +54,13 @@ only when it is an EAN-8, UPC-A or EAN-13 with a correct check digit, so a title
 `zxing-decoder.ts` with a dynamic import, so Rollup puts `@zxing/library` in a separate
 chunk. The decoder imports only the UPC and EAN readers.
 
-- On a page that is not a secure context (`cameraNeedsHttps`), the setup step shows the
-  HTTPS message under the camera method and turns off **Start**. **Enter barcode** still
-  starts. If the camera step opens from its URL, it shows the same message and offers
-  **Enter barcode**.
+- On a page that is not a secure context (`cameraNeedsHttps`), the setup step and the
+  camera step show the HTTPS message and turn off **Start**. **Enter barcode** still works.
 - If the browser refuses the camera, the tab shows the reason and offers **Enter barcode**.
 - The torch button shows when the camera track has a torch.
 - The same code is ignored for 3 seconds (`makeCodeGate`), so 1 game is 1 scan.
-- The camera runs only on the camera step. Home Keeper redraws its panel when the data
-  changes, and that moves the tab out of the page and back in. So the tab stops the
-  camera only when it is still out of the page after the redraw, and it starts the
-  camera again when it comes back.
+- The camera runs only on the camera step. A data change makes Home Keeper move the tab
+  out of the page and back, so the tab stops the camera only if it stays out.
 - A browser can pause a video that leaves the page. The Home Assistant app for Android,
   with **Autoplay videos** off, then refuses a `play()` that no tap started. So a render
   of the tab keeps the video slot in the page (`dom.replaceKeeping`).
@@ -96,13 +96,24 @@ barcode as the title.
 In borrowed mode each scan calls `borrow_game` with the barcode, the lender and the due date
 of the session, and adds no copy ([loans-home-keeper](loans-home-keeper.md)).
 
+### Barcode lookup
+
+`barcode_client.BarcodeClient.async_lookup` sends a code of 8 to 14 digits to the services
+in the order of the option `barcode_source` (`barcode.source_order`). ScanDex needs the
+token of the entry data, so with no token only UPCitemdb (free, no key) runs.
+`barcode.scandex_match` keeps the name and platform; `barcode.upcitemdb_match` cleans the
+shop title (`clean_title`). An error, a timeout (8 s), a refused token or a limit (429) goes
+to the next service. `services._barcode_game` then takes the oldest game with that title,
+else `add_game` with `lookup`, else the title with `needs_details`. `add_game` with
+`lookup`, a barcode and no title uses it too. The tests point both URLs at a fake server.
+
 ### The `scan_barcode` service
 
 1. Check the shelf. A missing `shelf_id` means no shelf.
 2. Clean the barcode. An empty value raises `field_required`.
-3. If no copy has the barcode, add a game with the barcode as its title and
-   `needs_details: true`, and add a copy with the barcode, the `platform` and the
-   `format`. The result is `not_found`.
+3. If no copy has the barcode, the [lookup](#barcode-lookup) runs. With a name, add a copy
+   to its game (with the platform of the service if the scan has none): `added`. Else add
+   a game with the code as its title and `needs_details`, and its copy: `not_found`.
 4. If the game has no copy, add a copy: `added`.
 5. If the game has copies, `on_duplicate` decides: `ask` returns `duplicate` with the
    copies and their locations, `skip` returns `skipped`, `move` moves a copy that is not
@@ -124,6 +135,8 @@ to-do item goes at once.
   on, and the user cannot find the game later. The cost is 1 stop for each miss.
 - **Ask on a duplicate** over **add a copy by default**: a scan of a shelf that is already
   in the library is the most common duplicate, and it means a move.
+- **The name, then the IGDB search** over **the IGDB id of ScanDex**: it keeps to the
+  ScanDex terms. The cost is a wrong match when 2 IGDB games have the same title.
 
 ## One-way doors
 
@@ -132,3 +145,5 @@ to-do item goes at once.
   `from_wishlist`.
 - The scan URL and its parameters `shelf`, `mode` and `step`.
 - The cleaned barcode as the key of the duplicate check.
+- The entry data key `scandex_token` and the option `barcode_source` (`scandex`,
+  `upcitemdb`).

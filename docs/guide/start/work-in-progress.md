@@ -7,7 +7,8 @@ the tab.
 ## What works now
 
 - The **Games** tab of the Home Keeper panel, with the rooms, shelves and items.
-- A barcode scan into a shelf. A new barcode asks for the title.
+- A barcode scan into a shelf. A [barcode lookup](#barcode-lookup) finds the name of a
+  new barcode, else the scan asks for the title.
 - Copies with a platform, a physical or digital format, and the barcode of the case.
 - [Play progress](#play-progress) for each person on each platform.
 - The [Play log](#play-log) of each person, with each play session.
@@ -61,6 +62,28 @@ own log.
 The Home Keeper export holds the section of Home Keeper Games. 1 export and 1 import move
 Home Keeper and Home Keeper Games together. The import adds a record or updates the record
 that matches, and never deletes a record that is not in the file.
+
+## Barcode lookup
+
+For a scanned barcode that no copy has, a barcode service gives the name of the game, and
+IGDB gives the details for that name, as for a title. The platform of the copy is the
+platform of the scan setup, or else the platform from the service. For a barcode that no
+service knows, the scan asks for the title.
+
+- **UPCitemdb** needs no setup. It gives 100 lookups a day and 6 lookups a minute for
+  each Home Assistant. A fast scan of a full shelf can go past the limit, and then the
+  scan asks for the titles.
+- **[ScanDex](https://scandex.gamery.app/documentation/api/)** knows more game editions.
+  It needs the API token of a ScanDex account.
+
+To add the ScanDex token, open **Configure** of Home Keeper Games in
+**Settings → Devices & services**. Then enter the token in **ScanDex token**. **Barcode source** sets
+the service that the library asks first. The other service is the fallback. To delete the
+token, select **Remove the ScanDex token**.
+
+Only the barcode goes to the service. The [Telegram blueprint](../automation/telegram.md)
+and other automations can use the lookup with `add_game`, `lookup: true` and a `barcode`
+with no title.
 
 ## IGDB game
 

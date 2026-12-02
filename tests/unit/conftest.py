@@ -41,6 +41,7 @@ _PURE_MODULES = (
     "const",
     "models",
     "catalog",
+    "barcode",
     "events",
     "projections",
     "csv_io",

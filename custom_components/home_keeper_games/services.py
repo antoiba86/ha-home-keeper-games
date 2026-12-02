@@ -33,7 +33,7 @@ from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 
-from . import catalog, csv_io, import_export, models, people, projections
+from . import activity, catalog, csv_io, import_export, models, people, projections
 from .api_surface import SERVICES, ServiceSpec
 from .backend_i18n import resolve_exception
 from .config_flow import clean_currency, merge_flow_input
@@ -464,6 +464,13 @@ async def _add_game_service(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
     lookup = data.pop("lookup", False)
     platform = data.pop("platform", None)
     igdb_id = data.pop("igdb_id", None)
+    code = models.barcode(data.get("barcode"))
+    if lookup and igdb_id is None and not data.get("title") and code is not None:
+        if found := models.find_game_by_barcode(ctx.store.state, code):
+            return {"game": ctx.game_reply(dict(found)), "existing": True}
+        # With no title, the barcode services give the name for the IGDB search.
+        if looked := await _barcode_game(ctx, code, platform):
+            return {"game": ctx.game_reply(looked[0]), "existing": looked[2]}
     if igdb_id is None and not (lookup and data.get("title")):
         game, existing = await _add_game(ctx, data)
         return {"game": ctx.game_reply(game), "existing": existing}
@@ -496,6 +503,35 @@ async def _add_game_service(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
     if image := catalog.image_id(raw):
         await async_store_igdb_cover(ctx.hass, ctx.coordinator, game["id"], image)
     return {"game": ctx.game_reply(ctx.store.game(game["id"])), "existing": existing}
+
+
+async def _barcode_game(
+    ctx: Ctx, code: str, platform: str | None
+) -> tuple[dict[str, Any], str | None, bool] | None:
+    """The game of the name that a barcode service gives for *code*.
+
+    Return ``(game, platform, existing)``, or None when no service knows the code.
+    A game with the same title is that game. Else the IGDB search adds it, or,
+    with no IGDB match or no keys, a game with that title that needs details.
+    *platform* wins over the platform of the service.
+    """
+    found = await ctx.coordinator.barcodes.async_lookup(code)
+    if found is None:
+        return None
+    title, platform = found["title"], platform or found["platform"]
+    if game_id := activity.match_game(
+        ctx.store.state, {"title": title, "title_id": None}, "barcode"
+    ):
+        return ctx.store.game(game_id), platform, True
+    try:
+        reply = await _add_game_service(
+            ctx, {"title": title, "lookup": True, "platform": platform}
+        )
+    except LibraryError as err:
+        _LOGGER.debug("The IGDB search of a barcode name failed: %s", err.key)
+        game, existing = await _add_game(ctx, {"title": title, "needs_details": True})
+        return game, platform, existing
+    return ctx.store.game(reply["game"]["id"]), platform, bool(reply["existing"])
 
 
 async def _search_catalog(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
@@ -620,6 +656,18 @@ async def _scan_barcode(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
             "game": ctx.game_reply(existing),
             "copy": copy,
             "existing_copies": _copies_with_location(ctx, existing["id"]),
+            "from_wishlist": from_wishlist,
+        }
+    if looked := await _barcode_game(ctx, code, data.get("platform")):
+        game, platform = looked[0], looked[1]
+        if platform:
+            copy_data["platform"] = platform
+        copy, from_wishlist = await _new_copy(ctx, {**copy_data, "game_id": game["id"]})
+        return {
+            "result": "added",
+            "game": ctx.game_reply(ctx.store.game(game["id"])),
+            "copy": copy,
+            "existing_copies": _copies_with_location(ctx, game["id"]),
             "from_wishlist": from_wishlist,
         }
     game, _ = await _add_game(ctx, {"barcode": code})

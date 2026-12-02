@@ -35,8 +35,6 @@ Nothing here is committed scope. When an item ships, remove it. The design docs 
   with a CSV or PDF download for an insurance claim. Admin-only.
 - **Phone walkthrough tour.** A second walkthrough capture at phone width: scan a shelf
   with **Enter barcode**, read the summary, set a status in the card.
-- **Barcode lookup.** Turn the EAN of a game case into a title with a product lookup
-  service, then search the catalog.
 
 ### Shelf photo
 

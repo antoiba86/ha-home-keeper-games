@@ -7,12 +7,16 @@
         "data": {
           "currency": "货币",
           "igdb_client_id": "Twitch 客户端 ID",
-          "igdb_client_secret": "Twitch 客户端密钥"
+          "igdb_client_secret": "Twitch 客户端密钥",
+          "scandex_token": "ScanDex 令牌",
+          "barcode_source": "条码来源"
         },
         "data_description": {
           "currency": "3 个字母的代码，例如 EUR 或 USD。",
           "igdb_client_id": "可选。在 dev.twitch.tv 创建应用以获取 IGDB 密钥。",
-          "igdb_client_secret": "可选。留空以保留已存储的密钥。"
+          "igdb_client_secret": "可选。留空以保留已存储的密钥。",
+          "scandex_token": "可选。你的 ScanDex 账户的 API 令牌。留空以保留已保存的令牌。没有令牌时，媒体库使用 UPCitemdb。",
+          "barcode_source": "条码查询首先使用的服务。另一个服务作为备用。"
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "请输入 3 个字母的货币代码。",
       "invalid_igdb_auth": "Twitch 不接受该客户端 ID 和客户端密钥。",
       "cannot_connect": "无法连接到 Twitch。请稍后重试。",
-      "igdb_keys_incomplete": "请输入客户端 ID 和客户端密钥。"
+      "igdb_keys_incomplete": "请输入客户端 ID 和客户端密钥。",
+      "invalid_scandex_token": "ScanDex 不接受该令牌。",
+      "scandex_cannot_connect": "无法连接到 ScanDex。请稍后再试。"
     },
     "abort": {
       "already_configured": "Home Keeper Games 已设置。",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "货币",
           "igdb_client_id": "Twitch 客户端 ID",
-          "igdb_client_secret": "Twitch 客户端密钥"
+          "igdb_client_secret": "Twitch 客户端密钥",
+          "scandex_token": "ScanDex 令牌",
+          "scandex_remove": "删除 ScanDex 令牌",
+          "barcode_source": "条码来源"
         },
         "data_description": {
           "currency": "3 个字母的代码，例如 EUR 或 USD。",
           "igdb_client_id": "可选。在 dev.twitch.tv 创建应用以获取 IGDB 密钥。",
-          "igdb_client_secret": "可选。留空以保留已存储的密钥。"
+          "igdb_client_secret": "可选。留空以保留已存储的密钥。",
+          "scandex_token": "可选。你的 ScanDex 账户的 API 令牌。留空以保留已保存的令牌。没有令牌时，媒体库使用 UPCitemdb。",
+          "scandex_remove": "删除已保存的令牌。之后媒体库使用 UPCitemdb。",
+          "barcode_source": "条码查询首先使用的服务。另一个服务作为备用。"
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch 不接受该客户端 ID 和客户端密钥。",
       "cannot_connect": "无法连接到 Twitch。请稍后重试。",
       "igdb_keys_incomplete": "请输入客户端 ID 和客户端密钥。",
+      "invalid_scandex_token": "ScanDex 不接受该令牌。",
+      "scandex_cannot_connect": "无法连接到 ScanDex。请稍后再试。",
       "console_incomplete": "请选择新主机的实体和人员。",
       "console_exists": "此实体已经是主机。",
       "console_platform": "请为 Nintendo 玩家选择 Switch 平台，为媒体播放器选择 PlayStation 或 PC 平台。",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "在 IGDB 中查找",
-          "description": "在 IGDB 中搜索该标题。仅当标题相同时才使用 IGDB 游戏。否则仅添加标题，并将游戏标记为不完整。"
+          "description": "在 IGDB 中查找标题。有条码但没有标题时，先从 ScanDex 或 UPCitemdb 获取条码的名称。只有标题相同时才使用 IGDB 游戏。否则只添加标题，并将游戏标记为不完整。"
         },
         "platform": {
           "name": "平台",

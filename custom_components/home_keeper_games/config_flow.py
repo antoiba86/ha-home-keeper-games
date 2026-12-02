@@ -26,6 +26,7 @@ import os
 from collections.abc import Mapping
 from typing import Any
 
+import aiohttp
 import voluptuous as vol
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -35,6 +36,7 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     EntitySelector,
     EntitySelectorConfig,
     SelectOptionDict,
@@ -47,13 +49,18 @@ from homeassistant.helpers.selector import (
 
 from . import people, psn_client
 from .activity import CONSOLE_PLATFORMS, clean_consoles
+from .barcode_client import BarcodeClient, TokenRefused, barcode_urls
 from .const import (
+    BARCODE_SOURCES,
+    CONF_BARCODE_SOURCE,
     CONF_CONSOLES,
     CONF_CURRENCY,
     CONF_IGDB_CLIENT_ID,
     CONF_IGDB_CLIENT_SECRET,
     CONF_PSN_ACCOUNTS,
     CONF_PSN_NPSSO,
+    CONF_SCANDEX_TOKEN,
+    DEFAULT_BARCODE_SOURCE,
     DEFAULT_CURRENCY,
     DOMAIN,
     NAME,
@@ -70,18 +77,68 @@ PSN_SSO_URL = "https://ca.account.sony.com/api/v1/ssocookie"
 _FLOW_ERRORS = {"invalid_igdb_auth": "invalid_igdb_auth"}
 
 
-def _schema(currency: str, client_id: str) -> vol.Schema:
-    return vol.Schema(
-        {
-            vol.Required(CONF_CURRENCY, default=currency): str,
-            vol.Optional(
-                CONF_IGDB_CLIENT_ID, description={"suggested_value": client_id}
-            ): str,
-            vol.Optional(CONF_IGDB_CLIENT_SECRET): TextSelector(
-                TextSelectorConfig(type=TextSelectorType.PASSWORD)
-            ),
-        }
+_SCANDEX_REMOVE = "scandex_remove"
+_SOURCE_LABELS = {"scandex": "ScanDex", "upcitemdb": "UPCitemdb"}
+
+
+def _schema(
+    currency: str, client_id: str, source: str, *, has_token: bool = False
+) -> vol.Schema:
+    fields: dict[Any, Any] = {
+        vol.Required(CONF_CURRENCY, default=currency): str,
+        vol.Optional(
+            CONF_IGDB_CLIENT_ID, description={"suggested_value": client_id}
+        ): str,
+        vol.Optional(CONF_IGDB_CLIENT_SECRET): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
+        vol.Optional(CONF_SCANDEX_TOKEN): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
+    }
+    if has_token:
+        fields[vol.Optional(_SCANDEX_REMOVE, default=False)] = BooleanSelector()
+    fields[vol.Required(CONF_BARCODE_SOURCE, default=source)] = SelectSelector(
+        SelectSelectorConfig(
+            options=[
+                SelectOptionDict(value=key, label=_SOURCE_LABELS[key])
+                for key in BARCODE_SOURCES
+            ]
+        )
     )
+    return vol.Schema(fields)
+
+
+async def async_scandex_data(
+    hass: HomeAssistant, user_input: dict[str, Any], stored: Mapping[str, Any]
+) -> tuple[dict[str, str], str | None]:
+    """The ScanDex token to store from the form, and an error key or None.
+
+    ``{}`` stores no token. An empty field keeps the stored token, and the remove
+    box drops it. A new token must work with ScanDex first, so a wrong token
+    never gets into the entry.
+    """
+    if user_input.get(_SCANDEX_REMOVE):
+        return {}, None
+    token = str(user_input.get(CONF_SCANDEX_TOKEN) or "").strip()
+    if not token:
+        kept = stored.get(CONF_SCANDEX_TOKEN)
+        return ({CONF_SCANDEX_TOKEN: kept} if kept else {}), None
+    client = BarcodeClient(hass, lambda: None, lambda: None, **barcode_urls(os.environ))
+    try:
+        await client.async_check_token(token)
+    except TokenRefused:
+        return {}, "invalid_scandex_token"
+    except (TimeoutError, aiohttp.ClientError, ValueError):
+        return {}, "scandex_cannot_connect"
+    return {CONF_SCANDEX_TOKEN: token}, None
+
+
+def _source(user_input: Mapping[str, Any] | None, options: Mapping[str, Any]) -> str:
+    value = (user_input or {}).get(CONF_BARCODE_SOURCE) or options.get(
+        CONF_BARCODE_SOURCE
+    )
+    return value if value in BARCODE_SOURCES else DEFAULT_BARCODE_SOURCE
 
 
 async def async_igdb_data(
@@ -147,13 +204,22 @@ class LibraryConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 keys, error = await async_igdb_data(self.hass, user_input, {})
                 if error is None:
+                    token, error = await async_scandex_data(self.hass, user_input, {})
+                if error is None:
                     return self.async_create_entry(
-                        title=NAME, data=keys, options={CONF_CURRENCY: currency}
+                        title=NAME,
+                        data={**keys, **token},
+                        options={
+                            CONF_CURRENCY: currency,
+                            CONF_BARCODE_SOURCE: _source(user_input, {}),
+                        },
                     )
                 errors["base"] = error
             default = str(user_input.get(CONF_CURRENCY) or default)
         return self.async_show_form(
-            step_id="user", data_schema=_schema(default, client_id), errors=errors
+            step_id="user",
+            data_schema=_schema(default, client_id, _source(user_input, {})),
+            errors=errors,
         )
 
     @staticmethod
@@ -340,17 +406,35 @@ class LibraryOptionsFlow(OptionsFlow):
             else:
                 keys, error = await async_igdb_data(self.hass, user_input, entry.data)
                 if error is None:
-                    data = {k: v for k, v in entry.data.items() if k not in _IGDB_KEYS}
-                    if {**data, **keys} != dict(entry.data):
+                    token, error = await async_scandex_data(
+                        self.hass, user_input, entry.data
+                    )
+                if error is None:
+                    data = {
+                        k: v
+                        for k, v in entry.data.items()
+                        if k not in (*_IGDB_KEYS, CONF_SCANDEX_TOKEN)
+                    }
+                    if {**data, **keys, **token} != dict(entry.data):
                         self.hass.config_entries.async_update_entry(
-                            entry, data={**data, **keys}
+                            entry, data={**data, **keys, **token}
                         )
-                    self._options = {CONF_CURRENCY: currency}
+                    self._options = {
+                        CONF_CURRENCY: currency,
+                        CONF_BARCODE_SOURCE: _source(user_input, entry.options),
+                    }
                     return await self.async_step_consoles()
                 errors["base"] = error
             current = str(user_input.get(CONF_CURRENCY) or current)
         return self.async_show_form(
-            step_id="init", data_schema=_schema(current, client_id), errors=errors
+            step_id="init",
+            data_schema=_schema(
+                current,
+                client_id,
+                _source(user_input, entry.options),
+                has_token=bool(entry.data.get(CONF_SCANDEX_TOKEN)),
+            ),
+            errors=errors,
         )
 
     async def async_step_consoles(
