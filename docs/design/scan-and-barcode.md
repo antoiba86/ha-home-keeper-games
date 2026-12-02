@@ -112,7 +112,7 @@ else `add_game` with `lookup`, else the title with `needs_details`. `add_game` w
 1. Check the shelf. A missing `shelf_id` means no shelf.
 2. Clean the barcode. An empty value raises `field_required`.
 3. If no copy has the barcode, the [lookup](#barcode-lookup) runs. With a name, add a copy
-   to its game (with the platform of the service if the scan has none): `added`. Else add
+   to its game (with the platform of the service if the scan has none or `other`): `added`. Else add
    a game with the code as its title and `needs_details`, and its copy: `not_found`.
 4. If the game has no copy, add a copy: `added`.
 5. If the game has copies, `on_duplicate` decides: `ask` returns `duplicate` with the

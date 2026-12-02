@@ -513,12 +513,15 @@ async def _barcode_game(
     Return ``(game, platform, existing)``, or None when no service knows the code.
     A game with the same title is that game. Else the IGDB search adds it, or,
     with no IGDB match or no keys, a game with that title that needs details.
-    *platform* wins over the platform of the service.
+    *platform* wins over the platform of the service, except ``other``: the scan
+    setup of the tab sends it when the user selected no platform.
     """
     found = await ctx.coordinator.barcodes.async_lookup(code)
     if found is None:
         return None
-    title, platform = found["title"], platform or found["platform"]
+    if platform in (None, models.DEFAULT_PLATFORM):
+        platform = found["platform"] or platform
+    title = found["title"]
     if game_id := activity.match_game(
         ctx.store.state, {"title": title, "title_id": None}, "barcode"
     ):

@@ -67,8 +67,8 @@ that matches, and never deletes a record that is not in the file.
 
 For a scanned barcode that no copy has, a barcode service gives the name of the game, and
 IGDB gives the details for that name, as for a title. The platform of the copy is the
-platform of the scan setup, or else the platform from the service. For a barcode that no
-service knows, the scan asks for the title.
+platform of the scan setup. With **Other** in the setup, it is the platform from the
+service. For a barcode that no service knows, the scan asks for the title.
 
 - **UPCitemdb** needs no setup. It gives 100 lookups a day and 6 lookups a minute for
   each Home Assistant. A fast scan of a full shelf can go past the limit, and then the
@@ -77,9 +77,9 @@ service knows, the scan asks for the title.
   It needs the API token of a ScanDex account.
 
 To add the ScanDex token, open **Configure** of Home Keeper Games in
-**Settings → Devices & services**. Then enter the token in **ScanDex token**. **Barcode source** sets
-the service that the library asks first. The other service is the fallback. To delete the
-token, select **Remove the ScanDex token**.
+**Settings → Devices & services**. Then enter the token in **ScanDex token**.
+**Barcode source** sets the service that the library asks first. The other service is the
+fallback. To delete the token, select **Remove the ScanDex token**.
 
 Only the barcode goes to the service. The [Telegram blueprint](../automation/telegram.md)
 and other automations can use the lookup with `add_game`, `lookup: true` and a `barcode`

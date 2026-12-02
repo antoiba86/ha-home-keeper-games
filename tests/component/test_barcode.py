@@ -219,6 +219,18 @@ async def test_scan_of_a_name_that_a_game_has_adds_a_copy_to_it(
     assert len(setup_entry.runtime_data.store.state["games"]) == 1
 
 
+async def test_scan_with_the_platform_other_takes_the_platform_of_the_service(
+    hass, setup_entry, barcode_http, aioclient_mock, call
+) -> None:
+    aioclient_mock.get(UPC, json=UPC_HADES)
+    reply = await call("scan_barcode", {"barcode": CODE, "platform": "other"})
+    assert reply["result"] == "added" and reply["copy"]["platform"] == "ps5"
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(UPC, json={"items": [{"title": "Celeste"}]})
+    reply = await call("scan_barcode", {"barcode": OTHER, "platform": "other"})
+    assert reply["copy"]["platform"] == "other"
+
+
 async def test_scan_with_no_name_is_not_found(hass, setup_entry, call) -> None:
     reply = await call("scan_barcode", {"barcode": CODE})
     assert reply["result"] == "not_found" and reply["game"]["title"] == CODE
