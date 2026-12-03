@@ -14,4 +14,4 @@ mypy
 homeassistant
 # The PSN sync calls it (psn_client.py). It ships its types (py.typed). Keep the
 # range of manifest.json.
-PSNAWP>=3.0.0,<4
+PSNAWP>=3.1.0,<4
