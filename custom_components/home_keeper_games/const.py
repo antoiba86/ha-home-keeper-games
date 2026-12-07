@@ -42,7 +42,7 @@ PLATFORMS = ["sensor", "todo"]
 
 # PANEL_VERSION is the same string as the manifest version. release.yml checks it,
 # and rollup.config.mjs reads it.
-PANEL_VERSION = "0.5.0b16"
+PANEL_VERSION = "0.5.0b17"
 
 # The built bundles are in frontend/dist/ and Home Assistant serves them here.
 STATIC_URL = "/home_keeper_games_static"
@@ -103,6 +103,22 @@ IGDB_MIN_INTERVAL_S = 0.25
 IGDB_TOKEN_MARGIN_S = 300
 IGDB_SEARCH_DEFAULT = 10
 IGDB_SEARCH_MAX = 20
+
+# The barcode lookup turns an EAN or UPC into a game name before the IGDB search.
+# The ScanDex token is config entry data, never an option, so no service, event,
+# reply or diagnostics has it. The option ``barcode_source`` is the service that
+# the lookup asks first: ``scandex`` or ``upcitemdb``. With no token, only
+# UPCitemdb runs.
+CONF_SCANDEX_TOKEN = "scandex_token"
+CONF_BARCODE_SOURCE = "barcode_source"
+BARCODE_SOURCES = ("scandex", "upcitemdb")
+DEFAULT_BARCODE_SOURCE = "scandex"
+SCANDEX_URL = "https://scandex.gamery.app/api/v2"
+UPCITEMDB_URL = "https://api.upcitemdb.com/prod/trial"
+# Only the test setups set these, to point the lookup at a fake server.
+SCANDEX_URL_ENV = "HOME_KEEPER_GAMES_SCANDEX_URL"
+UPCITEMDB_URL_ENV = "HOME_KEEPER_GAMES_UPCITEMDB_URL"
+BARCODE_TIMEOUT_S = 8
 
 # The Home Keeper capability of a companion that joins the export and import.
 HOME_KEEPER_CAPABILITY_IMPORT_EXPORT = "import_export"

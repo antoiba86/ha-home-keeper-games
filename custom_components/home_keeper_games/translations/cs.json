@@ -7,12 +7,16 @@
         "data": {
           "currency": "Měna",
           "igdb_client_id": "ID klienta Twitch",
-          "igdb_client_secret": "Tajný klíč klienta Twitch"
+          "igdb_client_secret": "Tajný klíč klienta Twitch",
+          "scandex_token": "Token ScanDex",
+          "barcode_source": "Zdroj čárových kódů"
         },
         "data_description": {
           "currency": "Kód ze 3 písmen, například EUR nebo USD.",
           "igdb_client_id": "Volitelné. Vytvořte aplikaci na dev.twitch.tv a získejte klíče IGDB.",
-          "igdb_client_secret": "Volitelné. Nechte prázdné, aby zůstal uložený tajný klíč."
+          "igdb_client_secret": "Volitelné. Nechte prázdné, aby zůstal uložený tajný klíč.",
+          "scandex_token": "Volitelné. API token vašeho účtu ScanDex. Ponechte prázdné, chcete-li zachovat uložený token. Bez tokenu knihovna používá UPCitemdb.",
+          "barcode_source": "Služba, kterou vyhledávání čárových kódů použije jako první. Druhá služba je záloha."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Zadejte kód měny ze 3 písmen.",
       "invalid_igdb_auth": "Twitch nepřijímá ID klienta a tajný klíč klienta.",
       "cannot_connect": "Nelze se připojit k Twitch. Zkuste to později.",
-      "igdb_keys_incomplete": "Zadejte ID klienta a tajný klíč klienta."
+      "igdb_keys_incomplete": "Zadejte ID klienta a tajný klíč klienta.",
+      "invalid_scandex_token": "ScanDex token nepřijímá.",
+      "scandex_cannot_connect": "Nelze se připojit ke ScanDex. Zkuste to později."
     },
     "abort": {
       "already_configured": "Home Keeper Games je už nastaven.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Měna",
           "igdb_client_id": "ID klienta Twitch",
-          "igdb_client_secret": "Tajný klíč klienta Twitch"
+          "igdb_client_secret": "Tajný klíč klienta Twitch",
+          "scandex_token": "Token ScanDex",
+          "scandex_remove": "Odebrat token ScanDex",
+          "barcode_source": "Zdroj čárových kódů"
         },
         "data_description": {
           "currency": "Kód ze 3 písmen, například EUR nebo USD.",
           "igdb_client_id": "Volitelné. Vytvořte aplikaci na dev.twitch.tv a získejte klíče IGDB.",
-          "igdb_client_secret": "Volitelné. Nechte prázdné, aby zůstal uložený tajný klíč."
+          "igdb_client_secret": "Volitelné. Nechte prázdné, aby zůstal uložený tajný klíč.",
+          "scandex_token": "Volitelné. API token vašeho účtu ScanDex. Ponechte prázdné, chcete-li zachovat uložený token. Bez tokenu knihovna používá UPCitemdb.",
+          "scandex_remove": "Smaže uložený token. Knihovna pak používá UPCitemdb.",
+          "barcode_source": "Služba, kterou vyhledávání čárových kódů použije jako první. Druhá služba je záloha."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch nepřijímá ID klienta a tajný klíč klienta.",
       "cannot_connect": "Nelze se připojit k Twitch. Zkuste to později.",
       "igdb_keys_incomplete": "Zadejte ID klienta a tajný klíč klienta.",
+      "invalid_scandex_token": "ScanDex token nepřijímá.",
+      "scandex_cannot_connect": "Nelze se připojit ke ScanDex. Zkuste to později.",
       "console_incomplete": "Vyberte entitu a osobu nové konzole.",
       "console_exists": "Tato entita už je konzole.",
       "console_platform": "Pro hráče Nintendo vyberte platformu Switch a pro přehrávač médií platformu PlayStation nebo PC.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Vyhledat v IGDB",
-          "description": "Hledá název v IGDB. Použije hru z IGDB, jen pokud je název stejný. Jinak přidá jen název a označí hru jako neúplnou."
+          "description": "Najde název v IGDB. S čárovým kódem a bez názvu nejprve získá název kódu ze ScanDex nebo UPCitemdb. Hru z IGDB použije, jen pokud má stejný název. Jinak přidá jen název a označí hru jako neúplnou."
         },
         "platform": {
           "name": "Platforma",

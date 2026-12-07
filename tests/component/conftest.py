@@ -43,6 +43,23 @@ def auto_enable_custom_integrations(enable_custom_integrations: Any) -> Any:
     return enable_custom_integrations
 
 
+@pytest.fixture(autouse=True)
+def no_barcode_services(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Make each ScanDex and UPCitemdb request fail, so a scan finds no name.
+
+    The harness blocks sockets. A test of the lookup puts the real request back
+    with the ``barcode_http`` fixture and mocks the URLs with ``aioclient_mock``.
+    """
+    import aiohttp
+
+    from custom_components.home_keeper_games.barcode_client import BarcodeClient
+
+    async def _refused(*_args: Any, **_kwargs: Any) -> Any:
+        raise aiohttp.ClientConnectionError("no barcode service in the tests")
+
+    monkeypatch.setattr(BarcodeClient, "_get", _refused)
+
+
 @pytest.fixture
 async def persons(hass, hass_admin_user, hass_read_only_user) -> dict[str, Any]:
     """3 people: Alice is the admin user, Bob a non-admin user, Carol has no user."""

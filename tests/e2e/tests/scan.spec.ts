@@ -13,6 +13,8 @@ const SEEDED_TITLE = 'The Legend of Zelda: Tears of the Kingdom';
 /** No seeded game has this barcode. */
 const MISS_CODE = '9781402894626';
 const MISS_TITLE = 'Moss';
+/** The fake UPCitemdb (tests/e2e/fake-igdb) knows this code: a shop title of Hades II. */
+const LOOKUP_CODE = '0045496590420';
 const COVER = resolve(__dirname, '../seed/covers/13be6b0e5c354e1981a89fe2766196e0-552257a9.jpg');
 
 async function shelfId(room: string, unit: string, shelf: string): Promise<string> {
@@ -24,7 +26,7 @@ async function shelfId(room: string, unit: string, shelf: string): Promise<strin
 
 async function deleteNewGame(): Promise<void> {
   const state = await adminState();
-  for (const game of gamesWithCode(state, [NEW_CODE, MISS_CODE])) {
+  for (const game of gamesWithCode(state, [NEW_CODE, MISS_CODE, LOOKUP_CODE])) {
     await library('delete_game', { game_id: game.id });
   }
 }
@@ -69,6 +71,25 @@ test.describe('Scan', { tag: '@responsive' }, () => {
     expect(game.cover.kind).toBe('custom');
     const copies = state.copies.filter((c: { game_id: string }) => c.game_id === game.id);
     expect(copies.map((c: { shelf_id: string; format: string }) => [c.shelf_id, c.format])).toEqual([[null, 'digital']]);
+  });
+
+  test('a new barcode that a barcode service knows adds the IGDB game, with no sheet', async ({ page }) => {
+    const shelf = await shelfId('Office', 'Tall unit', 'Shelf 3');
+    const tab = await openTab(page, `/scan;shelf=${shelf}`);
+    await tab.locator('[data-k="m-manual"]').check();
+    await tab.locator('[data-k="scan-start"]').click();
+    await tab.locator('[data-k="barcode-input"]').fill(LOOKUP_CODE);
+    await tab.locator('[data-k="barcode-add"]').click();
+
+    const row = tab.locator('.hkl-result').filter({ hasText: 'Hades II' });
+    await expect(row).toContainText('Added', { timeout: 30_000 });
+    await expect(tab.locator('.hkl-dialog.sheet')).toHaveCount(0);
+
+    const state = await adminState();
+    const [game] = gamesWithCode(state, [LOOKUP_CODE]);
+    expect(game).toMatchObject({ title: 'Hades II', igdb_id: 1002, needs_details: false });
+    const copies = state.copies.filter((c: { game_id: string }) => c.game_id === game.id);
+    expect(copies.map((c: { shelf_id: string; platform: string }) => [c.shelf_id, c.platform])).toEqual([[shelf, 'switch2']]);
   });
 
   test('Remove this scan deletes the new game', async ({ page }) => {

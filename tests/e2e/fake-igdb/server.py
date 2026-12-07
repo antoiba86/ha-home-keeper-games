@@ -8,6 +8,10 @@ few games below, so the tests and the screenshots get the same results each run.
 - ``POST /v4/games``: an Apicalypse body. ``search "<text>"`` gives the games with
   the text in the name. ``where id = <n>`` gives that game.
 - ``GET /images/t_cover_big/<image_id>.jpg``: 1 cover image for every id.
+- ``GET /upcitemdb/lookup?upc=<code>``: a fake UPCitemdb. It knows only
+  ``LOOKUP_CODE``, with a shop title of Hades II. Each other code is 404.
+- ``GET /scandex/lookup?value=<code>``: a fake ScanDex. Each code is 404. The e2e
+  entry has no ScanDex token, so the stack does not call it.
 """
 
 from __future__ import annotations
@@ -16,8 +20,14 @@ import json
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 COVER = Path(__file__).with_name("cover.jpg")
+LOOKUP_CODE = "0045496590420"
+LOOKUP_ITEM = {
+    "ean": LOOKUP_CODE,
+    "title": "Hades II - Nintendo Switch 2, Standard Edition",
+}
 GAMES = [
     {
         "id": 1001,
@@ -71,6 +81,17 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, b"[]")
 
     def do_GET(self) -> None:
+        url = urlsplit(self.path)
+        query = parse_qs(url.query)
+        if url.path == "/upcitemdb/lookup":
+            if query.get("upc") == [LOOKUP_CODE]:
+                self._json({"code": "OK", "total": 1, "items": [LOOKUP_ITEM]})
+            else:
+                self._send(404, b'{"code": "NOT_FOUND"}')
+            return
+        if url.path == "/scandex/lookup":
+            self._send(404, b'{"message": "This barcode does not exist yet."}')
+            return
         cover = re.fullmatch(r"/images/t_cover_big/[a-z0-9]+\.jpg", self.path)
         if cover and COVER.is_file():
             self._send(200, COVER.read_bytes(), "image/jpeg")
