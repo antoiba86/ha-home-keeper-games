@@ -7,12 +7,16 @@
         "data": {
           "currency": "Валюта",
           "igdb_client_id": "ID клиента Twitch",
-          "igdb_client_secret": "Секрет клиента Twitch"
+          "igdb_client_secret": "Секрет клиента Twitch",
+          "scandex_token": "Токен ScanDex",
+          "barcode_source": "Источник штрихкодов"
         },
         "data_description": {
           "currency": "Код из 3 букв, например EUR или USD.",
           "igdb_client_id": "Необязательно. Создайте приложение на dev.twitch.tv, чтобы получить ключи IGDB.",
-          "igdb_client_secret": "Необязательно. Оставьте пустым, чтобы оставить сохранённый секрет."
+          "igdb_client_secret": "Необязательно. Оставьте пустым, чтобы оставить сохранённый секрет.",
+          "scandex_token": "Необязательно. API-токен вашей учётной записи ScanDex. Оставьте пустым, чтобы сохранить сохранённый токен. Без токена библиотека использует UPCitemdb.",
+          "barcode_source": "Сервис, к которому поиск штрихкодов обращается первым. Другой сервис — запасной."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Введите код валюты из 3 букв.",
       "invalid_igdb_auth": "Twitch не принимает ID клиента и секрет клиента.",
       "cannot_connect": "Не удаётся подключиться к Twitch. Повторите попытку позже.",
-      "igdb_keys_incomplete": "Введите ID клиента и секрет клиента."
+      "igdb_keys_incomplete": "Введите ID клиента и секрет клиента.",
+      "invalid_scandex_token": "ScanDex не принимает токен.",
+      "scandex_cannot_connect": "Не удаётся подключиться к ScanDex. Повторите попытку позже."
     },
     "abort": {
       "already_configured": "Home Keeper Games уже настроен.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Валюта",
           "igdb_client_id": "ID клиента Twitch",
-          "igdb_client_secret": "Секрет клиента Twitch"
+          "igdb_client_secret": "Секрет клиента Twitch",
+          "scandex_token": "Токен ScanDex",
+          "scandex_remove": "Удалить токен ScanDex",
+          "barcode_source": "Источник штрихкодов"
         },
         "data_description": {
           "currency": "Код из 3 букв, например EUR или USD.",
           "igdb_client_id": "Необязательно. Создайте приложение на dev.twitch.tv, чтобы получить ключи IGDB.",
-          "igdb_client_secret": "Необязательно. Оставьте пустым, чтобы оставить сохранённый секрет."
+          "igdb_client_secret": "Необязательно. Оставьте пустым, чтобы оставить сохранённый секрет.",
+          "scandex_token": "Необязательно. API-токен вашей учётной записи ScanDex. Оставьте пустым, чтобы сохранить сохранённый токен. Без токена библиотека использует UPCitemdb.",
+          "scandex_remove": "Удаляет сохранённый токен. Тогда библиотека использует UPCitemdb.",
+          "barcode_source": "Сервис, к которому поиск штрихкодов обращается первым. Другой сервис — запасной."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch не принимает ID клиента и секрет клиента.",
       "cannot_connect": "Не удаётся подключиться к Twitch. Повторите попытку позже.",
       "igdb_keys_incomplete": "Введите ID клиента и секрет клиента.",
+      "invalid_scandex_token": "ScanDex не принимает токен.",
+      "scandex_cannot_connect": "Не удаётся подключиться к ScanDex. Повторите попытку позже.",
       "console_incomplete": "Выберите объект и человека для новой консоли.",
       "console_exists": "Этот объект уже является консолью.",
       "console_platform": "Выберите платформу Switch для игрока Nintendo и платформу PlayStation или ПК для медиаплеера.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Найти в IGDB",
-          "description": "Ищет название в IGDB. Использует игру из IGDB, только если название совпадает. Иначе добавляет только название и отмечает игру как неполную."
+          "description": "Ищет название в IGDB. Если есть штрихкод, но нет названия, сначала получает название по штрихкоду из ScanDex или UPCitemdb. Использует игру из IGDB, только если название совпадает. Иначе добавляет только название и отмечает игру как неполную."
         },
         "platform": {
           "name": "Платформа",
