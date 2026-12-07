@@ -142,6 +142,9 @@ Run the cheapest tier first.
   adds its compose file, and `ci/e2e-up.sh` gives the entry e2e keys. Home Assistant
   reaches it at `http://igdb:8080`. The `test` of `helpers.ts` and the capture scripts
   answer its cover URLs in the browser with `fakeIgdbCovers`. No test calls the real IGDB.
+  It is also the fake ScanDex and UPCitemdb (`/scandex`, `/upcitemdb`). The Docker tier
+  points them at a closed port, and the component fixture `no_barcode_services` makes
+  each lookup fail; `barcode_http` with `aioclient_mock` tests the real requests.
 - **A spec owns what it creates.** Delete created records after the test, and give
   fixtures stable names, never a `Date.now()` suffix.
 - Mock an online catalog with route interception, so a browser test needs no network.

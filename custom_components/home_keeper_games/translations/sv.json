@@ -7,12 +7,16 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-klient-ID",
-          "igdb_client_secret": "Twitch-klienthemlighet"
+          "igdb_client_secret": "Twitch-klienthemlighet",
+          "scandex_token": "ScanDex-token",
+          "barcode_source": "Källa för streckkoder"
         },
         "data_description": {
           "currency": "En kod med 3 bokstäver, till exempel EUR eller USD.",
           "igdb_client_id": "Valfritt. Skapa ett program på dev.twitch.tv för att få IGDB-nycklarna.",
-          "igdb_client_secret": "Valfritt. Lämna tomt för att behålla den sparade hemligheten."
+          "igdb_client_secret": "Valfritt. Lämna tomt för att behålla den sparade hemligheten.",
+          "scandex_token": "Valfritt. API-token för ditt ScanDex-konto. Lämna tomt för att behålla den sparade token. Utan token använder biblioteket UPCitemdb.",
+          "barcode_source": "Tjänsten som streckkodssökningen frågar först. Den andra tjänsten är reserv."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Ange en valutakod med 3 bokstäver.",
       "invalid_igdb_auth": "Twitch godtar inte klient-ID:t och klienthemligheten.",
       "cannot_connect": "Det går inte att ansluta till Twitch. Försök igen senare.",
-      "igdb_keys_incomplete": "Ange klient-ID:t och klienthemligheten."
+      "igdb_keys_incomplete": "Ange klient-ID:t och klienthemligheten.",
+      "invalid_scandex_token": "ScanDex godkänner inte token.",
+      "scandex_cannot_connect": "Kan inte ansluta till ScanDex. Försök igen senare."
     },
     "abort": {
       "already_configured": "Home Keeper Games är redan konfigurerat.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-klient-ID",
-          "igdb_client_secret": "Twitch-klienthemlighet"
+          "igdb_client_secret": "Twitch-klienthemlighet",
+          "scandex_token": "ScanDex-token",
+          "scandex_remove": "Ta bort ScanDex-token",
+          "barcode_source": "Källa för streckkoder"
         },
         "data_description": {
           "currency": "En kod med 3 bokstäver, till exempel EUR eller USD.",
           "igdb_client_id": "Valfritt. Skapa ett program på dev.twitch.tv för att få IGDB-nycklarna.",
-          "igdb_client_secret": "Valfritt. Lämna tomt för att behålla den sparade hemligheten."
+          "igdb_client_secret": "Valfritt. Lämna tomt för att behålla den sparade hemligheten.",
+          "scandex_token": "Valfritt. API-token för ditt ScanDex-konto. Lämna tomt för att behålla den sparade token. Utan token använder biblioteket UPCitemdb.",
+          "scandex_remove": "Tar bort den sparade token. Biblioteket använder då UPCitemdb.",
+          "barcode_source": "Tjänsten som streckkodssökningen frågar först. Den andra tjänsten är reserv."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch godtar inte klient-ID:t och klienthemligheten.",
       "cannot_connect": "Det går inte att ansluta till Twitch. Försök igen senare.",
       "igdb_keys_incomplete": "Ange klient-ID:t och klienthemligheten.",
+      "invalid_scandex_token": "ScanDex godkänner inte token.",
+      "scandex_cannot_connect": "Kan inte ansluta till ScanDex. Försök igen senare.",
       "console_incomplete": "Välj entiteten och personen för den nya konsolen.",
       "console_exists": "Den här entiteten är redan en konsol.",
       "console_platform": "Välj en Switch-plattform för en Nintendo-spelare och en PlayStation- eller PC-plattform för en mediaspelare.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Slå upp i IGDB",
-          "description": "Söker efter titeln i IGDB. Använder IGDB-spelet bara om titeln är densamma. Annars läggs bara titeln till och spelet markeras som ofullständigt."
+          "description": "Sök titeln i IGDB. Med en streckkod och ingen titel hämtas först streckkodens namn från ScanDex eller UPCitemdb. Använd IGDB-spelet bara om titeln är densamma. Annars läggs bara titeln till och spelet markeras som ofullständigt."
         },
         "platform": {
           "name": "Plattform",

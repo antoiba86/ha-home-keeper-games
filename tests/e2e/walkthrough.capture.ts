@@ -175,7 +175,7 @@ test('record the Library walkthrough', async ({ browser }) => {
     await tab.locator('[data-k="lend"]').click();
     const dialog = tab.locator('.hkl-dialog');
     await dialog.locator('[name="party"]').pressSequentially(PARTY, { delay: 90 });
-    await dialog.locator('[name="due"]').fill('2026-12-01');
+    await dialog.locator('[name="due"]').fill('2099-12-01');
     await beat(page);
     await dialog.locator('[data-k="d-submit"]').click();
     await expect(tab.locator('a.hkl-task')).toBeVisible({ timeout: 30_000 });

@@ -7,12 +7,16 @@
         "data": {
           "currency": "Valuutta",
           "igdb_client_id": "Twitch-asiakastunnus",
-          "igdb_client_secret": "Twitch-asiakassalaisuus"
+          "igdb_client_secret": "Twitch-asiakassalaisuus",
+          "scandex_token": "ScanDex-tunnus",
+          "barcode_source": "Viivakoodien lähde"
         },
         "data_description": {
           "currency": "3 kirjaimen koodi, esimerkiksi EUR tai USD.",
           "igdb_client_id": "Valinnainen. Luo sovellus osoitteessa dev.twitch.tv saadaksesi IGDB-avaimet.",
-          "igdb_client_secret": "Valinnainen. Jätä tyhjäksi, niin tallennettu salaisuus säilyy."
+          "igdb_client_secret": "Valinnainen. Jätä tyhjäksi, niin tallennettu salaisuus säilyy.",
+          "scandex_token": "Valinnainen. ScanDex-tilisi API-tunnus. Jätä tyhjäksi, jos haluat säilyttää tallennetun tunnuksen. Ilman tunnusta kirjasto käyttää UPCitemdb:tä.",
+          "barcode_source": "Palvelu, jolta viivakoodihaku kysyy ensin. Toinen palvelu on varalla."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Anna 3 kirjaimen valuuttakoodi.",
       "invalid_igdb_auth": "Twitch ei hyväksy asiakastunnusta ja asiakassalaisuutta.",
       "cannot_connect": "Yhteyttä Twitchiin ei voi muodostaa. Yritä myöhemmin uudelleen.",
-      "igdb_keys_incomplete": "Anna asiakastunnus ja asiakassalaisuus."
+      "igdb_keys_incomplete": "Anna asiakastunnus ja asiakassalaisuus.",
+      "invalid_scandex_token": "ScanDex ei hyväksy tunnusta.",
+      "scandex_cannot_connect": "Yhteyttä ScanDexiin ei saada. Yritä myöhemmin uudelleen."
     },
     "abort": {
       "already_configured": "Home Keeper Games on jo määritetty.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Valuutta",
           "igdb_client_id": "Twitch-asiakastunnus",
-          "igdb_client_secret": "Twitch-asiakassalaisuus"
+          "igdb_client_secret": "Twitch-asiakassalaisuus",
+          "scandex_token": "ScanDex-tunnus",
+          "scandex_remove": "Poista ScanDex-tunnus",
+          "barcode_source": "Viivakoodien lähde"
         },
         "data_description": {
           "currency": "3 kirjaimen koodi, esimerkiksi EUR tai USD.",
           "igdb_client_id": "Valinnainen. Luo sovellus osoitteessa dev.twitch.tv saadaksesi IGDB-avaimet.",
-          "igdb_client_secret": "Valinnainen. Jätä tyhjäksi, niin tallennettu salaisuus säilyy."
+          "igdb_client_secret": "Valinnainen. Jätä tyhjäksi, niin tallennettu salaisuus säilyy.",
+          "scandex_token": "Valinnainen. ScanDex-tilisi API-tunnus. Jätä tyhjäksi, jos haluat säilyttää tallennetun tunnuksen. Ilman tunnusta kirjasto käyttää UPCitemdb:tä.",
+          "scandex_remove": "Poistaa tallennetun tunnuksen. Kirjasto käyttää sitten UPCitemdb:tä.",
+          "barcode_source": "Palvelu, jolta viivakoodihaku kysyy ensin. Toinen palvelu on varalla."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch ei hyväksy asiakastunnusta ja asiakassalaisuutta.",
       "cannot_connect": "Yhteyttä Twitchiin ei voi muodostaa. Yritä myöhemmin uudelleen.",
       "igdb_keys_incomplete": "Anna asiakastunnus ja asiakassalaisuus.",
+      "invalid_scandex_token": "ScanDex ei hyväksy tunnusta.",
+      "scandex_cannot_connect": "Yhteyttä ScanDexiin ei saada. Yritä myöhemmin uudelleen.",
       "console_incomplete": "Valitse uuden konsolin entiteetti ja henkilö.",
       "console_exists": "Tämä entiteetti on jo konsoli.",
       "console_platform": "Valitse Nintendo-pelaajalle Switch-alusta ja mediasoittimelle PlayStation- tai PC-alusta.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Hae IGDB:stä",
-          "description": "Hakee nimen IGDB:stä. Käyttää IGDB-peliä vain, jos sen nimi on sama. Muuten lisää vain nimen ja merkitsee pelin keskeneräiseksi."
+          "description": "Etsi nimi IGDB:stä. Kun on viivakoodi eikä nimeä, hae ensin viivakoodin nimi ScanDexistä tai UPCitemdb:stä. Käytä IGDB-peliä vain, jos sen nimi on sama. Muuten lisää vain nimi ja merkitse peli puutteelliseksi."
         },
         "platform": {
           "name": "Alusta",

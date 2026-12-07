@@ -7,12 +7,16 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-klient-ID",
-          "igdb_client_secret": "Twitch-klienthemmelighed"
+          "igdb_client_secret": "Twitch-klienthemmelighed",
+          "scandex_token": "ScanDex-token",
+          "barcode_source": "Kilde til stregkoder"
         },
         "data_description": {
           "currency": "En kode på 3 bogstaver, for eksempel EUR eller USD.",
           "igdb_client_id": "Valgfri. Opret en applikation på dev.twitch.tv for at få IGDB-nøglerne.",
-          "igdb_client_secret": "Valgfri. Lad feltet være tomt for at beholde den gemte hemmelighed."
+          "igdb_client_secret": "Valgfri. Lad feltet være tomt for at beholde den gemte hemmelighed.",
+          "scandex_token": "Valgfri. API-tokenet til din ScanDex-konto. Lad feltet være tomt for at beholde det gemte token. Uden token bruger biblioteket UPCitemdb.",
+          "barcode_source": "Den tjeneste, som stregkodeopslaget spørger først. Den anden tjeneste er reserven."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Indtast en valutakode på 3 bogstaver.",
       "invalid_igdb_auth": "Twitch accepterer ikke klient-ID'et og klienthemmeligheden.",
       "cannot_connect": "Kan ikke oprette forbindelse til Twitch. Prøv igen senere.",
-      "igdb_keys_incomplete": "Indtast klient-ID'et og klienthemmeligheden."
+      "igdb_keys_incomplete": "Indtast klient-ID'et og klienthemmeligheden.",
+      "invalid_scandex_token": "ScanDex accepterer ikke tokenet.",
+      "scandex_cannot_connect": "Kan ikke oprette forbindelse til ScanDex. Prøv igen senere."
     },
     "abort": {
       "already_configured": "Home Keeper Games er allerede sat op.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-klient-ID",
-          "igdb_client_secret": "Twitch-klienthemmelighed"
+          "igdb_client_secret": "Twitch-klienthemmelighed",
+          "scandex_token": "ScanDex-token",
+          "scandex_remove": "Fjern ScanDex-tokenet",
+          "barcode_source": "Kilde til stregkoder"
         },
         "data_description": {
           "currency": "En kode på 3 bogstaver, for eksempel EUR eller USD.",
           "igdb_client_id": "Valgfri. Opret en applikation på dev.twitch.tv for at få IGDB-nøglerne.",
-          "igdb_client_secret": "Valgfri. Lad feltet være tomt for at beholde den gemte hemmelighed."
+          "igdb_client_secret": "Valgfri. Lad feltet være tomt for at beholde den gemte hemmelighed.",
+          "scandex_token": "Valgfri. API-tokenet til din ScanDex-konto. Lad feltet være tomt for at beholde det gemte token. Uden token bruger biblioteket UPCitemdb.",
+          "scandex_remove": "Sletter det gemte token. Biblioteket bruger derefter UPCitemdb.",
+          "barcode_source": "Den tjeneste, som stregkodeopslaget spørger først. Den anden tjeneste er reserven."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch accepterer ikke klient-ID'et og klienthemmeligheden.",
       "cannot_connect": "Kan ikke oprette forbindelse til Twitch. Prøv igen senere.",
       "igdb_keys_incomplete": "Indtast klient-ID'et og klienthemmeligheden.",
+      "invalid_scandex_token": "ScanDex accepterer ikke tokenet.",
+      "scandex_cannot_connect": "Kan ikke oprette forbindelse til ScanDex. Prøv igen senere.",
       "console_incomplete": "Vælg enheden og personen for den nye konsol.",
       "console_exists": "Denne enhed er allerede en konsol.",
       "console_platform": "Vælg en Switch-platform til en Nintendo-spiller og en PlayStation- eller pc-platform til en medieafspiller.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Slå op i IGDB",
-          "description": "Søger efter titlen i IGDB. Bruger kun IGDB-spillet, hvis titlen er den samme. Ellers tilføjes kun titlen, og spillet markeres som ufuldstændigt."
+          "description": "Find titlen i IGDB. Med en stregkode og ingen titel hentes navnet på stregkoden først fra ScanDex eller UPCitemdb. Brug kun IGDB-spillet, hvis titlen er den samme. Ellers tilføjes kun titlen, og spillet markeres som ufuldstændigt."
         },
         "platform": {
           "name": "Platform",

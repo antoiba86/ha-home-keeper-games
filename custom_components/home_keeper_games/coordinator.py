@@ -16,9 +16,13 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import (
+    BARCODE_SOURCES,
+    CONF_BARCODE_SOURCE,
     CONF_CURRENCY,
     CONF_IGDB_CLIENT_ID,
     CONF_IGDB_CLIENT_SECRET,
+    CONF_SCANDEX_TOKEN,
+    DEFAULT_BARCODE_SOURCE,
     DEFAULT_CURRENCY,
     DOMAIN,
 )
@@ -26,6 +30,7 @@ from .store import LibraryStore
 
 if TYPE_CHECKING:
     from .activity_listener import ActivityListener
+    from .barcode_client import BarcodeClient
     from .home_keeper import HomeKeeperLink
     from .igdb import IgdbClient
     from .loan_sync import LoanSync
@@ -53,6 +58,7 @@ class LibraryCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.nintendo: NintendoListener
         self.psn: PsnSync
         self.igdb: IgdbClient
+        self.barcodes: BarcodeClient
         self.home_keeper: HomeKeeperLink
         self.tab_registered = False
         self._currency_seen = self.currency
@@ -63,6 +69,18 @@ class LibraryCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         entry = self.config_entry
         value = entry.options.get(CONF_CURRENCY) or entry.data.get(CONF_CURRENCY)
         return str(value or self.hass.config.currency or DEFAULT_CURRENCY)
+
+    @property
+    def scandex_token(self) -> str | None:
+        """The ScanDex token of the entry data, or None."""
+        token = self.config_entry.data.get(CONF_SCANDEX_TOKEN)
+        return token if isinstance(token, str) and token else None
+
+    @property
+    def barcode_source(self) -> str:
+        """The service that the barcode lookup asks first."""
+        value = self.config_entry.options.get(CONF_BARCODE_SOURCE)
+        return value if value in BARCODE_SOURCES else DEFAULT_BARCODE_SOURCE
 
     @property
     def igdb_keys(self) -> tuple[str, str] | None:
