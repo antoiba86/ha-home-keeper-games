@@ -7,12 +7,16 @@
         "data": {
           "currency": "Currency",
           "igdb_client_id": "Twitch client ID",
-          "igdb_client_secret": "Twitch client secret"
+          "igdb_client_secret": "Twitch client secret",
+          "scandex_token": "ScanDex token",
+          "barcode_source": "Barcode source"
         },
         "data_description": {
           "currency": "A code of 3 letters, such as EUR or USD.",
           "igdb_client_id": "Optional. Make an application at dev.twitch.tv to get the IGDB keys.",
-          "igdb_client_secret": "Optional. Keep it empty to keep the stored secret."
+          "igdb_client_secret": "Optional. Keep it empty to keep the stored secret.",
+          "scandex_token": "Optional. The API token of your ScanDex account. Keep it empty to keep the stored token. With no token, the library uses UPCitemdb.",
+          "barcode_source": "The service that the barcode lookup asks first. The other service is the fallback."
         }
       }
     },
@@ -20,7 +24,9 @@
       "invalid_currency": "Enter a currency code of 3 letters.",
       "invalid_igdb_auth": "Twitch does not accept the client ID and the client secret.",
       "cannot_connect": "Cannot connect to Twitch. Try again later.",
-      "igdb_keys_incomplete": "Enter the client ID and the client secret."
+      "igdb_keys_incomplete": "Enter the client ID and the client secret.",
+      "invalid_scandex_token": "ScanDex does not accept the token.",
+      "scandex_cannot_connect": "Cannot connect to ScanDex. Try again later."
     },
     "abort": {
       "already_configured": "Home Keeper Games is already set up.",
@@ -37,12 +43,18 @@
         "data": {
           "currency": "Currency",
           "igdb_client_id": "Twitch client ID",
-          "igdb_client_secret": "Twitch client secret"
+          "igdb_client_secret": "Twitch client secret",
+          "scandex_token": "ScanDex token",
+          "scandex_remove": "Remove the ScanDex token",
+          "barcode_source": "Barcode source"
         },
         "data_description": {
           "currency": "A code of 3 letters, such as EUR or USD.",
           "igdb_client_id": "Optional. Make an application at dev.twitch.tv to get the IGDB keys.",
-          "igdb_client_secret": "Optional. Keep it empty to keep the stored secret."
+          "igdb_client_secret": "Optional. Keep it empty to keep the stored secret.",
+          "scandex_token": "Optional. The API token of your ScanDex account. Keep it empty to keep the stored token. With no token, the library uses UPCitemdb.",
+          "scandex_remove": "Delete the stored token. The library then uses UPCitemdb.",
+          "barcode_source": "The service that the barcode lookup asks first. The other service is the fallback."
         }
       },
       "consoles": {
@@ -81,6 +93,8 @@
       "invalid_igdb_auth": "Twitch does not accept the client ID and the client secret.",
       "cannot_connect": "Cannot connect to Twitch. Try again later.",
       "igdb_keys_incomplete": "Enter the client ID and the client secret.",
+      "invalid_scandex_token": "ScanDex does not accept the token.",
+      "scandex_cannot_connect": "Cannot connect to ScanDex. Try again later.",
       "console_incomplete": "Select the entity and the person of the new console.",
       "console_exists": "This entity is already a console.",
       "console_platform": "Select a Switch platform for a Nintendo player, and a PlayStation or PC platform for a media player.",
@@ -348,7 +362,7 @@
         },
         "lookup": {
           "name": "Look up in IGDB",
-          "description": "Find the title in IGDB. Use the IGDB game only if its title is the same. Else add the title only and mark the game as incomplete."
+          "description": "Find the title in IGDB. With a barcode and no title, first get the name of the barcode from ScanDex or UPCitemdb. Use the IGDB game only if its title is the same. Else add the title only and mark the game as incomplete."
         },
         "platform": {
           "name": "Platform",

@@ -21,7 +21,7 @@ async def test_user_flow_creates_the_entry(hass, persons, hk_entry) -> None:
         result["flow_id"], {"currency": "eur"}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["options"] == {"currency": "EUR"}
+    assert result["options"] == {"currency": "EUR", "barcode_source": "scandex"}
     assert result["title"] == "Home Keeper Games"
 
 
@@ -65,6 +65,7 @@ async def test_options_flow_merges(hass, setup_entry) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert setup_entry.options == {
         "currency": "GBP",
+        "barcode_source": "scandex",
         "other": 1,
         "consoles": [],
         "psn_accounts": [],

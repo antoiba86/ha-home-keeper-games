@@ -9,7 +9,7 @@ implements:
   - custom_components/home_keeper_games/backend_i18n.py
   - custom_components/home_keeper_games/manifest.json
 related: [store-models, people-privilege, events-api, home-keeper-dependency, frontend-tab-card]
-source_hash: 0c5d019317a7
+source_hash: 157cc87ababa
 ---
 
 # Architecture
@@ -39,10 +39,9 @@ and updates their own play progress through a card, native entities and services
 - A sidebar panel of its own. The admin UI is a tab in the Home Keeper panel
   ([home-keeper-dependency](home-keeper-dependency.md)).
 - More than 1 config entry. The manifest sets `single_config_entry`.
-- A cloud account of the integration, or a sync between homes. The integration writes
-  only local data. Its outside reads are IGDB, with keys that the admin gives
-  ([catalog-igdb](catalog-igdb.md)), and PSN, with the token that each person gives
-  ([psn-sync](psn-sync.md)).
+- A cloud account of the integration, or a sync between homes. It writes only local
+  data, and reads only IGDB ([catalog-igdb](catalog-igdb.md)), PSN ([psn-sync](psn-sync.md))
+  and ScanDex or UPCitemdb ([scan-and-barcode](scan-and-barcode.md#barcode-lookup)).
 
 ## Design
 
@@ -50,9 +49,9 @@ and updates their own play progress through a card, native entities and services
 
 | Layer | Modules | Rule |
 |---|---|---|
-| Pure core | `const.py`, `models.py`, `catalog.py`, `events.py`, `projections.py`, `csv_io.py`, `import_export.py`, `wishlist.py`, `activity.py`, `psn.py`, `nintendo.py`, `loan_tasks.py`, `card_resource.py`, `backend_i18n.py`, `api_surface.py` | No `homeassistant` import. Time comes in as an argument. |
+| Pure core | `const.py`, `models.py`, `catalog.py`, `barcode.py`, `events.py`, `projections.py`, `csv_io.py`, `import_export.py`, `wishlist.py`, `activity.py`, `psn.py`, `nintendo.py`, `loan_tasks.py`, `card_resource.py`, `backend_i18n.py`, `api_surface.py` | No `homeassistant` import. Time comes in as an argument. |
 | Boundary | `store.py`, `coordinator.py`, `people.py` | Talks to Home Assistant storage, the bus and the person registry. |
-| Glue | `__init__.py`, `services.py`, `websocket_api.py`, `covers.py`, `igdb.py`, `home_keeper.py`, `loan_sync.py`, `wishlist_sync.py`, `activity_listener.py`, `nintendo_listener.py`, `psn_sync.py`, `psn_client.py`, `frontend_assets.py`, `card.py`, `config_flow.py`, `diagnostics.py` | Registers surfaces and runs the syncs. |
+| Glue | `__init__.py`, `services.py`, `websocket_api.py`, `covers.py`, `igdb.py`, `barcode_client.py`, `home_keeper.py`, `loan_sync.py`, `wishlist_sync.py`, `activity_listener.py`, `nintendo_listener.py`, `psn_sync.py`, `psn_client.py`, `frontend_assets.py`, `card.py`, `config_flow.py`, `diagnostics.py` | Registers surfaces and runs the syncs. |
 | Platforms | `sensor.py`, `todo.py`, with `entity.py` | `const.PLATFORMS` lists them. |
 
 The mutation allowlist (`only_mutate` in `pyproject.toml`) holds the pure modules with

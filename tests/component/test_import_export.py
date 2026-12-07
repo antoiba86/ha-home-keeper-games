@@ -72,7 +72,7 @@ async def _library(hass, call, todo_list) -> dict:
     ]
     loan = (
         await call(
-            "lend_game", {"copy_id": copy["id"], "party": "Sam", "due": "2026-12-01"}
+            "lend_game", {"copy_id": copy["id"], "party": "Sam", "due": "2099-12-01"}
         )
     )["loan"]
     await call(
