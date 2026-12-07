@@ -213,7 +213,7 @@ async def test_home_keeper_removed_and_back(hass, setup_entry, call, hk_entry) -
     second = await _copy(call)
     lost = (
         await call(
-            "lend_game", {"copy_id": second["id"], "party": "Al", "due": "2026-12-02"}
+            "lend_game", {"copy_id": second["id"], "party": "Al", "due": "2099-12-02"}
         )
     )["loan"]
     assert await hass.config_entries.async_remove(hk_entry.entry_id)
