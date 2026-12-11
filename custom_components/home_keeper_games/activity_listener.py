@@ -18,10 +18,14 @@ import logging
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.event import (
+    async_call_later,
+    async_track_state_change_event,
+)
 from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
 
@@ -36,6 +40,9 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 ORIGIN = "activity"
+# The consoles are read again after the start. After a reload, the entry is still
+# in setup at the start, so ``add_game`` refuses a new game (``not_loaded``).
+START_DELAY_S = 30
 
 
 async def async_add_game(hass: HomeAssistant, title: str, platform: str) -> str:
@@ -122,10 +129,18 @@ class ActivityListener:
         self._unsubs.append(
             self._hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, self._on_stop)
         )
-        self._unsubs.append(async_at_started(self._hass, self._check_all))
+        self._unsubs.append(async_at_started(self._hass, self._on_started))
 
-    async def _check_all(self, _hass: HomeAssistant) -> None:
-        """Read each console once, when Home Assistant runs."""
+    async def _on_started(self, _hass: HomeAssistant) -> None:
+        # The 1st read keeps or closes a restored session, with the store only. The
+        # 2nd read starts the session of a game that the library does not have.
+        self._unsubs.append(
+            async_call_later(self._hass, START_DELAY_S, self._check_all)
+        )
+        await self._check_all(None)
+
+    async def _check_all(self, _now: Any) -> None:
+        """Read each console once."""
         for entity_id in list(self._tracks):
             await self._handle(entity_id)
 
@@ -217,6 +232,10 @@ class ActivityListener:
         try:
             game_id = activity.match_game(store.state, playing, c["source"])
             if game_id is None:
+                if self._entry.state is not ConfigEntryState.LOADED:
+                    # In setup the services refuse a call. The read after
+                    # START_DELAY_S adds the game.
+                    return
                 game_id = await async_add_game(
                     self._hass, playing["title"], c["platform"]
                 )

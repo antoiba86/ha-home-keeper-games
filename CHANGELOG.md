@@ -5,6 +5,14 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b18] - 2026-12-11
+
+### Fixed
+
+- **Play session after reload.** A game that a console plays when you reload Home Keeper
+  Games now gets its play session. Before, a game that was not in the library got no
+  session until the console played another game or stopped.
+
 ## [0.5.0b17] - 2026-12-02
 
 ### Added
