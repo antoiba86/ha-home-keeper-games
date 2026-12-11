@@ -184,6 +184,8 @@ class ActivityListener:
             for track in self._tracks.values():
                 if track.session_id is not None:
                     await self._close(track, track.unknown_since or now)
+            # A read after the stop, such as the read at START_DELAY_S, does nothing.
+            self._tracks = {}
 
     async def _handle(self, entity_id: str) -> None:
         async with self._lock:

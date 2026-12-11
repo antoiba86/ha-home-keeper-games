@@ -132,6 +132,9 @@ async def test_a_reload_continues_and_a_stop_closes(hass, setup_entry, freezer) 
     freezer.tick(timedelta(minutes=5))
     hass.bus.async_fire(EVENT_HOMEASSISTANT_STOP)
     await hass.async_block_till_done()
+    # The read at START_DELAY_S comes after the stop, and opens no session.
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     [session] = _sessions(setup_entry)
     assert session["minutes"] == 15
 
