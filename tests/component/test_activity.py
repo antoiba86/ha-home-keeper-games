@@ -6,8 +6,12 @@ from datetime import timedelta
 
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.data_entry_flow import FlowResultType
-from pytest_homeassistant_custom_component.common import async_capture_events
+from pytest_homeassistant_custom_component.common import (
+    async_capture_events,
+    async_fire_time_changed,
+)
 
+from custom_components.home_keeper_games.activity_listener import START_DELAY_S
 from custom_components.home_keeper_games.const import CONF_CONSOLES, CONF_CURRENCY
 
 BOB = "p_bob"
@@ -128,8 +132,54 @@ async def test_a_reload_continues_and_a_stop_closes(hass, setup_entry, freezer) 
     freezer.tick(timedelta(minutes=5))
     hass.bus.async_fire(EVENT_HOMEASSISTANT_STOP)
     await hass.async_block_till_done()
+    # The read at START_DELAY_S comes after the stop, and opens no session.
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     [session] = _sessions(setup_entry)
     assert session["minutes"] == 15
+
+
+async def test_a_new_game_at_a_reload_starts_after_the_delay(
+    hass, setup_entry, freezer, caplog
+) -> None:
+    await _set(hass, "on")
+    await _watch(hass, setup_entry)
+    # The console starts a game that the library does not have, while the
+    # listener is off. Then the entry reloads.
+    setup_entry.runtime_data.activity.async_stop()
+    await _set(hass, "playing", HADES)
+    assert await hass.config_entries.async_reload(setup_entry.entry_id)
+    await hass.async_block_till_done()
+    # In setup the services refuse a call, so the 1st read adds nothing.
+    assert _sessions(setup_entry) == [] and _games(setup_entry) == []
+    freezer.tick(timedelta(seconds=START_DELAY_S - 1))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert _sessions(setup_entry) == []
+    freezer.tick(timedelta(seconds=1))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    [game] = _games(setup_entry)
+    assert game["title"] == "Hades"
+    [copy] = setup_entry.runtime_data.store.state["copies"].values()
+    assert (copy["game_id"], copy["platform"], copy["format"]) == (
+        game["id"],
+        "ps5",
+        "digital",
+    )
+    [session] = _sessions(setup_entry)
+    assert (session["game_id"], session["minutes"]) == (game["id"], None)
+    assert not [
+        r
+        for r in caplog.records
+        if r.levelname == "WARNING"
+        and r.name.startswith("custom_components.home_keeper_games")
+    ]
+    # A later read of the same game keeps the session.
+    freezer.tick(timedelta(seconds=START_DELAY_S))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert [s["id"] for s in _sessions(setup_entry)] == [session["id"]]
 
 
 async def test_an_open_session_of_a_crash_is_deleted(
