@@ -104,7 +104,8 @@ bash ci/test-mutation-frontend.sh          # Stryker, changed line ranges only
   the major back. Before a move, `npm run build` in the frontend must pass.
 - **Keep the `PSNAWP` range of `manifest.json` open to the pin of Home Assistant.** HA
   pins `PSNAWP==3.0.3` on stable and `3.0.0` on 2025.7.4, so the range starts at 3.0.0.
-  `requirements-typing.txt` has the same range. Dependabot holds 3.1 and higher back.
+  `requirements-typing.txt` has the same range. Dependabot ignores `PSNAWP`, so change both
+  files by hand when the pin of the oldest supported HA changes.
 - User-facing exceptions are localized ([architecture.md](architecture.md#localized-text)).
 - Python is linted and formatted with ruff. Run `ruff check .` and
   `ruff format --check .`. The `ASYNC` rules find a blocking call in an `async def`. They
