@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games er allerede sat op.",
       "single_instance_allowed": "Home Keeper Games er allerede sat op.",
-      "home_keeper_missing": "Home Keeper Games kræver Home Keeper. Installér Home Keeper fra HACS, genstart Home Assistant og tilføj derefter Home Keeper Games igen. Installationstrin: {url}",
+      "home_keeper_missing": "Home Keeper Games kræver Home Keeper. Installér Home Keeper fra Marketplace (fra HACS før Home Assistant 2026.11), genstart Home Assistant og tilføj derefter Home Keeper Games igen. Installationstrin: {url}",
       "home_keeper_not_set_up": "Tilføj først Home Keeper-integrationen.",
       "home_keeper_too_old": "Opdatér Home Keeper til version {version} eller nyere."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper er ikke installeret",
-      "description": "Fanen Spil og udlånsopgaverne kræver Home Keeper. Kortet, entiteterne og tjenesterne virker nu. Installér Home Keeper fra HACS og genstart Home Assistant. Installationstrin: {url}"
+      "description": "Fanen Spil og udlånsopgaverne kræver Home Keeper. Kortet, entiteterne og tjenesterne virker nu. Installér Home Keeper fra Marketplace (fra HACS før Home Assistant 2026.11) og genstart Home Assistant. Installationstrin: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper er ikke sat op",

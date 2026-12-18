@@ -5,6 +5,19 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b19] - 2026-12-18
+
+### Changed
+
+- **Marketplace install messages.** The messages about a missing Home Keeper now tell you
+  to install it from the Marketplace of Home Assistant. They name HACS only for Home
+  Assistant before 2026.11.
+
+### Fixed
+
+- **Missing IGDB covers.** A game from IGDB now gets its full cover when the image arrives
+  in more than 1 part. Before, the game sometimes got no cover.
+
 ## [0.5.0b18] - 2026-12-11
 
 ### Fixed

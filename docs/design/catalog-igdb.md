@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/catalog.py
   - custom_components/home_keeper_games/igdb.py
 related: [covers, events-api, people-privilege, store-models, architecture, frontend-tab-card]
-source_hash: be5e2667472e
+source_hash: d361adeb6094
 ---
 
 # IGDB catalog
@@ -66,8 +66,8 @@ reads never see them. The options flow writes them with `async_update_entry`.
   403, or a query that gets a 403 or a second 401, is `invalid_igdb_auth`. A network
   error, a timeout, a 429, a 5xx or a reply that is not JSON is `igdb_unavailable`. A log
   line names only the type of the error.
-- **Covers.** A GET of `<images>/t_cover_big/<image_id>.jpg`, at most 10 MB. A failure
-  gives no cover and never an error.
+- **Covers.** A GET of `<images>/t_cover_big/<image_id>.jpg`, at most 10 MB. The client
+  reads the image to its end, part by part. A failure gives no cover and never an error.
 - **Test URLs.** The environment variables `HOME_KEEPER_GAMES_IGDB_API_URL`,
   `HOME_KEEPER_GAMES_IGDB_TOKEN_URL` and `HOME_KEEPER_GAMES_IGDB_IMAGES_URL` replace the
   3 URLs. Only the test setups set them.

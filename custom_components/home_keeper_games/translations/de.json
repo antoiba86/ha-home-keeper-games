@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games ist schon eingerichtet.",
       "single_instance_allowed": "Home Keeper Games ist schon eingerichtet.",
-      "home_keeper_missing": "Home Keeper Games braucht Home Keeper. Installieren Sie Home Keeper aus HACS, starten Sie Home Assistant neu und fügen Sie dann Home Keeper Games erneut hinzu. Installationsschritte: {url}",
+      "home_keeper_missing": "Home Keeper Games braucht Home Keeper. Installieren Sie Home Keeper aus dem Marketplace (vor Home Assistant 2026.11 aus HACS), starten Sie Home Assistant neu und fügen Sie dann Home Keeper Games erneut hinzu. Installationsschritte: {url}",
       "home_keeper_not_set_up": "Fügen Sie zuerst die Home-Keeper-Integration hinzu.",
       "home_keeper_too_old": "Aktualisieren Sie Home Keeper auf Version {version} oder neuer."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper ist nicht installiert",
-      "description": "Der Spiele-Tab und die Ausleihaufgaben brauchen Home Keeper. Die Karte, die Entitäten und die Dienste funktionieren jetzt. Installieren Sie Home Keeper aus HACS und starten Sie Home Assistant neu. Installationsschritte: {url}"
+      "description": "Der Spiele-Tab und die Ausleihaufgaben brauchen Home Keeper. Die Karte, die Entitäten und die Dienste funktionieren jetzt. Installieren Sie Home Keeper aus dem Marketplace (vor Home Assistant 2026.11 aus HACS) und starten Sie Home Assistant neu. Installationsschritte: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper ist nicht eingerichtet",

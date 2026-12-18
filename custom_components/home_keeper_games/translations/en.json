@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games is already set up.",
       "single_instance_allowed": "Home Keeper Games is already set up.",
-      "home_keeper_missing": "Home Keeper Games requires Home Keeper. Install Home Keeper from HACS, restart Home Assistant, then add Home Keeper Games again. Installation steps: {url}",
+      "home_keeper_missing": "Home Keeper Games requires Home Keeper. Install Home Keeper from the Marketplace (from HACS before Home Assistant 2026.11), restart Home Assistant, then add Home Keeper Games again. Installation steps: {url}",
       "home_keeper_not_set_up": "Add the Home Keeper integration first.",
       "home_keeper_too_old": "Update Home Keeper to version {version} or later."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper is not installed",
-      "description": "The Games tab and the loan tasks need Home Keeper. The card, the entities and the services work now. Install Home Keeper from HACS and restart Home Assistant. Installation steps: {url}"
+      "description": "The Games tab and the loan tasks need Home Keeper. The card, the entities and the services work now. Install Home Keeper from the Marketplace (from HACS before Home Assistant 2026.11) and restart Home Assistant. Installation steps: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper is not set up",

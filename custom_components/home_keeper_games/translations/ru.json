@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games уже настроен.",
       "single_instance_allowed": "Home Keeper Games уже настроен.",
-      "home_keeper_missing": "Для Home Keeper Games нужен Home Keeper. Установите Home Keeper из HACS, перезапустите Home Assistant и снова добавьте Home Keeper Games. Шаги установки: {url}",
+      "home_keeper_missing": "Для Home Keeper Games нужен Home Keeper. Установите Home Keeper из Marketplace (из HACS до версии Home Assistant 2026.11), перезапустите Home Assistant и снова добавьте Home Keeper Games. Шаги установки: {url}",
       "home_keeper_not_set_up": "Сначала добавьте интеграцию Home Keeper.",
       "home_keeper_too_old": "Обновите Home Keeper до версии {version} или новее."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper не установлен",
-      "description": "Для вкладки Игры и задач выдач нужен Home Keeper. Карточка, сущности и службы уже работают. Установите Home Keeper из HACS и перезапустите Home Assistant. Шаги установки: {url}"
+      "description": "Для вкладки Игры и задач выдач нужен Home Keeper. Карточка, сущности и службы уже работают. Установите Home Keeper из Marketplace (из HACS до версии Home Assistant 2026.11) и перезапустите Home Assistant. Шаги установки: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper не настроен",

@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games ja està configurat.",
       "single_instance_allowed": "Home Keeper Games ja està configurat.",
-      "home_keeper_missing": "Home Keeper Games necessita Home Keeper. Instal·la Home Keeper des d'HACS, reinicia Home Assistant i torna a afegir Home Keeper Games. Passos d'instal·lació: {url}",
+      "home_keeper_missing": "Home Keeper Games necessita Home Keeper. Instal·la Home Keeper des del Marketplace (des de HACS abans de Home Assistant 2026.11), reinicia Home Assistant i torna a afegir Home Keeper Games. Passos d'instal·lació: {url}",
       "home_keeper_not_set_up": "Afegeix primer la integració Home Keeper.",
       "home_keeper_too_old": "Actualitza Home Keeper a la versió {version} o posterior."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper no està instal·lat",
-      "description": "La pestanya Jocs i les tasques de préstec necessiten Home Keeper. La targeta, les entitats i els serveis ja funcionen. Instal·la Home Keeper des d'HACS i reinicia Home Assistant. Passos d'instal·lació: {url}"
+      "description": "La pestanya Jocs i les tasques de préstec necessiten Home Keeper. La targeta, les entitats i els serveis ja funcionen. Instal·la Home Keeper des del Marketplace (des de HACS abans de Home Assistant 2026.11) i reinicia Home Assistant. Passos d'instal·lació: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper no està configurat",

@@ -46,6 +46,9 @@ from .models import LibraryError
 
 _LOGGER = logging.getLogger(__name__)
 
+#: The largest part of a cover that 1 read takes.
+COVER_CHUNK_BYTES = 64 * 1024
+
 #: ``(client_id, client_secret)``, or None when the keys are not set.
 Keys = tuple[str, str] | None
 
@@ -222,8 +225,13 @@ class IgdbClient:
             async with session.get(url, timeout=self._timeout()) as response:
                 if response.status != 200:
                     return None
-                data = await response.content.read(COVER_MAX_BYTES + 1)
+                # One ``read(n)`` returns only the part that is here already.
+                data = bytearray()
+                async for chunk in response.content.iter_chunked(COVER_CHUNK_BYTES):
+                    data += chunk
+                    if len(data) > COVER_MAX_BYTES:
+                        return None
         except (TimeoutError, aiohttp.ClientError) as err:
             _LOGGER.debug("The IGDB cover download failed: %s", type(err).__name__)
             return None
-        return data if 0 < len(data) <= COVER_MAX_BYTES else None
+        return bytes(data) or None
