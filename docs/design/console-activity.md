@@ -7,7 +7,7 @@ implements:
   - custom_components/home_keeper_games/nintendo.py
   - custom_components/home_keeper_games/nintendo_listener.py
 related: [store-models, catalog-igdb, events-api, psn-sync]
-source_hash: a23b7d3145bf
+source_hash: aa4ee741fd30
 ---
 
 # Console activity
@@ -80,7 +80,9 @@ and fires `session_deleted`.
 At the start, the listener takes the open session of each console from the store, with
 `restored` set. If the console plays that game, the session continues. If it plays
 nothing or another game, the end of the old session is not known (a crash), so the
-session is deleted. At `homeassistant_stop` each open session closes.
+session is deleted. A 2nd read runs `START_DELAY_S` (30 s) later: after a reload the entry is
+still in setup at the 1st read, so `add_game` refuses a new game, and the 2nd read adds it.
+At `homeassistant_stop` each open session closes, and a later read does nothing.
 
 ### Games
 
