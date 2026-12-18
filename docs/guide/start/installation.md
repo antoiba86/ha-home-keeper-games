@@ -1,8 +1,9 @@
 # Installation
 
-Home Keeper Games is a custom integration that you install with
-[HACS](https://hacs.xyz/). It is not in the HACS default list, so you add it as a custom
-repository. It requires Home Assistant 2025.7 or later, and Home Keeper.
+You add Home Keeper Games to [HACS](https://hacs.xyz/) as a custom repository, because the
+HACS default list does not have it.
+
+It requires Home Assistant 2025.7 or later, and Home Keeper.
 
 The video game version is in beta. Make a Home Assistant backup before you install it.
 
@@ -42,9 +43,12 @@ Home Keeper Games** and select **Configure**.
 
 ## Updates to a new beta
 
-HACS shows no update to a beta until you turn on the **Pre-release** switch entity of
-Home Keeper Games. HACS makes this entity, and it is disabled at first. Enable it in the
-entity list of HACS in **Settings → Devices & services**, then turn it on.
+HACS shows the update to a new beta when the **Pre-release** switch entity of Home Keeper
+Games is on.
+
+1. In **Settings → Devices & services**, open the entity list of HACS.
+2. Enable the **Pre-release** entity of Home Keeper Games. It is disabled at first.
+3. Turn on the switch.
 
 ## IGDB keys
 
