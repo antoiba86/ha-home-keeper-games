@@ -25,12 +25,12 @@ This project is derived from
 Tamkin. See [Origin and credits](#origin-and-credits).
 
 > [!WARNING]
-> **Work in progress.** There is no release yet. The change from books to games is
-> in progress. Do not install it yet.
+> **Work in progress.** The change from books to games is in progress, and only the beta
+> versions have it. Do not install version 0.4.0: it is the old version for books.
 
 ## Features
 
-The first release will have these features:
+The beta versions have these features:
 
 - Find the shelf or the TV cabinet of each physical game.
 - Keep the copies of each game: platform (PS5, PS4, Switch, Switch 2 and more),
@@ -51,9 +51,14 @@ The first release will have these features:
 2. In [HACS](https://hacs.xyz/), add this repository as a custom repository of the
    type **Integration**, or
    [open it in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=antoiba86&repository=ha-home-keeper-games&category=integration).
-3. Download **Home Keeper Games** and restart Home Assistant.
-4. Add the integration in **Settings → Devices & services → Add integration → Home
+3. Open **Home Keeper Games**, select **Download**, then **Need a different version?**.
+   Select the newest version with a `b` in its number.
+4. Restart Home Assistant.
+5. Add the integration in **Settings → Devices & services → Add integration → Home
    Keeper Games**.
+
+The [installation guide](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/installation)
+has the details of each step.
 
 ## Documentation
 

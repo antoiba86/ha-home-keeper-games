@@ -1,8 +1,8 @@
 # Work in progress
 
 Home Keeper Games is a change of Home Keeper Library from books to video games. The change
-is in progress, and there is no release yet, so this guide does not describe each page of
-the tab.
+is in progress, and only [beta versions](installation.md#install-the-library) have it, so
+this guide does not describe each page of the tab.
 
 ## What works now
 

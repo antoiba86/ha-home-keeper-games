@@ -1,7 +1,10 @@
 # Installation
 
-Home Keeper Games is a custom integration in the [HACS](https://hacs.xyz/) default list.
-It requires Home Assistant 2025.7 or later, and Home Keeper.
+Home Keeper Games is a custom integration that you install with
+[HACS](https://hacs.xyz/). It is not in the HACS default list, so you add it as a custom
+repository. It requires Home Assistant 2025.7 or later, and Home Keeper.
+
+The video game version is in beta. Make a Home Assistant backup before you install it.
 
 ## Install Home Keeper first
 
@@ -15,22 +18,33 @@ The Games tab needs Home Keeper version 0.30.0 or later.
 
 ## Install the library
 
-1. In HACS, search for **Home Keeper Games**, or
+1. In HACS, open the menu with 3 dots and select **Custom repositories**. Enter
+   `https://github.com/antoiba86/ha-home-keeper-games`, select the type **Integration**
+   and add it. As an alternative,
    [open it in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=antoiba86&repository=ha-home-keeper-games&category=integration).
-2. Download **Home Keeper Games** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration**, and select **Home Keeper
+2. Open **Home Keeper Games** and select **Download**.
+3. Select **Need a different version?**, then select the newest version with a `b` in its
+   number, such as `v0.5.0b17`. Do not use `v0.4.0`: it is the old version for books.
+4. Download it and restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration**, and select **Home Keeper
    Games**.
-4. Enter the currency of the prices and values of your games, such as `EUR` or `USD`.
+6. Enter the currency of the prices and values of your games, such as `EUR` or `USD`.
    The default is the currency of Home Assistant.
-5. Optional: enter a **Twitch client ID** and **Twitch client secret** to get game
+7. Optional: enter a **Twitch client ID** and **Twitch client secret** to get game
    details from IGDB ([IGDB keys](#igdb-keys)).
-6. Select **Submit**.
+8. Select **Submit**.
 
-The Home Keeper panel then has a **Library** tab. Open it from the Home Keeper entry in
+The Home Keeper panel then has a **Games** tab. Open it from the Home Keeper entry in
 the sidebar.
 
 To change the currency or the IGDB keys later, open **Settings → Devices & services →
 Home Keeper Games** and select **Configure**.
+
+## Updates to a new beta
+
+HACS shows no update to a beta until you turn on the **Pre-release** switch entity of
+Home Keeper Games. HACS makes this entity, and it is disabled at first. Enable it in the
+entity list of HACS in **Settings → Devices & services**, then turn it on.
 
 ## IGDB keys
 
