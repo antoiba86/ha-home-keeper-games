@@ -48,17 +48,16 @@ The beta versions have these features:
 ## Install
 
 1. Install and set up [Home Keeper](https://github.com/prestomation/ha-home-keeper#installation).
-2. In [HACS](https://hacs.xyz/), add this repository as a custom repository of the
-   type **Integration**, or
-   [open it in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=antoiba86&repository=ha-home-keeper-games&category=integration).
-3. Open **Home Keeper Games**, select **Download**, then **Need a different version?**.
-   Select the newest version with a `b` in its number.
-4. Restart Home Assistant.
+2. In Home Assistant, go to **Settings → Marketplace → Add from link** and enter
+   `https://github.com/antoiba86/ha-home-keeper-games`.
+3. Open **Home Keeper Games**. In the menu with 3 dots, select **Include pre-releases**,
+   then select **Install**.
+4. If **Settings → Repairs** asks for a restart, restart Home Assistant.
 5. Add the integration in **Settings → Devices & services → Add integration → Home
    Keeper Games**.
 
 The [installation guide](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/installation)
-has the details of each step.
+has the details of each step, and the HACS steps for Home Assistant before 2026.11.
 
 ## Documentation
 
