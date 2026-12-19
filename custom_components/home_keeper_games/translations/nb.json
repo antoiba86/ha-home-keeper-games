@@ -7,16 +7,12 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-klient-ID",
-          "igdb_client_secret": "Twitch-klienthemmelighet",
-          "scandex_token": "ScanDex-token",
-          "barcode_source": "Kilde for strekkoder"
+          "igdb_client_secret": "Twitch-klienthemmelighet"
         },
         "data_description": {
           "currency": "En kode på 3 bokstaver, for eksempel EUR eller USD.",
           "igdb_client_id": "Valgfritt. Opprett en applikasjon på dev.twitch.tv for å få IGDB-nøklene.",
-          "igdb_client_secret": "Valgfritt. La feltet stå tomt for å beholde den lagrede hemmeligheten.",
-          "scandex_token": "Valgfritt. API-tokenet til ScanDex-kontoen din. La feltet stå tomt for å beholde det lagrede tokenet. Uten token bruker biblioteket UPCitemdb.",
-          "barcode_source": "Tjenesten som strekkodeoppslaget spør først. Den andre tjenesten er reserven."
+          "igdb_client_secret": "Valgfritt. La feltet stå tomt for å beholde den lagrede hemmeligheten."
         }
       }
     },
@@ -24,9 +20,7 @@
       "invalid_currency": "Skriv inn en valutakode på 3 bokstaver.",
       "invalid_igdb_auth": "Twitch godtar ikke klient-ID-en og klienthemmeligheten.",
       "cannot_connect": "Kan ikke koble til Twitch. Prøv igjen senere.",
-      "igdb_keys_incomplete": "Skriv inn klient-ID-en og klienthemmeligheten.",
-      "invalid_scandex_token": "ScanDex godtar ikke tokenet.",
-      "scandex_cannot_connect": "Kan ikke koble til ScanDex. Prøv igjen senere."
+      "igdb_keys_incomplete": "Skriv inn klient-ID-en og klienthemmeligheten."
     },
     "abort": {
       "already_configured": "Home Keeper Games er allerede satt opp.",
@@ -43,18 +37,12 @@
         "data": {
           "currency": "Valuta",
           "igdb_client_id": "Twitch-klient-ID",
-          "igdb_client_secret": "Twitch-klienthemmelighet",
-          "scandex_token": "ScanDex-token",
-          "scandex_remove": "Fjern ScanDex-tokenet",
-          "barcode_source": "Kilde for strekkoder"
+          "igdb_client_secret": "Twitch-klienthemmelighet"
         },
         "data_description": {
           "currency": "En kode på 3 bokstaver, for eksempel EUR eller USD.",
           "igdb_client_id": "Valgfritt. Opprett en applikasjon på dev.twitch.tv for å få IGDB-nøklene.",
-          "igdb_client_secret": "Valgfritt. La feltet stå tomt for å beholde den lagrede hemmeligheten.",
-          "scandex_token": "Valgfritt. API-tokenet til ScanDex-kontoen din. La feltet stå tomt for å beholde det lagrede tokenet. Uten token bruker biblioteket UPCitemdb.",
-          "scandex_remove": "Sletter det lagrede tokenet. Biblioteket bruker da UPCitemdb.",
-          "barcode_source": "Tjenesten som strekkodeoppslaget spør først. Den andre tjenesten er reserven."
+          "igdb_client_secret": "Valgfritt. La feltet stå tomt for å beholde den lagrede hemmeligheten."
         }
       },
       "consoles": {
@@ -93,8 +81,6 @@
       "invalid_igdb_auth": "Twitch godtar ikke klient-ID-en og klienthemmeligheten.",
       "cannot_connect": "Kan ikke koble til Twitch. Prøv igjen senere.",
       "igdb_keys_incomplete": "Skriv inn klient-ID-en og klienthemmeligheten.",
-      "invalid_scandex_token": "ScanDex godtar ikke tokenet.",
-      "scandex_cannot_connect": "Kan ikke koble til ScanDex. Prøv igjen senere.",
       "console_incomplete": "Velg entiteten og personen for den nye konsollen.",
       "console_exists": "Denne entiteten er allerede en konsoll.",
       "console_platform": "Velg en Switch-plattform for en Nintendo-spiller og en PlayStation- eller PC-plattform for en mediespiller.",
@@ -362,7 +348,7 @@
         },
         "lookup": {
           "name": "Slå opp i IGDB",
-          "description": "Finn tittelen i IGDB. Med en strekkode og ingen tittel hentes først navnet på strekkoden fra ScanDex eller UPCitemdb. Bruk IGDB-spillet bare hvis tittelen er den samme. Ellers legges bare tittelen til, og spillet merkes som ufullstendig."
+          "description": "Finn tittelen i IGDB. Med en strekkode og ingen tittel hentes først navnet på strekkoden fra UPCitemdb. Bruk IGDB-spillet bare hvis tittelen er den samme. Ellers legges bare tittelen til, og spillet merkes som ufullstendig."
         },
         "platform": {
           "name": "Plattform",

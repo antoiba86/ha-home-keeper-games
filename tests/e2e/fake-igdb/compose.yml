@@ -15,5 +15,4 @@ services:
       - HOME_KEEPER_GAMES_IGDB_API_URL=http://igdb:8080/v4
       - HOME_KEEPER_GAMES_IGDB_TOKEN_URL=http://igdb:8080/oauth2/token
       - HOME_KEEPER_GAMES_IGDB_IMAGES_URL=http://igdb:8080/images
-      - HOME_KEEPER_GAMES_SCANDEX_URL=http://igdb:8080/scandex
       - HOME_KEEPER_GAMES_UPCITEMDB_URL=http://igdb:8080/upcitemdb

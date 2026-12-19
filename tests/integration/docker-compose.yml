@@ -21,8 +21,7 @@ services:
       - PYTHONDEVMODE=1
       - PYTHONASYNCIODEBUG=1
       # A closed local port: the barcode lookup finds no name, and no request
-      # leaves the test. The e2e stack points both at its fake server.
-      - HOME_KEEPER_GAMES_SCANDEX_URL=http://127.0.0.1:9
+      # leaves the test. The e2e stack points it at its fake server.
       - HOME_KEEPER_GAMES_UPCITEMDB_URL=http://127.0.0.1:9
     tmpfs:
       - /tmp

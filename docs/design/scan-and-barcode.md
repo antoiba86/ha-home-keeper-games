@@ -1,6 +1,6 @@
 ---
 title: Scan and barcode
-summary: The barcode rules, the camera scanner with its lazy decoder chunk, the scan flow of the tab, the barcode lookup with ScanDex and UPCitemdb, and the scan_barcode service with its duplicate choices.
+summary: The barcode rules, the camera scanner with its lazy decoder chunk, the scan flow of the tab, the barcode lookup with UPCitemdb, and the scan_barcode service with its duplicate choices.
 implements:
   - custom_components/home_keeper_games/frontend/src/scanner.ts
   - custom_components/home_keeper_games/frontend/src/zxing-decoder.ts
@@ -8,7 +8,7 @@ implements:
   - custom_components/home_keeper_games/barcode.py
   - custom_components/home_keeper_games/barcode_client.py
 related: [covers, store-models, frontend-tab-card, loans-home-keeper]
-source_hash: 38a0be0a3d9a
+source_hash: 8d51111c31b9
 ---
 
 # Scan and barcode
@@ -31,8 +31,6 @@ cannot read is typed by hand. Each scan calls the `scan_barcode` service.
 
 ## Non-goals
 
-- The IGDB id of ScanDex. Its terms do not allow it for other uses, so only the name
-  and the platform go to the IGDB search.
 - A photo of a whole shelf. That is in [IDEAS.md](../../IDEAS.md#shelf-photo).
 - Scans from the card. Scanning changes the catalog, so it is in the admin tab.
 
@@ -98,14 +96,13 @@ of the session, and adds no copy ([loans-home-keeper](loans-home-keeper.md)).
 
 ### Barcode lookup
 
-`barcode_client.BarcodeClient.async_lookup` sends a code of 8 to 14 digits to the services
-in the order of the option `barcode_source` (`barcode.source_order`). ScanDex needs the
-token of the entry data, so with no token only UPCitemdb (free, no key) runs.
-`barcode.scandex_match` keeps the name and platform; `barcode.upcitemdb_match` cleans the
-shop title (`clean_title`). An error, a timeout (8 s), a refused token or a limit (429) goes
-to the next service. `services._barcode_game` then takes the oldest game with that title,
-else `add_game` with `lookup`, else the title with `needs_details`. `add_game` with
-`lookup`, a barcode and no title uses it too. The tests point both URLs at a fake server.
+`barcode_client.BarcodeClient.async_lookup` sends a code of 8 to 14 digits to UPCitemdb
+(free, no key). `barcode.upcitemdb_match` cleans the shop title (`clean_title`) and reads
+the platform from it. An error, a timeout (8 s) or a limit (429) gives no name.
+`services._barcode_game` then takes the oldest game with that title, else `add_game` with
+`lookup`, else the title with `needs_details`. `add_game` with `lookup`, a barcode and no
+title uses it too. The tests point the URL at a fake server. Setup deletes the
+`scandex_token` data and the `barcode_source` option that a 0.5.0 beta stored.
 
 ### The `scan_barcode` service
 
@@ -135,8 +132,8 @@ to-do item goes at once.
   on, and the user cannot find the game later. The cost is 1 stop for each miss.
 - **Ask on a duplicate** over **add a copy by default**: a scan of a shelf that is already
   in the library is the most common duplicate, and it means a move.
-- **The name, then the IGDB search** over **the IGDB id of ScanDex**: it keeps to the
-  ScanDex terms. The cost is a wrong match when 2 IGDB games have the same title.
+- **1 service with no account** over **a service with a token**: the lookup works with no
+  setup. The cost is no name for a game that UPCitemdb does not know.
 
 ## One-way doors
 
@@ -145,5 +142,3 @@ to-do item goes at once.
   `from_wishlist`.
 - The scan URL and its parameters `shelf`, `mode` and `step`.
 - The cleaned barcode as the key of the duplicate check.
-- The entry data key `scandex_token` and the option `barcode_source` (`scandex`,
-  `upcitemdb`).

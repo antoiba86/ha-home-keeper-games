@@ -50,8 +50,18 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
+@callback
+def _drop_old_barcode_settings(hass: HomeAssistant, entry: LibraryConfigEntry) -> None:
+    """Delete the ScanDex token and the source option that a 0.5.0 beta stored."""
+    data = {k: v for k, v in entry.data.items() if k != "scandex_token"}
+    options = {k: v for k, v in entry.options.items() if k != "barcode_source"}
+    if data != dict(entry.data) or options != dict(entry.options):
+        hass.config_entries.async_update_entry(entry, data=data, options=options)
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: LibraryConfigEntry) -> bool:
     """Set up Home Keeper Games from its config entry."""
+    _drop_old_barcode_settings(hass, entry)
     await hass.async_add_executor_job(backend_i18n.preload)
     store = LibraryStore(hass)
     await store.load()
@@ -61,12 +71,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LibraryConfigEntry) -> b
     coordinator.igdb = IgdbClient(
         hass, lambda: coordinator.igdb_keys, **igdb_urls(os.environ)
     )
-    coordinator.barcodes = BarcodeClient(
-        hass,
-        lambda: coordinator.scandex_token,
-        lambda: coordinator.barcode_source,
-        **barcode_urls(os.environ),
-    )
+    coordinator.barcodes = BarcodeClient(hass, **barcode_urls(os.environ))
     coordinator.wishlist_sync = WishlistSync(hass, coordinator)
     coordinator.loan_sync = LoanSync(hass, coordinator)
     await coordinator.async_config_entry_first_refresh()

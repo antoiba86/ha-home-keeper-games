@@ -5,6 +5,14 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b22] - 2026-12-19
+
+### Removed
+
+- **ScanDex barcode lookup.** The barcode lookup now uses only UPCitemdb, which needs no
+  account. The ScanDex token and **Barcode source** are gone from Configure, and the
+  library deletes a stored token at the next start.
+
 ## [0.5.0b21] - 2026-12-19
 
 ### Changed

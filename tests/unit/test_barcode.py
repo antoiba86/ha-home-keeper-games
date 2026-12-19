@@ -1,4 +1,4 @@
-"""Unit tests for the barcode lookup: the replies, the shop titles and the order."""
+"""Unit tests for the barcode lookup: the reply and the shop titles."""
 
 from __future__ import annotations
 
@@ -21,20 +21,6 @@ import pytest
 )
 def test_lookup_code(code, out) -> None:
     assert b.lookup_code(code) == out
-
-
-@pytest.mark.parametrize(
-    ("first", "token", "order"),
-    [
-        ("scandex", True, ["scandex", "upcitemdb"]),
-        (None, True, ["scandex", "upcitemdb"]),
-        ("upcitemdb", True, ["upcitemdb", "scandex"]),
-        ("scandex", False, ["upcitemdb"]),
-        ("upcitemdb", False, ["upcitemdb"]),
-    ],
-)
-def test_source_order(first, token, order) -> None:
-    assert b.source_order(first, token) == order
 
 
 @pytest.mark.parametrize(
@@ -102,44 +88,6 @@ def test_clean_title_cuts_a_long_title() -> None:
 )
 def test_text_platform(text, platform) -> None:
     assert b.text_platform(text) == platform
-
-
-def test_scandex_match() -> None:
-    body = {
-        "id": 87859,
-        "source": "import",
-        "igdb_metadata": {
-            "id": 26758,
-            "name": " Super Mario Odyssey ",
-            "platform": {"id": 130, "name": "Nintendo Switch"},
-        },
-    }
-    assert b.scandex_match(body) == {
-        "title": "Super Mario Odyssey",
-        "platform": "switch",
-    }
-    unknown = {"igdb_metadata": {"name": "Hades", "platform": {"id": 999}}}
-    assert b.scandex_match(unknown) == {"title": "Hades", "platform": None}
-    loose = {"igdb_metadata": {"name": "Hades", "platform": "PS5"}}
-    assert b.scandex_match(loose) == {"title": "Hades", "platform": None}
-    text_id = {"igdb_metadata": {"name": "Hades", "platform": {"id": "167"}}}
-    assert b.scandex_match(text_id) == {"title": "Hades", "platform": None}
-    assert b.scandex_match({"igdb_metadata": {"name": "X" * 300}})["title"] == "X" * 200
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
-        None,
-        [],
-        {"status": "unmatched", "igdb_metadata": None},
-        {"igdb_metadata": {"name": "  "}},
-        {"igdb_metadata": {"name": None}},
-        {"message": "This barcode does not exist yet."},
-    ],
-)
-def test_scandex_no_match(body) -> None:
-    assert b.scandex_match(body) is None
 
 
 def test_upcitemdb_match_takes_the_first_item_with_a_name() -> None:
