@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games 已设置。",
       "single_instance_allowed": "Home Keeper Games 已设置。",
-      "home_keeper_missing": "Home Keeper Games 需要 Home Keeper。请从 HACS 安装 Home Keeper，重启 Home Assistant，然后再次添加 Home Keeper Games。安装步骤：{url}",
+      "home_keeper_missing": "Home Keeper Games 需要 Home Keeper。请从 Marketplace（Home Assistant 2026.11 之前的版本从 HACS）安装 Home Keeper，重启 Home Assistant，然后再次添加 Home Keeper Games。安装步骤：{url}",
       "home_keeper_not_set_up": "请先添加 Home Keeper 集成。",
       "home_keeper_too_old": "请将 Home Keeper 更新到 {version} 或更高版本。"
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "未安装 Home Keeper",
-      "description": "游戏选项卡和借阅任务需要 Home Keeper。卡片、实体和服务现在可以使用。请从 HACS 安装 Home Keeper 并重启 Home Assistant。安装步骤：{url}"
+      "description": "游戏选项卡和借阅任务需要 Home Keeper。卡片、实体和服务现在可以使用。请从 Marketplace（Home Assistant 2026.11 之前的版本从 HACS）安装 Home Keeper 并重启 Home Assistant。安装步骤：{url}"
     },
     "home_keeper_not_set_up": {
       "title": "未设置 Home Keeper",

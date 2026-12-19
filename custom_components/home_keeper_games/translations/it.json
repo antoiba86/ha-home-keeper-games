@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games è già configurato.",
       "single_instance_allowed": "Home Keeper Games è già configurato.",
-      "home_keeper_missing": "Home Keeper Games richiede Home Keeper. Installa Home Keeper da HACS, riavvia Home Assistant e poi aggiungi di nuovo Home Keeper Games. Passi di installazione: {url}",
+      "home_keeper_missing": "Home Keeper Games richiede Home Keeper. Installa Home Keeper dal Marketplace (da HACS prima di Home Assistant 2026.11), riavvia Home Assistant e poi aggiungi di nuovo Home Keeper Games. Passi di installazione: {url}",
       "home_keeper_not_set_up": "Aggiungi prima l'integrazione Home Keeper.",
       "home_keeper_too_old": "Aggiorna Home Keeper alla versione {version} o successiva."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper non è installato",
-      "description": "La scheda Giochi e le attività dei prestiti richiedono Home Keeper. La scheda della dashboard, le entità e i servizi funzionano già. Installa Home Keeper da HACS e riavvia Home Assistant. Passi di installazione: {url}"
+      "description": "La scheda Giochi e le attività dei prestiti richiedono Home Keeper. La scheda della dashboard, le entità e i servizi funzionano già. Installa Home Keeper dal Marketplace (da HACS prima di Home Assistant 2026.11) e riavvia Home Assistant. Passi di installazione: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper non è configurato",

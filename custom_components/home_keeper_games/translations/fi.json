@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games on jo määritetty.",
       "single_instance_allowed": "Home Keeper Games on jo määritetty.",
-      "home_keeper_missing": "Home Keeper Games vaatii Home Keeperin. Asenna Home Keeper HACSista, käynnistä Home Assistant uudelleen ja lisää sitten Home Keeper Games uudelleen. Asennusohjeet: {url}",
+      "home_keeper_missing": "Home Keeper Games vaatii Home Keeperin. Asenna Home Keeper Marketplacesta (HACSista ennen Home Assistantin versiota 2026.11), käynnistä Home Assistant uudelleen ja lisää sitten Home Keeper Games uudelleen. Asennusohjeet: {url}",
       "home_keeper_not_set_up": "Lisää ensin Home Keeper -integraatio.",
       "home_keeper_too_old": "Päivitä Home Keeper versioon {version} tai uudempaan."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeperia ei ole asennettu",
-      "description": "Pelit-välilehti ja lainatehtävät vaativat Home Keeperin. Kortti, entiteetit ja palvelut toimivat nyt. Asenna Home Keeper HACSista ja käynnistä Home Assistant uudelleen. Asennusohjeet: {url}"
+      "description": "Pelit-välilehti ja lainatehtävät vaativat Home Keeperin. Kortti, entiteetit ja palvelut toimivat nyt. Asenna Home Keeper Marketplacesta (HACSista ennen Home Assistantin versiota 2026.11) ja käynnistä Home Assistant uudelleen. Asennusohjeet: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeperia ei ole määritetty",

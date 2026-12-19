@@ -6,11 +6,13 @@ sends each request to a fake Twitch and a fake IGDB.
 
 from __future__ import annotations
 
+import asyncio
 import io
 import json
+from unittest import mock
 
 import pytest
-from aiohttp import ClientError
+from aiohttp import ClientError, StreamReader
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ServiceValidationError
@@ -19,7 +21,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMockResponse,
 )
 
-from custom_components.home_keeper_games import covers
+from custom_components.home_keeper_games import covers, igdb
 from custom_components.home_keeper_games.const import (
     DOMAIN,
     IGDB_API_URL,
@@ -314,6 +316,68 @@ async def test_a_failed_cover_download_keeps_the_game(
     reply = await call("add_game", {"igdb_id": 7346})
     assert reply["game"]["igdb_id"] == 7346
     assert reply["game"]["cover_url"] is None
+
+
+class _PartsResponse(AiohttpClientMockResponse):
+    """A response whose body comes in parts, as from a real network.
+
+    ``eof`` is False for a body that never ends.
+    """
+
+    def __init__(self, method, url, parts: list[bytes], *, eof: bool = True) -> None:
+        super().__init__(method, url)
+        self._stream = StreamReader(mock.Mock(_reading_paused=False), limit=2**16)
+        self._stream.feed_data(parts[0])
+        loop = asyncio.get_running_loop()
+        for part in parts[1:]:
+            loop.call_soon(self._stream.feed_data, part)
+        if eof:
+            loop.call_soon(self._stream.feed_eof)
+
+    @property
+    def content(self):
+        return self._stream
+
+
+def _cover_parts(aioclient_mock, parts: list[bytes], *, eof: bool = True) -> None:
+    async def image(method, url, data):
+        return _PartsResponse(method, url, parts, eof=eof)
+
+    aioclient_mock.get(COVER, side_effect=image)
+
+
+async def test_a_cover_that_comes_in_parts_is_stored(
+    hass, igdb_entry, call, aioclient_mock
+) -> None:
+    data = _jpeg()
+    third = len(data) // 3
+    _token(aioclient_mock)
+    aioclient_mock.post(GAMES, json=[ZELDA])
+    _cover_parts(
+        aioclient_mock, [data[:third], data[third : 2 * third], data[2 * third :]]
+    )
+    reply = await call("add_game", {"igdb_id": 7346})
+    assert reply["game"]["cover_url"].startswith("/api/home_keeper_games/cover/")
+
+
+async def test_a_cover_of_the_maximum_size_is_read(
+    hass, igdb_entry, aioclient_mock, monkeypatch
+) -> None:
+    monkeypatch.setattr(igdb, "COVER_MAX_BYTES", 10)
+    _cover_parts(aioclient_mock, [b"12345", b"67890"])
+    client = igdb_entry.runtime_data.igdb
+    assert await client.async_cover("co3p2d") == b"1234567890"
+
+
+async def test_a_cover_above_the_maximum_size_stops_the_download(
+    hass, igdb_entry, aioclient_mock, monkeypatch
+) -> None:
+    monkeypatch.setattr(igdb, "COVER_MAX_BYTES", 10)
+    # The body never ends, so only the limit can stop the read.
+    _cover_parts(aioclient_mock, [b"12345", b"678901"], eof=False)
+    client = igdb_entry.runtime_data.igdb
+    async with asyncio.timeout(5):
+        assert await client.async_cover("co3p2d") is None
 
 
 async def test_an_igdb_cover_never_replaces_an_upload(

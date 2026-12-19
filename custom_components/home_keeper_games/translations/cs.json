@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games je už nastaven.",
       "single_instance_allowed": "Home Keeper Games je už nastaven.",
-      "home_keeper_missing": "Home Keeper Games vyžaduje Home Keeper. Nainstalujte Home Keeper z HACS, restartujte Home Assistant a potom znovu přidejte Home Keeper Games. Kroky instalace: {url}",
+      "home_keeper_missing": "Home Keeper Games vyžaduje Home Keeper. Nainstalujte Home Keeper z Marketplace (před verzí Home Assistant 2026.11 z HACS), restartujte Home Assistant a potom znovu přidejte Home Keeper Games. Kroky instalace: {url}",
       "home_keeper_not_set_up": "Nejdříve přidejte integraci Home Keeper.",
       "home_keeper_too_old": "Aktualizujte Home Keeper na verzi {version} nebo novější."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper není nainstalován",
-      "description": "Karta Hry a úkoly výpůjček vyžadují Home Keeper. Karta na nástěnce, entity a služby teď fungují. Nainstalujte Home Keeper z HACS a restartujte Home Assistant. Kroky instalace: {url}"
+      "description": "Karta Hry a úkoly výpůjček vyžadují Home Keeper. Karta na nástěnce, entity a služby teď fungují. Nainstalujte Home Keeper z Marketplace (před verzí Home Assistant 2026.11 z HACS) a restartujte Home Assistant. Kroky instalace: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper není nastaven",

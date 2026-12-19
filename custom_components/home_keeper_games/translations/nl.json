@@ -31,7 +31,7 @@
     "abort": {
       "already_configured": "Home Keeper Games is al ingesteld.",
       "single_instance_allowed": "Home Keeper Games is al ingesteld.",
-      "home_keeper_missing": "Home Keeper Games heeft Home Keeper nodig. Installeer Home Keeper via HACS, start Home Assistant opnieuw en voeg Home Keeper Games daarna opnieuw toe. Installatiestappen: {url}",
+      "home_keeper_missing": "Home Keeper Games heeft Home Keeper nodig. Installeer Home Keeper via de Marketplace (via HACS vóór Home Assistant 2026.11), start Home Assistant opnieuw en voeg Home Keeper Games daarna opnieuw toe. Installatiestappen: {url}",
       "home_keeper_not_set_up": "Voeg eerst de Home Keeper-integratie toe.",
       "home_keeper_too_old": "Werk Home Keeper bij naar versie {version} of nieuwer."
     }
@@ -130,7 +130,7 @@
   "issues": {
     "home_keeper_missing": {
       "title": "Home Keeper is niet geïnstalleerd",
-      "description": "Het tabblad Spellen en de uitleentaken hebben Home Keeper nodig. De kaart, de entiteiten en de diensten werken nu. Installeer Home Keeper via HACS en start Home Assistant opnieuw. Installatiestappen: {url}"
+      "description": "Het tabblad Spellen en de uitleentaken hebben Home Keeper nodig. De kaart, de entiteiten en de diensten werken nu. Installeer Home Keeper via de Marketplace (via HACS vóór Home Assistant 2026.11) en start Home Assistant opnieuw. Installatiestappen: {url}"
     },
     "home_keeper_not_set_up": {
       "title": "Home Keeper is niet ingesteld",
