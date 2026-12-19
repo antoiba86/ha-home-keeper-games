@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/csv_io.py
   - custom_components/home_keeper_games/frontend/src/tab-import.ts
 related: [store-models, events-api, import-export]
-source_hash: cb22750969f8
+source_hash: 33c8f49768d4
 ---
 
 # CSV import and export
@@ -75,7 +75,12 @@ is a copy field. A row whose barcode is on a copy of another game is an error ro
 `csv_io.export` writes 1 row for each copy, and 1 row for a game with no copy. With a
 person, the first row of each platform has the progress of that person on that platform,
 and a platform with progress and no copy gets 1 more row with no copy. With no person, the
-file has all games and no progress. `csv_io.export_filename` names the file with the date.
+file has all games and no progress.
+
+A spreadsheet app runs a cell that starts with `=`, `+`, `-` or `@` as a formula, and a
+title can come from any user through their Backlog list. So the writer puts a `'` in
+front of such a cell, and the reader removes it. `csv_io.export_filename` names the file
+with the date.
 
 ### Tab
 

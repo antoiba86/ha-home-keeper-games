@@ -5,6 +5,15 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b20] - 2026-12-19
+
+### Security
+
+- **Private loan notes.** Only an admin can now read the note of a loan, because it can
+  name the borrower.
+- **Safer CSV export.** A spreadsheet app no longer runs a game title or another text as a
+  formula. An export still imports with no change.
+
 ## [0.5.0b19] - 2026-12-18
 
 ### Changed

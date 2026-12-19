@@ -66,7 +66,7 @@ The admin and usage split is also the security boundary ([SECURITY.md](../../doc
 
 - **A reply never leaks.** Every read goes through `projections.project_state` or
   `projections.project_game`. A non-admin reads no `price`, `value` or `acquired_from`
-  of a copy, and no `party` of a loan.
+  of a copy, and no `party` or `note` of a loan.
 - A non-admin reads the progress rows of another person only if that person has
   `share_progress: true`, and never with `review`.
 - A new field that a non-admin must not read goes in a `PRIVATE_*_FIELDS` tuple of

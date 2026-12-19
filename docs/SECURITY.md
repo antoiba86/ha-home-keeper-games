@@ -18,7 +18,8 @@ of Home Assistant itself: a user who is not an admin cannot change the setup of 
 For the library, a guest account must not:
 
 - delete games or move copies;
-- read the price and the value of a copy, or the names of the people who borrowed a game;
+- read the price and the value of a copy, or the names of the people who borrowed a game and
+  the notes of the loans;
 - read the review of another person;
 - read the progress of a person who does not share it.
 
@@ -90,7 +91,7 @@ projection:
 | Record | Hidden from a non-admin user |
 |---|---|
 | Copy | `price`, `value`, `acquired_from` |
-| Loan | `party` |
+| Loan | `party`, `note` |
 | Progress row of another person | The whole row if that person has `share_progress: false`, else `review` |
 | Settings of another person | `wishlist_todo` |
 | Wishlist entry of another person | `todo_entity`, `todo_uid` |
@@ -108,6 +109,22 @@ config entry data. No service field, event, reply, log line or diagnostics downl
 it. Only `psn_client.py` uses it, to sign in to PSN. The trophies and the PSN play time
 are part of the progress, so `share_progress` covers them.
 
+The ScanDex token is optional. It comes in only through the config flow and the options
+flow, and is in the config entry data. No service field, event, reply, log line or
+diagnostics download has it.
+
+## Data that leaves the home
+
+- **IGDB** gets the title that a user searches, and the ids of games.
+- **ScanDex and UPCitemdb** get the barcode of a scan that the library does not know,
+  and nothing else about the library. ScanDex also gets its own token.
+- **PSN** gets the sign-in of each person who has a token.
+
+## CSV files
+
+`export_csv` writes a `'` in front of a text that starts like a formula, so a spreadsheet
+app does not run it. `import_csv` removes it.
+
 ## Entities
 
 Home Assistant shows each entity to each user, and lets each user call the `todo`
@@ -117,6 +134,8 @@ library:
 - The Backlog list of a person takes a change only from the user of that person or
   from an admin user. A call with no user, such as an automation, is trusted. A change
   from another user fails with the error `todo_not_allowed`.
+- A new item in the Backlog list adds a game to the library if no game has that title. So
+  a non-admin user can add a game with only a title, although `add_game` is admin-only.
 - If a person has `share_progress: false`, the 3 entities of that person are unavailable:
   the Backlog list and the sensors that show the games completed this year and the games
   that the person plays now. The list gives no items, also over the `todo/item/list`

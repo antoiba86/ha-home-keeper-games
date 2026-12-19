@@ -281,7 +281,10 @@ async def test_read_services_project_for_a_non_admin(hass, setup_entry, call) ->
         },
     )
     copy_id = next(iter(setup_entry.runtime_data.store.state["copies"]))
-    await call("lend_game", {"copy_id": copy_id, "party": "Zed", "add_task": False})
+    await call(
+        "lend_game",
+        {"copy_id": copy_id, "party": "Zed", "note": "flat 3", "add_task": False},
+    )
     for person in (ALICE, CAROL):
         await call(
             "set_progress",
@@ -295,18 +298,20 @@ async def test_read_services_project_for_a_non_admin(hass, setup_entry, call) ->
     await call("set_person_settings", {"person_id": CAROL, "share_progress": False})
     user_games = await call("list_games", {}, as_="user")
     text = str(user_games)
-    for secret in ("Zed", "Shop", "secret", "'price'", "'value'"):
+    for secret in ("Zed", "flat 3", "Shop", "secret", "'price'", "'value'"):
         assert secret not in text, secret
     assert set(user_games["games"][0]["progress"]) == {ALICE}
     detail = await call("get_game", {"game_id": game["id"]}, as_="user")
-    assert "party" not in detail["game"]["loans"][0]
+    assert not {"party", "note"} & set(detail["game"]["loans"][0])
     assert "price" not in detail["game"]["copies"][0]
     assert detail["game"]["copies"][0]["location"] == ["Den", "Left", "Top"]
     admin = await call("get_game", {"game_id": game["id"]})
     assert admin["game"]["loans"][0]["party"] == "Zed"
+    assert admin["game"]["loans"][0]["note"] == "flat 3"
     assert admin["game"]["progress"][CAROL]["other"]["review"] == "secret"
     loans = await call("list_loans", {"status": "open"}, as_="user")
-    assert loans["loans"][0]["title"] == "Dune" and "party" not in loans["loans"][0]
+    assert loans["loans"][0]["title"] == "Dune"
+    assert not {"party", "note"} & set(loans["loans"][0])
     assert (await call("list_loans", {"status": "returned"}))["loans"] == []
     assert (await call("list_loans", {"direction": "in"}))["loans"] == []
     filtered = await call(

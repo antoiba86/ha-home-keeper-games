@@ -23,7 +23,7 @@ async def _game(call, **data):
 async def test_get_state_shape_and_projection(hass, setup_entry, call, ws) -> None:
     game = await _game(call)
     copy = (await call("add_copy", {"game_id": game["id"], "price": 9}))["copy"]
-    await call("lend_game", {"copy_id": copy["id"], "party": "Zed"})
+    await call("lend_game", {"copy_id": copy["id"], "party": "Zed", "note": "n"})
     await call(
         "set_progress",
         {"game_id": game["id"], "person_id": CAROL, "review": "secret"},
@@ -50,13 +50,15 @@ async def test_get_state_shape_and_projection(hass, setup_entry, call, ws) -> No
     assert result["currency"] == "EUR" and result["home_keeper"] == {"tab": True}
     assert result["igdb"] is False
     assert result["copies"][0]["price"] == 9 and result["loans"][0]["party"] == "Zed"
+    assert result["loans"][0]["note"] == "n"
     assert result["games"][0]["owned"] is True
     assert result["games"][0]["progress"][CAROL]["other"]["review"] == "secret"
     user = await ws("user")
     reply = await _send(user, type=WS + "get_state")
     result = reply["result"]
     assert result["me"]["person_id"] == BOB and result["me"]["is_admin"] is False
-    assert "price" not in result["copies"][0] and "party" not in result["loans"][0]
+    assert "price" not in result["copies"][0]
+    assert not {"party", "note"} & set(result["loans"][0])
     assert "review" not in result["games"][0]["progress"][CAROL]["other"]
 
 

@@ -135,9 +135,27 @@ def empty_row(line: int) -> dict[str, Any]:
 # ── Cell readers ─────────────────────────────────────────────────────────────
 
 
+# A spreadsheet app runs a cell that starts with 1 of these characters as a formula.
+# The writer puts a ``'`` in front of such a cell, and the reader removes it. A text
+# that has its own ``'`` there gets 1 more, so each text comes back as it was.
+_FORMULA_RE = re.compile(r"'*[=+\-@\t\r]")
+
+
+def _guard(value: str) -> str:
+    """*value* as a cell that no spreadsheet app runs as a formula."""
+    return f"'{value}" if _FORMULA_RE.match(value) else value
+
+
+def _unguard(value: str) -> str:
+    """The text of a cell that :func:`_guard` wrote."""
+    if value.startswith("'") and _FORMULA_RE.match(value):
+        return value[1:].strip()
+    return value
+
+
 def _cell(row: dict[str, Any], name: str) -> str:
     value = row.get(name)
-    return value.strip() if isinstance(value, str) else ""
+    return _unguard(value.strip()) if isinstance(value, str) else ""
 
 
 def _int(value: str) -> int | None:
@@ -616,7 +634,9 @@ def _write_cells(fieldnames: tuple[str, ...], cells: list[dict[str, str]]) -> st
     out = io.StringIO(newline="")
     writer = csv.DictWriter(out, fieldnames=fieldnames, lineterminator="\r\n")
     writer.writeheader()
-    writer.writerows(cells)
+    writer.writerows(
+        {name: _guard(value) for name, value in row.items()} for row in cells
+    )
     return out.getvalue()
 
 
