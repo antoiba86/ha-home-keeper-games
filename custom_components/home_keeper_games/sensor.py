@@ -68,7 +68,7 @@ class GamesSensor(LibraryEntity, SensorEntity):
     """The number of games with 1 copy or more."""
 
     _attr_translation_key = "games"
-    _attr_icon = "mdi:bookshelf"
+    _attr_icon = "mdi:gamepad-square"
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, coordinator: LibraryCoordinator) -> None:
@@ -83,7 +83,7 @@ class LoansOutSensor(LibraryEntity, SensorEntity):
     """The number of open loans that lend a copy out."""
 
     _attr_translation_key = "loans_out"
-    _attr_icon = "mdi:book-arrow-right"
+    _attr_icon = "mdi:account-arrow-right"
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, coordinator: LibraryCoordinator) -> None:
@@ -98,7 +98,7 @@ class LoansOverdueSensor(LibraryEntity, SensorEntity):
     """The number of open loans past their due date."""
 
     _attr_translation_key = "loans_overdue"
-    _attr_icon = "mdi:book-clock"
+    _attr_icon = "mdi:calendar-alert"
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, coordinator: LibraryCoordinator) -> None:

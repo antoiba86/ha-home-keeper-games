@@ -5,6 +5,14 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b21] - 2026-12-19
+
+### Changed
+
+- **New Home Keeper Games icon.** The icon is now a house with the buttons of a game
+  controller, in place of a stack of books. The sensors and each new loan task also show
+  new symbols.
+
 ## [0.5.0b20] - 2026-12-19
 
 ### Security

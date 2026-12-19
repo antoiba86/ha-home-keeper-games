@@ -26,7 +26,7 @@ lovelace:
     home-keeper-games-e2e:
       mode: yaml
       title: Games
-      icon: mdi:bookshelf
+      icon: mdi:gamepad-variant
       show_in_sidebar: true
       filename: home-keeper-games-e2e.yaml
 

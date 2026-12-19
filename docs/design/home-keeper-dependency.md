@@ -63,7 +63,7 @@ away when the check passes.
 `_register_tab` imports `custom_components.home_keeper.panel_tabs` in an executor job and
 calls its `async_register_panel_tab` with a `PanelTab`:
 
-- `companion` `home_keeper_games`, `id` `games`, `icon` `mdi:bookshelf`, `order` 60;
+- `companion` `home_keeper_games`, `id` `games`, `icon` `mdi:gamepad-variant`, `order` 60;
 - `titles`: the `tab.title` of each language in `backend_strings`;
 - `module_url`: `/home_keeper_games_static/games-tab.js?v=<content hash>`;
 - `element` `home-keeper-games-tab` and `host_api` 1.
