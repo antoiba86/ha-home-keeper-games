@@ -25,7 +25,7 @@ with no linked person can read the library, and cannot set a play progress.
 Admins read the whole library. Other users do not read:
 
 - the price, the value and the source of a copy;
-- the name of the person who borrowed or lent a game;
+- the name of the person who borrowed or lent a game, and the note of the loan;
 - the review of another person;
 - the play progress of a person who turned **Share progress** off.
 

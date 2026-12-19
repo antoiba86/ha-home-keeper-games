@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/people.py
   - custom_components/home_keeper_games/projections.py
 related: [events-api, entities, architecture]
-source_hash: 913968e4d5ed
+source_hash: b35286712a7d
 ---
 
 # People and privilege
@@ -18,7 +18,7 @@ summary for users and integrators is [SECURITY.md](../SECURITY.md).
 ## Goals
 
 - **G1. A reply never leaks.** A non-admin user reads no price, value or source of a copy,
-  no party of a loan, and no private notes of another person.
+  no party or note of a loan, and no private notes of another person.
 - **G2. Opt-in sharing.** The play progress of a person shows to other non-admin users
   only while that person shares it.
 - **G3. One gate.** The service and its websocket twin pass the same check, so a gate
@@ -68,7 +68,7 @@ each signed-in user, because covers are not private.
 `projections.project_game` builds each game in a service reply. For a non-admin viewer:
 
 - a copy drops `PRIVATE_COPY_FIELDS` (`price`, `value`, `acquired_from`);
-- a loan drops `PRIVATE_LOAN_FIELDS` (`party`);
+- a loan drops `PRIVATE_LOAN_FIELDS` (`party`, `note`);
 - the progress rows of another person show only with `share_progress: true`, and drop
   `review`;
 - the play sessions of another person show only with `share_progress: true`

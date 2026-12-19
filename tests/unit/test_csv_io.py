@@ -518,6 +518,84 @@ def _library_row(draw) -> dict:
     return row
 
 
+# ── Formula cells ────────────────────────────────────────────────────────────
+
+
+def _titled(title: str) -> dict:
+    return {**cio.empty_row(1), "title": title, "needs_details": False}
+
+
+def _first_cells(text: str) -> dict[str, str]:
+    return next(csv.DictReader(io.StringIO(text, newline="")))
+
+
+@pytest.mark.parametrize(
+    ("title", "cell"),
+    [
+        ('=HYPERLINK("http://x")', '\'=HYPERLINK("http://x")'),
+        ("+1", "'+1"),
+        ("-1", "'-1"),
+        ("@SUM(A1)", "'@SUM(A1)"),
+        ("'=1", "''=1"),
+        ("''=1", "'" * 3 + "=1"),
+        ("'Allo 'Allo", "'Allo 'Allo"),
+        ("''", "''"),
+        ("1+1=2", "1+1=2"),
+        ("Dune", "Dune"),
+    ],
+)
+def test_a_cell_never_starts_like_a_formula(title: str, cell: str) -> None:
+    text = cio.write([_titled(title)])
+    assert _first_cells(text)["title"] == cell
+    assert cio.parse(text)[0]["title"] == title
+
+
+@pytest.mark.parametrize("first", ["\t", "\r"])
+def test_a_control_character_gets_the_quote_too(first: str) -> None:
+    text = cio.write([_titled(f"{first}=1")])
+    assert _first_cells(text)["title"] == f"'{first}=1"
+    # The reader removes the space round a text, as it always did.
+    assert cio.parse(text)[0]["title"] == "=1"
+
+
+def test_each_text_column_is_guarded() -> None:
+    row = _titled("=t")
+    row.update(summary="=s", shared_notes="=n", franchise="=f", review="=r")
+    row.update(genres=["=g", "=h"], tags=["=a"], location=["=room", "=unit", "=top"])
+    row["copy"] = {
+        "id": "a" * 32,
+        "format": "physical",
+        "platform": "ps5",
+        "storefront": "=1",
+        "region": "=2",
+        "edition": "=3",
+        "steelbook": False,
+        "condition": None,
+        "acquired": None,
+        "acquired_from": "=4",
+        "price": None,
+        "value": None,
+        "note": "=5",
+    }
+    row["owned"], row["platform"] = 1, "ps5"
+    text = cio.write([row])
+    cells = _first_cells(text)
+    assert [name for name, value in cells.items() if value.startswith("=")] == []
+    assert cio.parse(text) == [row]
+
+
+def test_a_formula_in_an_old_file_is_read_as_it_is() -> None:
+    assert cio.parse("title\n=1+1\n")[0]["title"] == "=1+1"
+
+
+@settings(max_examples=100, deadline=None)
+@given(st.text(alphabet="'=+-@a 1", min_size=1, max_size=8).map(str.strip).filter(bool))
+def test_formula_text_round_trips(title: str) -> None:
+    text = cio.write([_titled(title)])
+    assert _first_cells(text)["title"][0] not in "=+-@"
+    assert cio.parse(text)[0]["title"] == title
+
+
 @settings(max_examples=150, deadline=None)
 @given(st.lists(_library_row(), min_size=1, max_size=5))
 def test_library_round_trip(rows: list[dict]) -> None:

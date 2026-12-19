@@ -57,7 +57,13 @@ def _state() -> dict:
     copy["barcode"] = "9780441013593"
     state["copies"]["c1"] = copy
     loan = m.build_loan(
-        {"direction": "out", "copy_id": "c1", "game_id": "dune", "party": "Zed"},
+        {
+            "direction": "out",
+            "copy_id": "c1",
+            "game_id": "dune",
+            "party": "Zed",
+            "note": "Call +34 600",
+        },
         today="2026-10-01",
     )
     loan["id"] = "l1"
@@ -131,7 +137,7 @@ def test_non_admin_projection_never_leaks() -> None:
     )
     assert reply["igdb"] is False
     text = json.dumps(reply)
-    for secret in ("Zed", "Shop", '"price"', '"value"', '"party"'):
+    for secret in ("Zed", "Shop", "+34 600", '"price"', '"value"', '"party"'):
         assert secret not in text, secret
     dune = next(b for b in reply["games"] if b["id"] == "dune")
     assert set(dune["progress"]) == {"alice", "bob"}
@@ -140,7 +146,7 @@ def test_non_admin_projection_never_leaks() -> None:
     assert dune["progress"]["alice"]["ps5"]["play_status"] == "completed"
     copy = reply["copies"][0]
     assert not {"price", "value", "acquired_from"} & set(copy)
-    assert "party" not in reply["loans"][0]
+    assert not {"party", "note"} & set(reply["loans"][0])
     alice = reply["people"]["alice"]
     bob = reply["people"]["bob"]
     assert "wishlist_todo" not in alice and "wishlist_todo" in bob
@@ -190,10 +196,11 @@ def test_game_detail() -> None:
     detail = pr.game_detail(state, "dune", viewer="bob", is_admin=False)
     assert detail["copies"][0]["location"] == ["Den", "Left", "Top"]
     assert "price" not in detail["copies"][0]
-    assert "party" not in detail["loans"][0]
+    assert not {"party", "note"} & set(detail["loans"][0])
     assert pr.game_detail(state, "nope", viewer=None, is_admin=True) is None
     admin = pr.game_detail(state, "dune", viewer=None, is_admin=True)
     assert admin["copies"][0]["price"] == 10 and admin["loans"][0]["party"] == "Zed"
+    assert admin["loans"][0]["note"] == "Call +34 600"
 
 
 @pytest.mark.parametrize(
@@ -297,7 +304,7 @@ def _export_section() -> dict:
     return {
         "format": 1,
         "copies": [{"id": "c", "price": 3, "value": 4, "acquired_from": "Shop"}],
-        "loans": [{"id": "l", "party": "Sam", "due": None}],
+        "loans": [{"id": "l", "party": "Sam", "note": "n", "due": None}],
         "progress": [
             {
                 "person_id": "a",

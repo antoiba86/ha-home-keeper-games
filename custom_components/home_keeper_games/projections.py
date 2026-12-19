@@ -31,7 +31,8 @@ from .models import (
 )
 
 PRIVATE_COPY_FIELDS = ("price", "value", "acquired_from")
-PRIVATE_LOAN_FIELDS = ("party",)
+# The note can name the party, so it is as private as the party.
+PRIVATE_LOAN_FIELDS = ("party", "note")
 PRIVATE_PROGRESS_FIELDS = ("review",)
 PRIVATE_PERSON_FIELDS = ("wishlist_todo",)
 # The to-do item of a wishlist entry names the ``wishlist_todo`` of its person.
