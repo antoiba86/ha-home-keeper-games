@@ -4,19 +4,19 @@
 
 | Name                                                         |    Stmts |     Miss |   Branch |   BrPart |   Cover |   Missing |
 |------------------------------------------------------------- | -------: | -------: | -------: | -------: | ------: | --------: |
-| custom\_components/home\_keeper\_games/\_\_init\_\_.py       |       97 |        0 |        6 |        1 |     99% | 155-\>160 |
+| custom\_components/home\_keeper\_games/\_\_init\_\_.py       |      104 |        0 |        8 |        1 |     99% | 160-\>165 |
 | custom\_components/home\_keeper\_games/activity.py           |       70 |        0 |       34 |        1 |     99% | 139-\>130 |
 | custom\_components/home\_keeper\_games/activity\_listener.py |      142 |        7 |       38 |        5 |     93% |61-\>67, 159-\>158, 185-\>184, 194, 221, 228-229, 253-255 |
 | custom\_components/home\_keeper\_games/api\_surface.py       |       92 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/backend\_i18n.py      |       58 |        3 |       12 |        1 |     94% | 65-66, 88 |
-| custom\_components/home\_keeper\_games/barcode.py            |       63 |        0 |       24 |        0 |    100% |           |
-| custom\_components/home\_keeper\_games/barcode\_client.py    |       72 |        2 |       22 |        2 |     96% |    47, 49 |
+| custom\_components/home\_keeper\_games/barcode.py            |       46 |        0 |       20 |        0 |    100% |           |
+| custom\_components/home\_keeper\_games/barcode\_client.py    |       46 |        1 |       10 |        1 |     96% |        39 |
 | custom\_components/home\_keeper\_games/card.py               |       79 |       19 |       28 |        6 |     73% |59, 80-82, 84-85, 89, 102, 115, 122-133, 137, 157-158 |
 | custom\_components/home\_keeper\_games/card\_resource.py     |       29 |        0 |        2 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/catalog.py            |       89 |        0 |       32 |        0 |    100% |           |
-| custom\_components/home\_keeper\_games/config\_flow.py       |      199 |        0 |       60 |        0 |    100% |           |
-| custom\_components/home\_keeper\_games/const.py              |      106 |        0 |        0 |        0 |    100% |           |
-| custom\_components/home\_keeper\_games/coordinator.py        |       62 |        0 |        8 |        1 |     99% | 126-\>124 |
+| custom\_components/home\_keeper\_games/config\_flow.py       |      169 |        0 |       50 |        0 |    100% |           |
+| custom\_components/home\_keeper\_games/const.py              |      100 |        0 |        0 |        0 |    100% |           |
+| custom\_components/home\_keeper\_games/coordinator.py        |       54 |        0 |        8 |        1 |     98% | 110-\>108 |
 | custom\_components/home\_keeper\_games/covers.py             |      229 |       24 |       68 |       11 |     88% |91, 101, 111, 144, 159-161, 173-\>exit, 193, 224-225, 229-230, 252, 255, 261-263, 283-284, 311-312, 361, 370, 418 |
 | custom\_components/home\_keeper\_games/csv\_io.py            |      329 |        2 |      104 |        1 |     99% |  220, 495 |
 | custom\_components/home\_keeper\_games/diagnostics.py        |       10 |        0 |        0 |        0 |    100% |           |
@@ -43,7 +43,7 @@
 | custom\_components/home\_keeper\_games/websocket\_api.py     |       79 |        6 |       12 |        2 |     91% |101-108, 124-125, 153-154 |
 | custom\_components/home\_keeper\_games/wishlist.py           |      117 |        0 |       44 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/wishlist\_sync.py     |      103 |        7 |       28 |        3 |     92% |72-\>exit, 92-\>exit, 98, 108-110, 128-130 |
-| **TOTAL**                                                    | **5570** |  **179** | **1726** |  **101** | **96%** |           |
+| **TOTAL**                                                    | **5490** |  **178** | **1702** |  **100** | **96%** |           |
 
 
 ## Setup coverage badge
