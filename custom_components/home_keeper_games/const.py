@@ -14,7 +14,7 @@ from __future__ import annotations
 
 DOMAIN = "home_keeper_games"
 NAME = "Home Keeper Games"
-ICON = "mdi:bookshelf"
+ICON = "mdi:gamepad-variant"
 DOCS_URL = "https://github.com/antoiba86/ha-home-keeper-games"
 USER_AGENT = "HomeKeeperGames/{version} (+" + DOCS_URL + ")"
 
@@ -42,7 +42,7 @@ PLATFORMS = ["sensor", "todo"]
 
 # PANEL_VERSION is the same string as the manifest version. release.yml checks it,
 # and rollup.config.mjs reads it.
-PANEL_VERSION = "0.5.0b20"
+PANEL_VERSION = "0.5.0b21"
 
 # The built bundles are in frontend/dist/ and Home Assistant serves them here.
 STATIC_URL = "/home_keeper_games_static"

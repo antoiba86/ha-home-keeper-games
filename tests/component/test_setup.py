@@ -28,7 +28,7 @@ async def test_tab_is_registered_with_home_keeper(hass, setup_entry) -> None:
     tab = tabs[0]
     assert tab.companion == DOMAIN and tab.id == "games"
     assert tab.element == "home-keeper-games-tab"
-    assert tab.icon == "mdi:bookshelf" and tab.order == 60 and tab.host_api == 1
+    assert tab.icon == "mdi:gamepad-variant" and tab.order == 60 and tab.host_api == 1
     assert tab.module_url.startswith("/home_keeper_games_static/games-tab.js?v=")
     assert set(tab.titles) == set(LANGUAGES)
     assert tab.titles["en"] == "Games" and tab.titles["de"] == "Spiele"
@@ -52,7 +52,7 @@ async def test_companion_registration(hass, setup_entry) -> None:
     assert companion == {
         "domain": DOMAIN,
         "name": "Home Keeper Games",
-        "icon": "mdi:bookshelf",
+        "icon": "mdi:gamepad-variant",
         "description": "Games, shelves, loans and play progress.",
         "config_entry_id": setup_entry.entry_id,
         "docs_url": "https://github.com/antoiba86/ha-home-keeper-games",

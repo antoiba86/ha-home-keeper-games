@@ -54,7 +54,7 @@ def test_add_task_payload() -> None:
         "managed_by": {
             "integration": "home_keeper_games",
             "display_name": "Home Keeper Games",
-            "icon": "mdi:bookshelf",
+            "icon": "mdi:gamepad-variant",
             "config_entry_id": "e",
             "locked_fields": ["name", "recurrence_type"],
             "completion_prompt": "Prompt",
