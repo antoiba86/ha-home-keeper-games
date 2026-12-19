@@ -24,7 +24,7 @@
 | custom\_components/home\_keeper\_games/events.py             |       44 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/frontend\_assets.py   |       17 |        0 |        2 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/home\_keeper.py       |      135 |        5 |       34 |        2 |     96% |144, 259, 277-279 |
-| custom\_components/home\_keeper\_games/igdb.py               |      127 |        3 |       30 |        3 |     96% |65, 67, 69 |
+| custom\_components/home\_keeper\_games/igdb.py               |      132 |        3 |       34 |        3 |     96% |68, 70, 72 |
 | custom\_components/home\_keeper\_games/import\_export.py     |      515 |        2 |      198 |        3 |     99% |335-\>333, 588-591, 742-\>744 |
 | custom\_components/home\_keeper\_games/loan\_sync.py         |      131 |       15 |       50 |       13 |     85% |79-\>exit, 97, 112, 121-123, 128-\>131, 140, 147, 151, 168-\>148, 181, 185-186, 198, 205, 212, 215 |
 | custom\_components/home\_keeper\_games/loan\_tasks.py        |      104 |        0 |       36 |        0 |    100% |           |
@@ -43,7 +43,7 @@
 | custom\_components/home\_keeper\_games/websocket\_api.py     |       79 |        6 |       12 |        2 |     91% |101-108, 124-125, 153-154 |
 | custom\_components/home\_keeper\_games/wishlist.py           |      117 |        0 |       44 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/wishlist\_sync.py     |      103 |        7 |       28 |        3 |     92% |72-\>exit, 92-\>exit, 98, 108-110, 128-130 |
-| **TOTAL**                                                    | **5558** |  **179** | **1720** |  **101** | **96%** |           |
+| **TOTAL**                                                    | **5563** |  **179** | **1724** |  **101** | **96%** |           |
 
 
 ## Setup coverage badge
