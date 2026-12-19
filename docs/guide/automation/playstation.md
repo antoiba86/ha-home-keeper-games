@@ -43,7 +43,7 @@ a session can be a short time late.
 - **Restart of Home Assistant.** The session ends at the stop, and a new session starts
   after the restart.
 
-The [Play log](../start/work-in-progress.md#play-log) page of the Games tab shows the
+The [Play log](../start/games-tab.md#play-log) page of the Games tab shows the
 sessions of each person, and **Delete** removes a wrong one. Automations can use
 `list_sessions` and `delete_session` ([Services and events](services.md#play-sessions)). The events
 `home_keeper_games_session_started` and `home_keeper_games_session_logged` fire when a
@@ -98,7 +98,7 @@ time and the last played date tells you that the next sync sets them.
 
 ![The trophies at phone width](../../images/trophies-mobile.png)
 
-The [Play log](../start/work-in-progress.md#play-log) rows and the **Playing** rows of
+The [Play log](../start/games-tab.md#play-log) rows and the **Playing** rows of
 the [card](../views/dashboard-card.md) show the trophy percent next to a cup.
 
 ![The Playing rows of the card, with the trophy percent of a PS5 game](../../images/card-trophies-mobile.png)

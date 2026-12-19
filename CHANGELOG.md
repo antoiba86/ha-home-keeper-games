@@ -5,6 +5,65 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0] - 2026-12-19
+
+This is the first stable version for video games. It is a new integration with the domain
+`home_keeper_games`, and it does not read the data of version 0.4.0. If you use 0.4.0 for
+books, do not update it.
+
+### Added
+
+- **[Video game library](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab).**
+  Keep the video games of your home: the copies with their platform, format, region and
+  edition, and the shelf of each physical copy. Loans, wishlists and the shelf scan work
+  as they did for books.
+- **[Play progress](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#play-progress).**
+  Each person has a play status, a rating, the play time, dates and a private review for
+  each platform of a game. The card, the Backlog to-do list and the sensors show it.
+- **[IGDB game details](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/installation#igdb-keys).**
+  Enter a Twitch client ID and secret, and the library gets the summary, genres, release
+  date, franchise and cover of a game. If a match is wrong, select the correct game in the
+  tab.
+- **[Barcode lookup](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#barcode-lookup).**
+  For a new barcode, UPCitemdb or ScanDex gives the game name, and IGDB gives the details.
+  UPCitemdb needs no account.
+- **[Play log](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#play-log).**
+  See the play time of each person for each game, with each play session. Log a session by
+  hand, or from an automation.
+- **[PlayStation play time](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/playstation).**
+  Add a console of the PlayStation Network integration, and each game that you play on it
+  becomes a play session. A game that the library does not have is added.
+- **[PlayStation trophies](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/playstation#trophies-and-psn-play-time).**
+  Sign in each person with their PSN account, and the library reads their trophies and
+  play time every 6 hours. The game page, the Play log and the card show the trophies.
+- **[Nintendo Switch play time](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/nintendo).**
+  Add a player of Nintendo Switch Parental Controls, and the library logs the play time of
+  each game for each day.
+- **[Telegram blueprint](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/telegram).**
+  Send `/juego Hades switch` to your Telegram bot to add the game with its details and a
+  copy on that platform. The reply has an Undo button and an Edit button.
+
+### Changed
+
+- **New names for automations.** The services, events and entities use the domain
+  `home_keeper_games` and game words, such as `add_game` and `set_progress`. Update each
+  automation that used the book version.
+- **New Home Keeper Games icon.** The icon is a house with the buttons of a game
+  controller.
+
+### Removed
+
+- **Book features.** Open Library, the ISBN fields, the book details and the Goodreads and
+  StoryGraph files are gone. The CSV import and export use only the format of Home Keeper
+  Games.
+
+### Security
+
+- **Private loan notes.** Only an admin can now read the note of a loan, because it can
+  name the borrower.
+- **Safer CSV export.** A spreadsheet app no longer runs a title or another text as a
+  formula. An export still imports with no change.
+
 ## [0.5.0b21] - 2026-12-19
 
 ### Changed
@@ -47,7 +106,7 @@ is the single source of truth (see `RELEASE.md`).
 
 ### Added
 
-- **[Barcode lookup](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress#barcode-lookup).**
+- **[Barcode lookup](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#barcode-lookup).**
   For a new barcode, ScanDex or UPCitemdb gives the game name, and IGDB gives the details
   and the cover. With a ScanDex token in Configure, you select the service that the
   library asks first; with no token, the library uses UPCitemdb.
@@ -84,7 +143,7 @@ is the single source of truth (see `RELEASE.md`).
 
 ### Added
 
-- **[Play log](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress#play-log).**
+- **[Play log](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#play-log).**
   A Play log page in the Games tab shows the play time of each person for each game and
   platform. Open a game to see its sessions, and log a session by hand.
 
@@ -135,7 +194,7 @@ is the single source of truth (see `RELEASE.md`).
 
 ### Added
 
-- **[Change of IGDB game](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress#igdb-game).**
+- **[Change of IGDB game](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#igdb-game).**
   When an automation adds the wrong game, or IGDB does not find the title, select the
   correct IGDB game from the game page in the tab. Its title, details and cover replace
   the old ones, while the copies, progress, notes and loans stay.
@@ -153,7 +212,7 @@ is the single source of truth (see `RELEASE.md`).
 
 ### Changed
 
-- **[Play progress for each platform](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress#play-progress).**
+- **[Play progress for each platform](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab#play-progress).**
   In place of a reading status, each person has a play status, a rating, the play time,
   dates, a completion count and a private review for each platform of a game. The card,
   the Backlog to-do list and the sensors use it, and `set_reading` is now `set_progress`
@@ -189,7 +248,7 @@ is the single source of truth (see `RELEASE.md`).
 
 ### Changed
 
-- **[Retail barcode scanning](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress).**
+- **[Retail barcode scanning](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/games-tab).**
   A scan reads any EAN-13, EAN-8 or UPC-A barcode, and a new barcode asks for the title.
   A book has 1 barcode field in place of its 2 ISBN fields, and `scan_isbn` is now
   `scan_barcode`.

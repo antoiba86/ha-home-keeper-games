@@ -28,9 +28,12 @@ person and a game on the wishlist.
 
 ## Features
 
-- [Work in progress](work-in-progress.md): what works now, while the change to games goes
-  on.
+- [Games tab](games-tab.md): what an admin can do in the tab, with the Play log and the
+  barcode lookup.
 - [Dashboard card](../views/dashboard-card.md): the play progress of a person on a dashboard.
+- [PlayStation](../automation/playstation.md) and
+  [Nintendo Switch](../automation/nintendo.md): the play time of each person.
+- [Telegram](../automation/telegram.md): add a game from a chat.
 - [People and privacy](people-and-privacy.md): what each user can read and change.
 - [Services and events](../automation/services.md): automations and other integrations.
 
