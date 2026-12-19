@@ -18,7 +18,7 @@
 | custom\_components/home\_keeper\_games/const.py              |      106 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/coordinator.py        |       62 |        0 |        8 |        1 |     99% | 126-\>124 |
 | custom\_components/home\_keeper\_games/covers.py             |      229 |       24 |       68 |       11 |     88% |91, 101, 111, 144, 159-161, 173-\>exit, 193, 224-225, 229-230, 252, 255, 261-263, 283-284, 311-312, 361, 370, 418 |
-| custom\_components/home\_keeper\_games/csv\_io.py            |      322 |        2 |      102 |        1 |     99% |  202, 477 |
+| custom\_components/home\_keeper\_games/csv\_io.py            |      329 |        2 |      104 |        1 |     99% |  220, 495 |
 | custom\_components/home\_keeper\_games/diagnostics.py        |       10 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/entity.py             |       50 |        1 |        8 |        1 |     97% |        62 |
 | custom\_components/home\_keeper\_games/events.py             |       44 |        0 |        0 |        0 |    100% |           |
@@ -32,7 +32,7 @@
 | custom\_components/home\_keeper\_games/nintendo.py           |       31 |        0 |       10 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/nintendo\_listener.py |       96 |        3 |       22 |        2 |     96% |117-\>exit, 150-\>149, 174-176 |
 | custom\_components/home\_keeper\_games/people.py             |       36 |        3 |       10 |        3 |     87% |40, 56, 63 |
-| custom\_components/home\_keeper\_games/projections.py        |      190 |        1 |       92 |        1 |     99% |       388 |
+| custom\_components/home\_keeper\_games/projections.py        |      190 |        1 |       92 |        1 |     99% |       389 |
 | custom\_components/home\_keeper\_games/psn.py                |      120 |        0 |       46 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/psn\_client.py        |       40 |       27 |        6 |        0 |     28% |25-42, 46-48, 53, 57, 61, 68, 83-121 |
 | custom\_components/home\_keeper\_games/psn\_sync.py          |      103 |        3 |       22 |        1 |     97% |120-\>119, 186-190 |
@@ -43,7 +43,7 @@
 | custom\_components/home\_keeper\_games/websocket\_api.py     |       79 |        6 |       12 |        2 |     91% |101-108, 124-125, 153-154 |
 | custom\_components/home\_keeper\_games/wishlist.py           |      117 |        0 |       44 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/wishlist\_sync.py     |      103 |        7 |       28 |        3 |     92% |72-\>exit, 92-\>exit, 98, 108-110, 128-130 |
-| **TOTAL**                                                    | **5563** |  **179** | **1724** |  **101** | **96%** |           |
+| **TOTAL**                                                    | **5570** |  **179** | **1726** |  **101** | **96%** |           |
 
 
 ## Setup coverage badge
