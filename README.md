@@ -25,12 +25,12 @@ This project is derived from
 Tamkin. See [Origin and credits](#origin-and-credits).
 
 > [!WARNING]
-> **Work in progress.** There is no release yet. The change from books to games is
-> in progress. Do not install it yet.
+> **Work in progress.** The change from books to games is in progress, and only the beta
+> versions have it. Do not install version 0.4.0: it is the old version for books.
 
 ## Features
 
-The first release will have these features:
+The beta versions have these features:
 
 - Find the shelf or the TV cabinet of each physical game.
 - Keep the copies of each game: platform (PS5, PS4, Switch, Switch 2 and more),
@@ -47,13 +47,31 @@ The first release will have these features:
 
 ## Install
 
-1. Install and set up [Home Keeper](https://github.com/prestomation/ha-home-keeper#installation).
-2. In [HACS](https://hacs.xyz/), add this repository as a custom repository of the
-   type **Integration**, or
-   [open it in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=antoiba86&repository=ha-home-keeper-games&category=integration).
-3. Download **Home Keeper Games** and restart Home Assistant.
+Install and set up [Home Keeper](https://github.com/prestomation/ha-home-keeper#installation)
+first. Then use the steps for your Home Assistant version.
+
+### Home Assistant 2026.11 or later: Marketplace
+
+1. Go to **Settings → Marketplace → Add from link** and enter
+   `https://github.com/antoiba86/ha-home-keeper-games`.
+2. Open **Home Keeper Games**. In the menu with 3 dots, select **Include pre-releases**,
+   then select **Install**.
+3. If **Settings → Repairs** asks for a restart, restart Home Assistant.
 4. Add the integration in **Settings → Devices & services → Add integration → Home
    Keeper Games**.
+
+### Home Assistant before 2026.11: HACS
+
+1. In [HACS](https://hacs.xyz/), add this repository as a custom repository of the type
+   **Integration**.
+2. Open **Home Keeper Games**, select **Download**, then **Need a different version?**.
+   Select the newest version with a `b` in its number.
+3. Restart Home Assistant.
+4. Add the integration in **Settings → Devices & services → Add integration → Home
+   Keeper Games**.
+
+The [installation guide](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/installation)
+has the details of each step.
 
 ## Documentation
 

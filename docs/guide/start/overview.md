@@ -36,6 +36,6 @@ person and a game on the wishlist.
 
 ## Admins and users
 
-An admin manages the library in the **Library** tab of the Home Keeper panel. Every user
+An admin manages the library in the **Games** tab of the Home Keeper panel. Every user
 can set the play progress of their own person on the dashboard card. Every user can use
 the entities of the library too.
