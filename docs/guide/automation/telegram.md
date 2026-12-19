@@ -74,4 +74,4 @@ Added: Hades (Switch)
 - **Undo** deletes the new game. For a game that was already in the library, it deletes
   only the new copy.
 - **Edit** opens the game in the Games tab. There, select **Change IGDB game** to
-  correct a wrong match ([IGDB game](../start/work-in-progress.md#igdb-game)).
+  correct a wrong match ([IGDB game](../start/games-tab.md#igdb-game)).

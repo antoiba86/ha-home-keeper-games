@@ -7,7 +7,8 @@ The Marketplace replaced HACS in Home Assistant 2026.11. For an earlier version,
 
 It requires Home Assistant 2025.7 or later, and Home Keeper.
 
-The video game version is in beta. Make a Home Assistant backup before you install it.
+Version 0.4.0 was for books, and it was a different integration. Version 0.5.0 does not
+read its data. If you use 0.4.0 for books, do not update it.
 
 ## Install Home Keeper first
 
@@ -25,19 +26,15 @@ The Games tab needs Home Keeper version 0.30.0 or later.
    `https://github.com/antoiba86/ha-home-keeper-games` and select **Add**. The
    Marketplace asks you to connect a GitHub account, because the project is not in its
    catalog.
-2. Open the page of **Home Keeper Games**. In the menu with 3 dots, select **Include
-   pre-releases** and confirm.
-3. Make sure that the available version has a `b` in its number, such as `v0.5.0b18`. Do
-   not install `v0.4.0`: it is the old version for books.
-4. Select **Install**. If **Settings → Repairs** asks for a restart, restart Home
-   Assistant.
-5. Go to **Settings → Devices & services → Add integration**, and select **Home Keeper
+2. Open the page of **Home Keeper Games** and select **Install**. If **Settings →
+   Repairs** asks for a restart, restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration**, and select **Home Keeper
    Games**.
-6. Enter the currency of the prices and values of your games, such as `EUR` or `USD`.
+4. Enter the currency of the prices and values of your games, such as `EUR` or `USD`.
    The default is the currency of Home Assistant.
-7. Optional: enter a **Twitch client ID** and **Twitch client secret** to get game
+5. Optional: enter a **Twitch client ID** and **Twitch client secret** to get game
    details from IGDB ([IGDB keys](#igdb-keys)).
-8. Select **Submit**.
+6. Select **Submit**.
 
 The Home Keeper panel then has a **Games** tab. Open it from the Home Keeper entry in
 the sidebar.
@@ -45,10 +42,12 @@ the sidebar.
 To change the currency or the IGDB keys later, open **Settings → Devices & services →
 Home Keeper Games** and select **Configure**.
 
-## Updates to a new beta
+## Updates
 
-With **Include pre-releases** on, each new beta shows in **Settings → Updates**. Restart
-Home Assistant after each update.
+Each new version shows in **Settings → Updates**. Restart Home Assistant after each update.
+
+To try the beta versions, open the page of **Home Keeper Games** in the Marketplace. In the
+menu with 3 dots, select **Include pre-releases**. Make a Home Assistant backup first.
 
 ## Install with HACS
 
@@ -59,12 +58,10 @@ Assistant later, the Marketplace takes over what you installed with HACS.
    repositories**. Enter `https://github.com/antoiba86/ha-home-keeper-games`, select the
    type **Integration** and add it.
 2. Open **Home Keeper Games** and select **Download**.
-3. Select **Need a different version?**, then select the newest version with a `b` in its
-   number.
-4. Download it and restart Home Assistant.
-5. Continue with step 5 of [Install the library](#install-the-library).
+3. Restart Home Assistant.
+4. Continue with step 3 of [Install the library](#install-the-library).
 
-To get the updates to a new beta, enable the **Pre-release** entity of Home Keeper Games
+To get the beta versions, enable the **Pre-release** entity of Home Keeper Games
 in the entity list of HACS, then turn it on.
 
 ## IGDB keys

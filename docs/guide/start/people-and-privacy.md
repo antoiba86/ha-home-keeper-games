@@ -39,7 +39,7 @@ An admin sets these in the **Settings** page of the Games tab, for each person:
   is on by default.
 - **Yearly goal**: the number of games to complete this year. The card and a sensor show it.
 - **Wishlist to-do list**: the to-do list that gets the wishlist games with **Buy** set
-  ([Work in progress](work-in-progress.md)).
+  ([Games tab](games-tab.md)).
 
 ![The people settings, the currency and the export](../../images/settings-desktop.png)
 
