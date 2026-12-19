@@ -91,7 +91,7 @@ def test_build_day_session_shape() -> None:
         ({"minutes": 0}, "out_of_range", "minutes"),
         ({"minutes": 1441}, "out_of_range", "minutes"),
         ({"minutes": None}, "field_required", "minutes"),
-        ({"platform": "dreamcast"}, "invalid_choice", "platform"),
+        ({"platform": "atari_2600"}, "invalid_choice", "platform"),
         ({"source": "steam"}, "invalid_choice", "source"),
         ({"day": "soon"}, "invalid_date", "date"),
     ],

@@ -75,7 +75,7 @@ def test_build_session_refuses_an_unknown_platform() -> None:
         m.build_session,
         {"game_id": "g1", "minutes": 5},
         person_id="alice",
-        platform="dreamcast",
+        platform="atari_2600",
         now=NOW,
         today=TODAY,
     )

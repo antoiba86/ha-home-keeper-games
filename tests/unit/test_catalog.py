@@ -54,6 +54,35 @@ def test_each_library_platform_but_other_has_an_igdb_id() -> None:
     assert len(set(c.IGDB_PLATFORMS.values())) == len(c.IGDB_PLATFORMS)
 
 
+def test_the_igdb_id_of_each_retro_platform() -> None:
+    assert {k: v for k, v in c.IGDB_PLATFORMS.items() if v < 48 or v == 64} == {
+        "ps3": 9,
+        "ps2": 8,
+        "ps1": 7,
+        "ps_vita": 46,
+        "psp": 38,
+        "wii_u": 41,
+        "wii": 5,
+        "gamecube": 21,
+        "n64": 4,
+        "snes": 19,
+        "nes": 18,
+        "3ds": 37,
+        "ds": 20,
+        "game_boy_advance": 24,
+        "game_boy_color": 22,
+        "game_boy": 33,
+        "xbox_360": 12,
+        "xbox": 11,
+        "dreamcast": 23,
+        "saturn": 32,
+        "mega_drive": 29,
+        "master_system": 64,
+        "game_gear": 35,
+        "pc": 6,
+    }
+
+
 def test_the_game_fields_of_a_full_record() -> None:
     assert c.game_fields(ZELDA) == {
         "igdb_id": 7346,
@@ -134,7 +163,11 @@ def test_cover_url() -> None:
 
 
 def test_platforms_keep_the_library_order_and_drop_unknown_ids() -> None:
-    assert c.platforms({"platforms": [6, 130, 41, 130, "48", True]}) == ["switch", "pc"]
+    assert c.platforms({"platforms": [6, 130, 41, 99999, 130, "48", True]}) == [
+        "switch",
+        "wii_u",
+        "pc",
+    ]
     assert c.platforms({"platforms": None}) == []
     assert c.platforms({}) == []
 
@@ -144,7 +177,7 @@ def test_a_candidate() -> None:
         "igdb_id": 7346,
         "title": "The Legend of Zelda: Breath of the Wild",
         "release_year": 2017,
-        "platforms": ["switch", "pc"],
+        "platforms": ["switch", "wii_u", "pc"],
         "cover_url": f"{IMAGES}/t_cover_big/co3p2d.jpg",
         "in_library": "g1",
     }

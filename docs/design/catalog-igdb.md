@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/catalog.py
   - custom_components/home_keeper_games/igdb.py
 related: [covers, events-api, people-privilege, store-models, architecture, frontend-tab-card]
-source_hash: d361adeb6094
+source_hash: dbcd935218db
 ---
 
 # IGDB catalog

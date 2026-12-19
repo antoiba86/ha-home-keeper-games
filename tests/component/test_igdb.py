@@ -121,7 +121,7 @@ async def test_a_non_admin_user_can_search(
             "igdb_id": 7346,
             "title": "The Legend of Zelda: Breath of the Wild",
             "release_year": 2017,
-            "platforms": ["switch"],
+            "platforms": ["switch", "wii_u"],
             "cover_url": COVER,
             "in_library": None,
         },

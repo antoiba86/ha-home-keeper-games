@@ -2,7 +2,7 @@ blueprint:
   name: Home Keeper Games - add a game from Telegram
   description: >-
     Add a game to Home Keeper Games with a Telegram command, such as
-    `/juego Hades switch`. The last word, or the last 2 words, can be the platform.
+    `/juego Hades switch`. The last 1, 2 or 3 words can be the platform.
     The game gets its details and cover from IGDB when IGDB has a game with the same
     title. The bot replies with an Undo button and, with the Home Assistant URL, an
     Edit button that opens the game in the Games tab. The Telegram bot integration
@@ -41,14 +41,58 @@ blueprint:
               value: ps4
             - label: PS3
               value: ps3
+            - label: PS2
+              value: ps2
+            - label: PS1
+              value: ps1
+            - label: PS Vita
+              value: ps_vita
+            - label: PSP
+              value: psp
             - label: Switch 2
               value: switch2
             - label: Switch
               value: switch
+            - label: Wii U
+              value: wii_u
+            - label: Wii
+              value: wii
+            - label: GameCube
+              value: gamecube
+            - label: Nintendo 64
+              value: n64
+            - label: SNES
+              value: snes
+            - label: NES
+              value: nes
+            - label: 3DS
+              value: 3ds
+            - label: DS
+              value: ds
+            - label: Game Boy Advance
+              value: game_boy_advance
+            - label: Game Boy Color
+              value: game_boy_color
+            - label: Game Boy
+              value: game_boy
             - label: Xbox Series
               value: xbox_series
             - label: Xbox One
               value: xbox_one
+            - label: Xbox 360
+              value: xbox_360
+            - label: Xbox
+              value: xbox
+            - label: Dreamcast
+              value: dreamcast
+            - label: Saturn
+              value: saturn
+            - label: Mega Drive
+              value: mega_drive
+            - label: Master System
+              value: master_system
+            - label: Game Gear
+              value: game_gear
             - label: PC
               value: pc
             - label: Other
@@ -106,10 +150,32 @@ variables:
     ps5: PS5
     ps4: PS4
     ps3: PS3
+    ps2: PS2
+    ps1: PS1
+    ps_vita: PS Vita
+    psp: PSP
     switch2: Switch 2
     switch: Switch
+    wii_u: Wii U
+    wii: Wii
+    gamecube: GameCube
+    n64: Nintendo 64
+    snes: SNES
+    nes: NES
+    3ds: 3DS
+    ds: DS
+    game_boy_advance: Game Boy Advance
+    game_boy_color: Game Boy Color
+    game_boy: Game Boy
     xbox_series: Xbox Series
     xbox_one: Xbox One
+    xbox_360: Xbox 360
+    xbox: Xbox
+    dreamcast: Dreamcast
+    saturn: Saturn
+    mega_drive: Mega Drive
+    master_system: Master System
+    game_gear: Game Gear
     pc: PC
     other: Other
 
@@ -136,24 +202,64 @@ actions:
                 ps5: ps5
                 ps4: ps4
                 ps3: ps3
+                ps2: ps2
+                ps1: ps1
+                psx: ps1
+                ps vita: ps_vita
+                vita: ps_vita
+                psp: psp
                 switch2: switch2
                 switch 2: switch2
                 ns2: switch2
                 switch: switch
+                wii u: wii_u
+                wiiu: wii_u
+                wii: wii
+                gamecube: gamecube
+                ngc: gamecube
+                nintendo 64: n64
+                n64: n64
+                super nintendo: snes
+                snes: snes
+                nes: nes
+                3ds: 3ds
+                nintendo ds: ds
+                nds: ds
+                ds: ds
+                game boy advance: game_boy_advance
+                gba: game_boy_advance
+                game boy color: game_boy_color
+                gbc: game_boy_color
+                game boy: game_boy
+                gameboy: game_boy
+                gb: game_boy
                 xbox series: xbox_series
                 xbox: xbox_series
                 xsx: xbox_series
                 xbox one: xbox_one
+                xbox 360: xbox_360
+                xbox original: xbox
+                original xbox: xbox
+                dreamcast: dreamcast
+                sega saturn: saturn
+                mega drive: mega_drive
+                megadrive: mega_drive
+                sega genesis: mega_drive
+                master system: master_system
+                game gear: game_gear
                 pc: pc
                 steam: pc
                 other: other
+              last_three: "{{ (words[-3:] | join(' ') | lower) if words | count > 3 else '' }}"
               last_two: "{{ (words[-2:] | join(' ') | lower) if words | count > 2 else '' }}"
               last_one: "{{ (words[-1] | lower) if words | count > 1 else '' }}"
               platform: >-
-                {{ aliases[last_two] if last_two in aliases
+                {{ aliases[last_three] if last_three in aliases
+                   else aliases[last_two] if last_two in aliases
                    else aliases[last_one] if last_one in aliases else default_platform }}
               title: >-
-                {{ (words[:-2] if last_two in aliases
+                {{ (words[:-3] if last_three in aliases
+                    else words[:-2] if last_two in aliases
                     else words[:-1] if last_one in aliases else words) | join(' ') }}
           - if: "{{ title | trim == '' }}"
             then:

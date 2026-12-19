@@ -9,7 +9,7 @@ this guide does not describe each page of the tab.
 - The **Games** tab of the Home Keeper panel, with the rooms, shelves and items.
 - A barcode scan into a shelf. A [barcode lookup](#barcode-lookup) finds the name of a
   new barcode, else the scan asks for the title.
-- Copies with a platform, a physical or digital format, and the barcode of the case.
+- Copies with a [platform](#consoles), a physical or digital format, and the barcode of the case.
 - [Play progress](#play-progress) for each person on each platform.
 - The [Play log](#play-log) of each person, with each play session.
 - [IGDB game](#igdb-game): correct the IGDB details of a game.
@@ -19,6 +19,22 @@ this guide does not describe each page of the tab.
 - A CSV import and export in the format of Home Keeper Games.
 - The [dashboard card](../views/dashboard-card.md), the sensors and the
   [services](../automation/services.md).
+
+## Consoles
+
+The platform of a copy is 1 of these consoles, **PC** or **Other platform**:
+
+| Brand | Consoles |
+| --- | --- |
+| PlayStation | PS5, PS4, PS3, PS2, PS1, PS Vita, PSP |
+| Nintendo | Switch 2, Switch, Wii U, Wii, GameCube, Nintendo 64, SNES, NES |
+| Nintendo portable | 3DS, DS, Game Boy Advance, Game Boy Color, Game Boy |
+| Xbox | Xbox Series, Xbox One, Xbox 360, Xbox |
+| Sega | Dreamcast, Saturn, Mega Drive, Master System, Game Gear |
+
+Many old games have no barcode, or the [barcode lookup](#barcode-lookup) does not know
+it. Then you type the title. A shop often writes only "Xbox" or "PlayStation" for any
+console of that brand, so the lookup does not set a platform from the brand alone.
 
 ## Play progress
 

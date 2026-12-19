@@ -205,10 +205,32 @@ add_game:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
 
@@ -226,10 +248,32 @@ search_catalog:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     limit:
@@ -320,10 +364,32 @@ scan_barcode:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     format:
@@ -358,10 +424,32 @@ add_copy:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     format:
@@ -440,10 +528,32 @@ update_copy:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     format:
@@ -556,10 +666,32 @@ set_progress:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     play_status:
@@ -619,10 +751,32 @@ log_session:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     minutes:
@@ -822,10 +976,32 @@ got_wishlist_game:
             - ps5
             - ps4
             - ps3
+            - ps2
+            - ps1
+            - ps_vita
+            - psp
             - switch2
             - switch
+            - wii_u
+            - wii
+            - gamecube
+            - n64
+            - snes
+            - nes
+            - 3ds
+            - ds
+            - game_boy_advance
+            - game_boy_color
+            - game_boy
             - xbox_series
             - xbox_one
+            - xbox_360
+            - xbox
+            - dreamcast
+            - saturn
+            - mega_drive
+            - master_system
+            - game_gear
             - pc
             - other
     format:
