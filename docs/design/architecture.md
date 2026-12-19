@@ -9,7 +9,7 @@ implements:
   - custom_components/home_keeper_games/backend_i18n.py
   - custom_components/home_keeper_games/manifest.json
 related: [store-models, people-privilege, events-api, home-keeper-dependency, frontend-tab-card]
-source_hash: 8daae2b81547
+source_hash: 65b2121fb6b0
 ---
 
 # Architecture
@@ -41,7 +41,7 @@ and updates their own play progress through a card, native entities and services
 - More than 1 config entry. The manifest sets `single_config_entry`.
 - A cloud account of the integration, or a sync between homes. It writes only local
   data, and reads only IGDB ([catalog-igdb](catalog-igdb.md)), PSN ([psn-sync](psn-sync.md))
-  and ScanDex or UPCitemdb ([scan-and-barcode](scan-and-barcode.md#barcode-lookup)).
+  and UPCitemdb ([scan-and-barcode](scan-and-barcode.md#barcode-lookup)).
 
 ## Design
 

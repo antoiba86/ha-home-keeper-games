@@ -10,8 +10,6 @@ few games below, so the tests and the screenshots get the same results each run.
 - ``GET /images/t_cover_big/<image_id>.jpg``: 1 cover image for every id.
 - ``GET /upcitemdb/lookup?upc=<code>``: a fake UPCitemdb. It knows only
   ``LOOKUP_CODE``, with a shop title of Hades II. Each other code is 404.
-- ``GET /scandex/lookup?value=<code>``: a fake ScanDex. Each code is 404. The e2e
-  entry has no ScanDex token, so the stack does not call it.
 """
 
 from __future__ import annotations
@@ -88,9 +86,6 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"code": "OK", "total": 1, "items": [LOOKUP_ITEM]})
             else:
                 self._send(404, b'{"code": "NOT_FOUND"}')
-            return
-        if url.path == "/scandex/lookup":
-            self._send(404, b'{"message": "This barcode does not exist yet."}')
             return
         cover = re.fullmatch(r"/images/t_cover_big/[a-z0-9]+\.jpg", self.path)
         if cover and COVER.is_file():

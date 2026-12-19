@@ -45,10 +45,10 @@ def auto_enable_custom_integrations(enable_custom_integrations: Any) -> Any:
 
 @pytest.fixture(autouse=True)
 def no_barcode_services(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Make each ScanDex and UPCitemdb request fail, so a scan finds no name.
+    """Make each UPCitemdb request fail, so a scan finds no name.
 
     The harness blocks sockets. A test of the lookup puts the real request back
-    with the ``barcode_http`` fixture and mocks the URLs with ``aioclient_mock``.
+    with the ``barcode_http`` fixture and mocks the URL with ``aioclient_mock``.
     """
     import aiohttp
 

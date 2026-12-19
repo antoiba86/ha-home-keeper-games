@@ -7,7 +7,7 @@ implements:
   - custom_components/home_keeper_games/sensor.py
   - custom_components/home_keeper_games/todo.py
 related: [store-models, people-privilege, events-api]
-source_hash: 3aab447ef92c
+source_hash: 2620a652a562
 ---
 
 # Coordinator and entities

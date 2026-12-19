@@ -1,6 +1,6 @@
-"""Component tests: the barcode lookup with ScanDex and UPCitemdb.
+"""Component tests: the barcode lookup with UPCitemdb.
 
-``aioclient_mock`` is a fake ScanDex, UPCitemdb and IGDB. The ``barcode_http``
+``aioclient_mock`` is a fake UPCitemdb and IGDB. The ``barcode_http``
 fixture puts back the real request that ``no_barcode_services`` replaces.
 """
 
@@ -10,7 +10,6 @@ import logging
 
 import aiohttp
 import pytest
-from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMockResponse,
 )
@@ -20,24 +19,16 @@ from custom_components.home_keeper_games.const import (
     IGDB_API_URL,
     IGDB_IMAGES_URL,
     IGDB_TOKEN_URL,
-    SCANDEX_URL,
     UPCITEMDB_URL,
 )
 
 _REAL_GET = BarcodeClient._get
 CODE = "0711719577966"
 OTHER = "0045496590420"
-SCANDEX = f"{SCANDEX_URL}/lookup"
 UPC = f"{UPCITEMDB_URL}/lookup"
 HADES = {"id": 113112, "name": "Hades", "platforms": [167, 130]}
-ODYSSEY = {
-    "igdb_metadata": {
-        "id": 26758,
-        "name": "Super Mario Odyssey",
-        "platform": {"id": 130, "name": "Nintendo Switch"},
-    }
-}
 UPC_HADES = {"code": "OK", "items": [{"title": "Hades - PS5, Standard Edition"}]}
+UPC_ODYSSEY = {"items": [{"title": "Super Mario Odyssey - Nintendo Switch"}]}
 
 
 @pytest.fixture
@@ -60,16 +51,9 @@ def igdb(aioclient_mock) -> None:
     aioclient_mock.get(f"{IGDB_IMAGES_URL}/t_cover_big/x.jpg", status=404)
 
 
-async def _configure(hass, entry, *, token=None, source=None, igdb=False) -> None:
-    data = dict(entry.data)
-    if token:
-        data["scandex_token"] = token
-    if igdb:
-        data.update(igdb_client_id="cid", igdb_client_secret="secret")
-    options = dict(entry.options)
-    if source:
-        options["barcode_source"] = source
-    hass.config_entries.async_update_entry(entry, data=data, options=options)
+async def _igdb_keys(hass, entry) -> None:
+    data = {**entry.data, "igdb_client_id": "cid", "igdb_client_secret": "secret"}
+    hass.config_entries.async_update_entry(entry, data=data)
     await hass.async_block_till_done()
 
 
@@ -84,76 +68,46 @@ def _requests(aioclient_mock, url: str) -> list:
 # ── The client ───────────────────────────────────────────────────────────────
 
 
-async def test_scandex_first_with_the_token(
+async def test_upcitemdb_gives_the_name(
     hass, setup_entry, barcode_http, aioclient_mock
 ) -> None:
-    aioclient_mock.get(SCANDEX, json=ODYSSEY)
-    await _configure(hass, setup_entry, token="tok-1")
-    found = await _lookup(setup_entry)(CODE)
-    assert found == {
-        "title": "Super Mario Odyssey",
-        "platform": "switch",
-        "source": "scandex",
-    }
-    [(method, url, _data, headers)] = aioclient_mock.mock_calls
-    assert method == "GET" and url.query == {"value": CODE}
-    assert headers["Authorization"] == "tok-1"
-
-
-async def test_upcitemdb_after_a_scandex_miss_and_with_no_token(
-    hass, setup_entry, barcode_http, aioclient_mock
-) -> None:
-    aioclient_mock.get(SCANDEX, status=404, json={"message": "no"})
     aioclient_mock.get(UPC, json=UPC_HADES)
     assert await _lookup(setup_entry)(CODE) == {
         "title": "Hades",
         "platform": "ps5",
         "source": "upcitemdb",
     }
-    # With no token, ScanDex is not asked.
-    assert _requests(aioclient_mock, SCANDEX) == []
-    [(_m, url, _d, headers)] = _requests(aioclient_mock, UPC)
-    assert url.query == {"upc": CODE} and "Authorization" not in headers
-    await _configure(hass, setup_entry, token="tok-1")
-    assert (await _lookup(setup_entry)(CODE))["source"] == "upcitemdb"
-    assert len(_requests(aioclient_mock, SCANDEX)) == 1
-
-
-async def test_upcitemdb_first_when_the_option_says_so(
-    hass, setup_entry, barcode_http, aioclient_mock
-) -> None:
-    aioclient_mock.get(SCANDEX, json=ODYSSEY)
-    aioclient_mock.get(UPC, status=404, json={"code": "NOT_FOUND"})
-    await _configure(hass, setup_entry, token="tok-1", source="upcitemdb")
-    assert (await _lookup(setup_entry)(CODE))["source"] == "scandex"
-    assert [str(c[1]).split("?")[0] for c in aioclient_mock.mock_calls] == [
-        UPC,
-        SCANDEX,
-    ]
+    [(method, url, _data, headers)] = aioclient_mock.mock_calls
+    assert method == "GET" and url.query == {"upc": CODE}
+    assert "Authorization" not in headers
 
 
 @pytest.mark.parametrize(
-    ("scandex", "upc"),
+    ("reply", "line"),
     [
-        ({"status": 401}, {"status": 429}),
-        ({"status": 403}, {"status": 500}),
-        ({"status": 500}, {"exc": aiohttp.ClientConnectionError()}),
-        ({"exc": TimeoutError()}, {"text": "not json"}),
-        ({"json": {"status": "unmatched", "igdb_metadata": None}}, {"json": {}}),
+        ({"status": 429}, "UPCitemdb is over its limit"),
+        ({"status": 500}, "UPCitemdb answered HTTP 500"),
+        ({"status": 404}, None),
+        (
+            {"exc": aiohttp.ClientConnectionError()},
+            "The barcode lookup failed: ClientConnectionError",
+        ),
+        ({"exc": TimeoutError()}, "The barcode lookup failed: TimeoutError"),
+        ({"text": "not json"}, "The barcode lookup failed: JSONDecodeError"),
+        ({"json": {}}, None),
     ],
 )
 async def test_a_failed_lookup_is_no_name(
-    hass, setup_entry, barcode_http, aioclient_mock, caplog, scandex, upc
+    hass, setup_entry, barcode_http, aioclient_mock, caplog, reply, line
 ) -> None:
-    aioclient_mock.get(SCANDEX, **scandex)
-    aioclient_mock.get(UPC, **upc)
-    await _configure(hass, setup_entry, token="secret-token")
+    aioclient_mock.get(UPC, **reply)
     with caplog.at_level(logging.DEBUG):
         assert await _lookup(setup_entry)(CODE) is None
-    assert len(aioclient_mock.mock_calls) == 2
-    assert "secret-token" not in caplog.text
-    refused = scandex.get("status") in (401, 403)
-    assert ("ScanDex does not accept the token" in caplog.text) is refused
+    assert len(aioclient_mock.mock_calls) == 1
+    logged = [
+        r.getMessage() for r in caplog.records if r.name.endswith("barcode_client")
+    ]
+    assert logged == ([line] if line else [])
 
 
 async def test_a_code_that_is_not_digits_is_not_sent(
@@ -171,7 +125,7 @@ async def test_scan_of_a_known_name_adds_the_igdb_game(
     hass, setup_entry, barcode_http, aioclient_mock, igdb, call
 ) -> None:
     aioclient_mock.get(UPC, json=UPC_HADES)
-    await _configure(hass, setup_entry, igdb=True)
+    await _igdb_keys(hass, setup_entry)
     reply = await call("scan_barcode", {"barcode": CODE, "format": "physical"})
     assert reply["result"] == "added"
     game = reply["game"]
@@ -196,8 +150,7 @@ async def test_scan_of_a_known_name_adds_the_igdb_game(
 async def test_scan_of_a_known_name_with_no_igdb_needs_details(
     hass, setup_entry, barcode_http, aioclient_mock, call
 ) -> None:
-    aioclient_mock.get(SCANDEX, json=ODYSSEY)
-    await _configure(hass, setup_entry, token="tok-1")
+    aioclient_mock.get(UPC, json=UPC_ODYSSEY)
     reply = await call("scan_barcode", {"barcode": CODE, "platform": "switch2"})
     assert reply["result"] == "added"
     assert (reply["game"]["title"], reply["game"]["needs_details"]) == (
@@ -240,7 +193,7 @@ async def test_add_game_looks_up_a_barcode_with_no_title(
     hass, setup_entry, barcode_http, aioclient_mock, igdb, call
 ) -> None:
     aioclient_mock.get(UPC, json=UPC_HADES)
-    await _configure(hass, setup_entry, igdb=True)
+    await _igdb_keys(hass, setup_entry)
     reply = await call("add_game", {"barcode": CODE, "lookup": True})
     assert reply["existing"] is False and reply["game"]["igdb_id"] == 113112
     # add_game adds no copy, so the code is not known yet: a new call finds the
@@ -265,73 +218,19 @@ async def test_add_game_with_lookup_and_an_unknown_code(
     assert found["existing"] is True and copy["copy"]["game_id"] == found["game"]["id"]
 
 
-# ── Setup and Configure ──────────────────────────────────────────────────────
+# ── The old settings ─────────────────────────────────────────────────────────
 
 
-async def _init(hass, entry, data: dict) -> dict:
-    flows = hass.config_entries.options
-    result = await flows.async_init(entry.entry_id)
-    return await flows.async_configure(
-        result["flow_id"], {"currency": "EUR", "barcode_source": "scandex", **data}
-    )
-
-
-async def _finish(hass, result: dict) -> None:
-    flows = hass.config_entries.options
-    result = await flows.async_configure(result["flow_id"], {})
-    result = await flows.async_configure(result["flow_id"], {})
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-
-
-async def test_configure_checks_keeps_and_removes_the_token(
-    hass, setup_entry, barcode_http, aioclient_mock
+async def test_setup_deletes_the_settings_of_the_old_barcode_source(
+    hass, setup_entry
 ) -> None:
-    aioclient_mock.get(SCANDEX, status=401)
-    result = await _init(hass, setup_entry, {"scandex_token": "bad"})
-    assert result["errors"] == {"base": "invalid_scandex_token"}
-    assert "scandex_token" not in setup_entry.data
-
-    aioclient_mock.clear_requests()
-    aioclient_mock.get(SCANDEX, exc=aiohttp.ClientConnectionError())
-    result = await _init(hass, setup_entry, {"scandex_token": "tok"})
-    assert result["errors"] == {"base": "scandex_cannot_connect"}
-
-    aioclient_mock.clear_requests()
-    aioclient_mock.get(SCANDEX, json=ODYSSEY)
-    result = await _init(
-        hass, setup_entry, {"scandex_token": " tok-2 ", "barcode_source": "upcitemdb"}
+    data, options = dict(setup_entry.data), dict(setup_entry.options)
+    hass.config_entries.async_update_entry(
+        setup_entry,
+        data={**data, "scandex_token": "tok", "igdb_client_id": "cid"},
+        options={**options, "barcode_source": "scandex", "currency": "GBP"},
     )
-    await _finish(hass, result)
-    assert setup_entry.data["scandex_token"] == "tok-2"
-    assert setup_entry.options["barcode_source"] == "upcitemdb"
-    [(_m, url, _d, headers)] = aioclient_mock.mock_calls
-    assert url.query == {"value": CODE} and headers["Authorization"] == "tok-2"
-
-    # An empty field keeps the token, and the box removes it.
-    await _finish(hass, await _init(hass, setup_entry, {}))
-    assert setup_entry.data["scandex_token"] == "tok-2"
-    assert len(aioclient_mock.mock_calls) == 1
-    await _finish(hass, await _init(hass, setup_entry, {"scandex_remove": True}))
-    assert "scandex_token" not in setup_entry.data
-    assert setup_entry.runtime_data.scandex_token is None
-
-
-async def test_setup_stores_a_checked_token(
-    hass, persons, hk_entry, barcode_http, aioclient_mock
-) -> None:
-    aioclient_mock.get(SCANDEX, status=404, json={"message": "no"})
-    result = await hass.config_entries.flow.async_init(
-        "home_keeper_games", context={"source": "user"}
-    )
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"],
-        {"currency": "EUR", "scandex_token": "tok", "barcode_source": "upcitemdb"},
-    )
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == {"scandex_token": "tok"}
-    assert result["options"] == {"currency": "EUR", "barcode_source": "upcitemdb"}
-
-
-async def test_a_bad_source_option_is_the_default(hass, setup_entry) -> None:
-    await _configure(hass, setup_entry, source="steam")
-    assert setup_entry.runtime_data.barcode_source == "scandex"
+    assert await hass.config_entries.async_reload(setup_entry.entry_id)
+    await hass.async_block_till_done()
+    assert dict(setup_entry.data) == {**data, "igdb_client_id": "cid"}
+    assert dict(setup_entry.options) == {**options, "currency": "GBP"}

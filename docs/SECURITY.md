@@ -109,15 +109,11 @@ config entry data. No service field, event, reply, log line or diagnostics downl
 it. Only `psn_client.py` uses it, to sign in to PSN. The trophies and the PSN play time
 are part of the progress, so `share_progress` covers them.
 
-The ScanDex token is optional. It comes in only through the config flow and the options
-flow, and is in the config entry data. No service field, event, reply, log line or
-diagnostics download has it.
-
 ## Data that leaves the home
 
 - **IGDB** gets the title that a user searches, and the ids of games.
-- **ScanDex and UPCitemdb** get the barcode of a scan that the library does not know,
-  and nothing else about the library. ScanDex also gets its own token.
+- **UPCitemdb** gets the barcode of a scan that the library does not know, and nothing
+  else about the library.
 - **PSN** gets the sign-in of each person who has a token.
 
 ## CSV files

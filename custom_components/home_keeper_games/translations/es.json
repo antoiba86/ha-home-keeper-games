@@ -7,16 +7,12 @@
         "data": {
           "currency": "Moneda",
           "igdb_client_id": "ID de cliente de Twitch",
-          "igdb_client_secret": "Secreto de cliente de Twitch",
-          "scandex_token": "Token de ScanDex",
-          "barcode_source": "Fuente de códigos de barras"
+          "igdb_client_secret": "Secreto de cliente de Twitch"
         },
         "data_description": {
           "currency": "Un código de 3 letras, por ejemplo EUR o USD.",
           "igdb_client_id": "Opcional. Crea una aplicación en dev.twitch.tv para obtener las claves de IGDB.",
-          "igdb_client_secret": "Opcional. Déjalo vacío para conservar el secreto guardado.",
-          "scandex_token": "Opcional. El token de API de tu cuenta de ScanDex. Déjalo vacío para mantener el token guardado. Sin token, la biblioteca usa UPCitemdb.",
-          "barcode_source": "El servicio que la búsqueda de códigos de barras consulta primero. El otro servicio es la alternativa."
+          "igdb_client_secret": "Opcional. Déjalo vacío para conservar el secreto guardado."
         }
       }
     },
@@ -24,9 +20,7 @@
       "invalid_currency": "Introduce un código de moneda de 3 letras.",
       "invalid_igdb_auth": "Twitch no acepta el ID de cliente y el secreto de cliente.",
       "cannot_connect": "No se puede conectar con Twitch. Inténtalo más tarde.",
-      "igdb_keys_incomplete": "Introduce el ID de cliente y el secreto de cliente.",
-      "invalid_scandex_token": "ScanDex no acepta el token.",
-      "scandex_cannot_connect": "No se puede conectar con ScanDex. Inténtalo más tarde."
+      "igdb_keys_incomplete": "Introduce el ID de cliente y el secreto de cliente."
     },
     "abort": {
       "already_configured": "Home Keeper Games ya está configurado.",
@@ -43,18 +37,12 @@
         "data": {
           "currency": "Moneda",
           "igdb_client_id": "ID de cliente de Twitch",
-          "igdb_client_secret": "Secreto de cliente de Twitch",
-          "scandex_token": "Token de ScanDex",
-          "scandex_remove": "Eliminar el token de ScanDex",
-          "barcode_source": "Fuente de códigos de barras"
+          "igdb_client_secret": "Secreto de cliente de Twitch"
         },
         "data_description": {
           "currency": "Un código de 3 letras, por ejemplo EUR o USD.",
           "igdb_client_id": "Opcional. Crea una aplicación en dev.twitch.tv para obtener las claves de IGDB.",
-          "igdb_client_secret": "Opcional. Déjalo vacío para conservar el secreto guardado.",
-          "scandex_token": "Opcional. El token de API de tu cuenta de ScanDex. Déjalo vacío para mantener el token guardado. Sin token, la biblioteca usa UPCitemdb.",
-          "scandex_remove": "Borra el token guardado. La biblioteca usa entonces UPCitemdb.",
-          "barcode_source": "El servicio que la búsqueda de códigos de barras consulta primero. El otro servicio es la alternativa."
+          "igdb_client_secret": "Opcional. Déjalo vacío para conservar el secreto guardado."
         }
       },
       "consoles": {
@@ -93,8 +81,6 @@
       "invalid_igdb_auth": "Twitch no acepta el ID de cliente y el secreto de cliente.",
       "cannot_connect": "No se puede conectar con Twitch. Inténtalo más tarde.",
       "igdb_keys_incomplete": "Introduce el ID de cliente y el secreto de cliente.",
-      "invalid_scandex_token": "ScanDex no acepta el token.",
-      "scandex_cannot_connect": "No se puede conectar con ScanDex. Inténtalo más tarde.",
       "console_incomplete": "Selecciona la entidad y la persona de la consola nueva.",
       "console_exists": "Esta entidad ya es una consola.",
       "console_platform": "Selecciona una plataforma Switch para un jugador de Nintendo y una plataforma PlayStation o PC para un reproductor multimedia.",
@@ -362,7 +348,7 @@
         },
         "lookup": {
           "name": "Buscar en IGDB",
-          "description": "Busca el título en IGDB. Con un código de barras y sin título, primero obtiene el nombre del código en ScanDex o UPCitemdb. Usa el juego de IGDB solo si su título es el mismo. Si no, añade solo el título y marca el juego como incompleto."
+          "description": "Busca el título en IGDB. Con un código de barras y sin título, primero obtiene el nombre del código en UPCitemdb. Usa el juego de IGDB solo si su título es el mismo. Si no, añade solo el título y marca el juego como incompleto."
         },
         "platform": {
           "name": "Plataforma",

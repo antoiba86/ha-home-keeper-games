@@ -1,15 +1,11 @@
 """The pure part of the barcode lookup.
 
 The lookup turns an EAN or UPC into a game name, then the IGDB search finds the
-game. 2 services can give the name:
+game. UPCitemdb (``GET /lookup?upc=<code>``, with no key) gives the title of the
+product in a shop, such as "Super Mario Odyssey - Nintendo Switch, Standard
+Edition". :func:`clean_title` removes the platform and edition words.
 
-- ScanDex (``GET /lookup?value=<code>``, with a token) gives the IGDB name and
-  platform of the game. Only the name and the platform are used.
-- UPCitemdb (``GET /lookup?upc=<code>``, with no key) gives the title of the
-  product in a shop, such as "Super Mario Odyssey - Nintendo Switch, Standard
-  Edition". :func:`clean_title` removes the platform and edition words.
-
-``barcode_client.py`` sends the requests. This module reads the replies and
+``barcode_client.py`` sends the request. This module reads the reply and
 imports no Home Assistant code.
 """
 
@@ -18,12 +14,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .catalog import IGDB_PLATFORMS
-
-SCANDEX = "scandex"
 UPCITEMDB = "upcitemdb"
-
-_PLATFORM_BY_IGDB = {igdb: platform for platform, igdb in IGDB_PLATFORMS.items()}
 
 #: The words of a shop title that name a platform, longest first, and the
 #: platform of the library for each.
@@ -61,16 +52,10 @@ MAX_TITLE = 200
 
 
 def lookup_code(code: str | None) -> str | None:
-    """The code if a lookup service can read it (8 to 14 digits), else None."""
+    """The code if the lookup service can read it (8 to 14 digits), else None."""
     if code and code.isdigit() and 8 <= len(code) <= 14:
         return code
     return None
-
-
-def source_order(first: str | None, has_token: bool) -> list[str]:
-    """The services to ask, in order. ScanDex needs the token."""
-    order = [SCANDEX, UPCITEMDB] if first != UPCITEMDB else [UPCITEMDB, SCANDEX]
-    return [s for s in order if s != SCANDEX or has_token]
 
 
 def text_platform(text: str) -> str | None:
@@ -106,20 +91,6 @@ def _strip_noise(text: str) -> str:
 
 def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip(_EDGE)
-
-
-def scandex_match(body: Any) -> dict[str, Any] | None:
-    """``{title, platform}`` of a ScanDex reply, or None for no match."""
-    meta = body.get("igdb_metadata") if isinstance(body, dict) else None
-    if not isinstance(meta, dict):
-        return None
-    title = str(meta.get("name") or "").strip()[:MAX_TITLE]
-    if not title:
-        return None
-    platform = meta.get("platform")
-    igdb = platform.get("id") if isinstance(platform, dict) else None
-    found = _PLATFORM_BY_IGDB.get(igdb) if isinstance(igdb, int) else None
-    return {"title": title, "platform": found}
 
 
 def upcitemdb_match(body: Any) -> dict[str, Any] | None:
