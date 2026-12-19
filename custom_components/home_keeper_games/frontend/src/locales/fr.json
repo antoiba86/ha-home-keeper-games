@@ -218,6 +218,7 @@
   "format.kind_physical": "Physique",
   "format.kind_digital": "Numérique",
   "copy.platform_other": "Autre plateforme",
+  "platform.mine": "Dans ta bibliothèque",
   "format.kind_other": "Autre",
   "import.action_error": "Erreur",
   "import.action_existing": "Déjà dans la bibliothèque",

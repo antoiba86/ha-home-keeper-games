@@ -185,3 +185,14 @@ export async function fakeCamera(page: Page): Promise<void> {
     };
   });
 }
+
+/** Select *value* in the platform menu *key*, as a user does. */
+export async function pickPlatform(scope: Locator, key: string, value: string): Promise<void> {
+  await scope.locator(`[data-k="${key}-btn"]`).click();
+  const item = scope.locator(`#${key}-list [data-value="${value}"]`);
+  const label = ((await item.textContent()) ?? '').trim();
+  await item.click();
+  await expect(item).toHaveCount(0);
+  // The menu that adds a progress row goes back to its first item.
+  if (key !== 'pp-add') await expect(scope.locator(`[data-k="${key}-btn"]`)).toHaveText(label);
+}

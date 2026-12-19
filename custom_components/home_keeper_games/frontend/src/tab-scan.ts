@@ -2,7 +2,7 @@
 
 import { t, tn } from './i18n';
 import { cameraNeedsHttps } from './scanner';
-import { button, cover, formatOptions, ICONS, personOptions, platformOptions } from './markup';
+import { button, cover, formatOptions, ICONS, personOptions, platformField } from './markup';
 import type { ScanEntry, ViewCtx } from './tab-types';
 import { buildPath, escapeHTML, gameByline, locationLabel, nextMiss, nextShelf, scanTally, shelfPath } from './utils';
 
@@ -45,7 +45,7 @@ function startButton(ctx: ViewCtx, label: string): string {
 function copyStep(ctx: ViewCtx): string {
   const s = ctx.ui.scan;
   return `<div class="hkl-step"><div class="hkl-fields">
-    <label class="hkl-field">${escapeHTML(t('copy.platform'))}<select data-chg="scan-field" data-key="platform" data-k="sc-platform">${platformOptions(s.platform)}</select></label>
+    ${platformField(ctx.lib, t('copy.platform'), 'sc-platform', 'data-chg="scan-field" data-key="platform"', s.platform)}
     <label class="hkl-field">${escapeHTML(t('copy.format'))}<select data-chg="scan-field" data-key="format" data-k="sc-format">${formatOptions(s.format)}</select></label>
   </div></div>`;
 }

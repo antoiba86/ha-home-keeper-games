@@ -212,6 +212,7 @@
   "format.kind_physical": "实体",
   "format.kind_digital": "数字",
   "copy.platform_other": "其他平台",
+  "platform.mine": "在您的库中",
   "format.kind_other": "其他",
   "import.action_error": "错误",
   "import.action_existing": "已在书库中",

@@ -212,6 +212,7 @@
   "format.kind_physical": "Physical",
   "format.kind_digital": "Digital",
   "copy.platform_other": "Other platform",
+  "platform.mine": "In your library",
   "format.kind_other": "Other",
   "import.action_error": "Error",
   "import.action_existing": "In the library",

@@ -212,6 +212,7 @@
   "format.kind_physical": "Fysisk",
   "format.kind_digital": "Digital",
   "copy.platform_other": "Annan plattform",
+  "platform.mine": "I ditt bibliotek",
   "format.kind_other": "Annat",
   "import.action_error": "Fel",
   "import.action_existing": "Finns i biblioteket",

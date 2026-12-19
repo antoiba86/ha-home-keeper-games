@@ -196,6 +196,29 @@ describe('covers', () => {
     expect(block.querySelector('.hkl-cover-title').textContent).toBe('Hades');
   });
 
+  it('marks the consoles of a game on its cover and in its row', async () => {
+    const state = fixture();
+    const [two, three, none] = state.games;
+    const base = state.copies[0];
+    const copy = (game, platform, i) => ({ ...base, id: `${game.id}-${i}`, game_id: game.id, platform });
+    state.copies = [
+      ...['game_boy_advance', 'ps5', 'ps5'].map((p, i) => copy(two, p, i)),
+      ...['wii', 'ps4', 'snes'].map((p, i) => copy(three, p, i)),
+      copy(none, 'other', 0),
+    ];
+    await mount('/games', { state });
+    const marks = (game) => [...$(`[data-k="b-${game.id}"]`).querySelectorAll('.hkl-mark')].map((m) => m.textContent);
+    expect(marks(two)).toEqual(['PS5', 'GBA']);
+    expect(marks(three)).toEqual(['PS4', 'Wii', '+1']);
+    expect(marks(none)).toEqual([]);
+    const tile = $(`[data-k="b-${two.id}"]`);
+    expect(tile.querySelectorAll('.hkl-mark svg')).toHaveLength(2);
+    // The cover is hidden from a screen reader, so the tile also has the names as text.
+    expect(tile.querySelector('.hkl-sr').textContent).toBe('PS5, Game Boy Advance');
+    el.route = { path: '/games;view=rows' };
+    expect(marks(two)).toEqual(['PS5', 'GBA']);
+  });
+
   it('puts the reader marks in their own row and shows the ring colors in the legend', async () => {
     const state = fixture();
     const game = state.games.find((b) => b.title === 'The Legend of Zelda: Tears of the Kingdom');
@@ -359,12 +382,17 @@ describe('game detail', () => {
     const dlg = el.shadowRoot.getElementById('dlg');
     const set = (name, value) => (dlg.querySelector(`[name="${name}"]`).value = value);
     expect([...dlg.querySelectorAll('[name="platform"] option')].map((o) => o.textContent)).toEqual([
-      'PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP',
-      'Switch 2', 'Switch', 'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'SNES', 'NES',
+      'PS5', 'PS4', 'Switch 2', 'Switch', 'PC',
+      'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP',
+      'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'SNES', 'NES',
       '3DS', 'DS', 'Game Boy Advance', 'Game Boy Color', 'Game Boy',
       'Xbox Series', 'Xbox One', 'Xbox 360', 'Xbox',
       'Dreamcast', 'Saturn', 'Mega Drive', 'Master System', 'Game Gear',
-      'PC', 'Other platform',
+      'Other platform',
+    ]);
+    // The consoles of the library come first.
+    expect([...dlg.querySelectorAll('[name="platform"] optgroup')].map((g) => g.label)).toEqual([
+      'In your library', 'PlayStation', 'Nintendo', 'Xbox', 'Sega',
     ]);
     set('platform', 'switch');
     set('format', 'digital');

@@ -32,6 +32,21 @@ The platform of a copy is 1 of these consoles, **PC** or **Other platform**:
 | Xbox | Xbox Series, Xbox One, Xbox 360, Xbox |
 | Sega | Dreamcast, Saturn, Mega Drive, Master System, Game Gear |
 
+The first part of the platform menu is **In your library**: the consoles of your copies.
+Below it are the other consoles, by brand. Type the first letters of a console to go to it.
+
+![The platform menu of a copy, with the consoles of the library first](../../images/platform-menu-desktop.png)
+
+![The platform menu at phone width](../../images/platform-menu-mobile.png)
+
+In the **Games** tab, each cover shows the icon and the short name of the consoles of its
+copies. A game with copies for more than 2 consoles shows 2 of them and the number of the
+others, such as **+1**. A copy with **Other platform** shows no icon.
+
+![The Games tab with the consoles on each cover](../../images/games-desktop.png)
+
+![The Games tab at phone width](../../images/games-mobile.png)
+
 Many old games have no barcode, or the [barcode lookup](#barcode-lookup) does not know
 it. Then you type the title. A shop often writes only "Xbox" or "PlayStation" for any
 console of that brand, so the lookup does not set a platform from the brand alone.

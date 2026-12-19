@@ -709,6 +709,42 @@ export const PLATFORMS = [
   'other',
 ] as const;
 
+/** The short names for a mark on a cover. Every other platform uses its full name. */
+const PLATFORM_SHORT: Record<string, string> = {
+  n64: 'N64',
+  game_boy_advance: 'GBA',
+  game_boy_color: 'GBC',
+  game_boy: 'GB',
+  other: '',
+};
+
+/** The platforms of each brand. The last group is for the platforms with no brand. */
+const PLATFORM_BRANDS: Array<[string, readonly Platform[]]> = [
+  ['PlayStation', ['ps5', 'ps4', 'ps3', 'ps2', 'ps1', 'ps_vita', 'psp']],
+  ['Nintendo', ['switch2', 'switch', 'wii_u', 'wii', 'gamecube', 'n64', 'snes', 'nes', '3ds', 'ds', 'game_boy_advance', 'game_boy_color', 'game_boy']],
+  ['Xbox', ['xbox_series', 'xbox_one', 'xbox_360', 'xbox']],
+  ['Sega', ['dreamcast', 'saturn', 'mega_drive', 'master_system', 'game_gear']],
+  ['', ['pc', 'other']],
+];
+
+/**
+ * The groups of the platform menu: the platforms in *mine* first, with `null` as the
+ * brand, then each brand with the rest. A platform is in 1 group. *only* limits the
+ * menu to its platforms. A group with no platform is not there.
+ */
+export function platformGroups(mine: readonly Platform[], only: readonly Platform[] = PLATFORMS): Array<[string | null, Platform[]]> {
+  const groups: Array<[string | null, Platform[]]> = [
+    [null, PLATFORMS.filter((p) => mine.includes(p) && only.includes(p))],
+    ...PLATFORM_BRANDS.map(([brand, list]): [string, Platform[]] => [brand, list.filter((p) => !mine.includes(p) && only.includes(p))]),
+  ];
+  return groups.filter(([, list]) => list.length > 0);
+}
+
+/** The name of a platform for a mark on a cover. */
+export function platformShort(platform: Platform): string {
+  return PLATFORM_SHORT[platform] ?? PLATFORM_NAMES[platform] ?? '';
+}
+
 /** The name of a platform. `other` and an unknown value read as "Other platform". */
 export function platformLabel(platform: string | null | undefined): string {
   return PLATFORM_NAMES[platform ?? ''] ?? t('copy.platform_other');

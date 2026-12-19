@@ -1,10 +1,24 @@
 // Markup helpers that the tab views share. Each helper returns an HTML string
 // and escapes every user value.
 
+import { consoleIcon } from './console-icons';
 import { formatPercent, t } from './i18n';
-import type { Game, Lib, Person, PlayStatus, Trophies } from './types';
+import { picker, type PickGroup } from './picker';
+import type { Game, Lib, Person, Platform, PlayStatus, Trophies } from './types';
 import type { LibraryApi } from './api';
-import { COVER_SIGN_SECONDS, coverColors, CoverUrls, escapeHTML, FORMATS, initials, PLATFORMS, platformLabel, type TabRoute } from './utils';
+import {
+  copyPlatforms,
+  COVER_SIGN_SECONDS,
+  coverColors,
+  CoverUrls,
+  escapeHTML,
+  FORMATS,
+  initials,
+  platformGroups,
+  platformLabel,
+  platformShort,
+  type TabRoute,
+} from './utils';
 
 /** The panel URL of the tab. A tab path is added after it. */
 export const TAB_BASE = '/home-keeper/games';
@@ -128,9 +142,37 @@ export function formatOptions(selected: string | null, withEmpty = false): strin
   return options(withEmpty ? [['', t('common.none')], ...items] : items, selected);
 }
 
-/** The platform options of a copy. */
-export function platformOptions(selected: string | null): string {
-  return options(PLATFORMS.map((p): [string, string] => [p, platformLabel(p)]), selected);
+/** The groups of a platform menu: the consoles of the library first, then each brand. */
+function platformMenu(lib: Lib, only?: readonly Platform[]): PickGroup[] {
+  return platformGroups(copyPlatforms(lib.copies.filter((c) => c.platform !== 'other')), only).map(([brand, list]) => ({
+    label: brand ?? t('platform.mine'),
+    items: list.map((p) => ({ value: p, label: platformLabel(p) })),
+  }));
+}
+
+/**
+ * A labelled platform menu. *attrs* go on its `<select>`. *empty* is the label of an
+ * empty value. *only* limits the menu to its platforms.
+ */
+export function platformField(lib: Lib, label: string, key: string, attrs: string, selected: string, empty = '', only?: readonly Platform[]): string {
+  const groups = platformMenu(lib, only);
+  if (empty) groups.unshift({ label: '', items: [{ value: '', label: empty }] });
+  return `<div class="hkl-field"><span>${escapeHTML(label)}</span>${picker(key, attrs, label, groups, selected)}</div>`;
+}
+
+/** The menu that adds 1 of the platforms in *rest* to the progress of a game. */
+export function platformAdder(lib: Lib, rest: readonly Platform[]): string {
+  const groups = [{ label: '', items: [{ value: '', label: `+ ${t('game.platform')}` }] }, ...platformMenu(lib, rest)];
+  return picker('pp-add', 'data-chg="progress-platform"', t('game.add_platform'), groups, '', 'add');
+}
+
+/** The icon and the short name of the first 2 *platforms*, and the number of the rest. */
+export function platformMarks(platforms: readonly Platform[]): string {
+  if (!platforms.length) return '';
+  const mark = (p: Platform) =>
+    `<span class="hkl-mark" title="${escapeHTML(platformLabel(p))}">${consoleIcon(p, 15)}${escapeHTML(platformShort(p))}</span>`;
+  const more = platforms.length > 2 ? `<span class="hkl-mark">+${platforms.length - 2}</span>` : '';
+  return `<span class="hkl-marks">${platforms.slice(0, 2).map(mark).join('')}${more}</span>`;
 }
 
 /** The top navigation of the tab, with the view actions on the right. */

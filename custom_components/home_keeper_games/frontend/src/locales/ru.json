@@ -224,6 +224,7 @@
   "format.kind_physical": "Физическая",
   "format.kind_digital": "Цифровая",
   "copy.platform_other": "Другая платформа",
+  "platform.mine": "В вашей библиотеке",
   "format.kind_other": "Другое",
   "import.action_error": "Ошибка",
   "import.action_existing": "Уже в библиотеке",

@@ -106,7 +106,15 @@ button { font: inherit; color: inherit; }
 .hkl-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hkl-cover-title { font-family: Fraunces, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .hkl-cover-author { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; opacity: .85; }
-.hkl-cover-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(255,255,255,.92); color: #01579b; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 8px; }
+.hkl-cover-badge { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.92); color: #01579b; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 8px; }
+.hkl-marks { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }
+.hkl-mark { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 6px; border-radius: 6px; background: var(--hkl-chip); color: var(--hkl-text); font: 600 11px/1.2 var(--hkl-font); white-space: nowrap; overflow: hidden; }
+.hkl-mark svg { flex: none; }
+.hkl-cover .hkl-marks { position: absolute; left: 12px; right: 6px; bottom: 8px; }
+.hkl-cover .hkl-mark { background: rgba(255,255,255,.94); color: #15191c; }
+.hkl-cover.has-img .hkl-marks { left: 8px; }
+.hkl-cover-tile:has(.hkl-marks):not(.has-img) { padding-bottom: 38px; }
+.hkl-row-loc .hkl-marks { margin-right: 6px; vertical-align: middle; }
 .hkl-cover-thumb { width: 40px; flex: 0 0 40px; padding: 4px 3px 3px 7px; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 2px rgba(0,0,0,.25), inset 3px 0 0 rgba(0,0,0,.12); }
 .hkl-cover-thumb .hkl-cover-title { font-size: 6px; -webkit-line-clamp: 6; overflow-wrap: normal; word-break: normal; }
 .hkl-cover-thumb.blank { background: var(--hkl-chip); box-shadow: none; }
@@ -191,7 +199,6 @@ button { font: inherit; color: inherit; }
 .hkl-plats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .hkl-plat { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--hkl-outline); background: var(--hkl-surface); color: var(--hkl-text); font: 500 13px var(--hkl-font); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .hkl-plat.on { border: 2px solid var(--hkl-primary); background: var(--hkl-tonal); color: var(--hkl-tonal-ink); font-weight: 600; }
-.hkl-plat-add { min-height: 40px; padding: 0 10px; border-radius: 20px; border: 1px dashed var(--hkl-outline); background: var(--hkl-surface); color: var(--hkl-text); font: 500 13px var(--hkl-font); }
 .hkl-stars { display: inline-flex; }
 .hkl-star { width: 32px; height: 32px; border: none; background: none; padding: 4px; cursor: pointer; }
 .hkl-star svg { fill: none; stroke: var(--hkl-muted); stroke-width: 1.5; }
@@ -212,6 +219,20 @@ button { font: inherit; color: inherit; }
 .hkl-grade-dot.bronze { background: var(--hkl-trophy-bronze); }
 .hkl-trophy { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-variant-numeric: tabular-nums; }
 .hkl-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--hkl-muted); flex: 1 1 180px; min-width: 0; }
+.hkl-pick { position: relative; min-width: 0; color: var(--hkl-text); }
+.hkl-pick-box { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border: 1px solid var(--hkl-outline); border-radius: 8px; background: var(--hkl-surface); font: 14px var(--hkl-font); cursor: pointer; user-select: none; }
+.hkl-pick-box span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hkl-pick-box::after { content: ''; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.hkl-pick-box:focus-visible, .hkl-pick-box[aria-expanded="true"] { outline: 2px solid var(--hkl-primary); outline-offset: -1px; }
+.hkl-pick svg { flex: none; }
+.hkl-pick-list { margin-top: 4px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--hkl-outline); border-radius: 8px; background: var(--hkl-surface); font: 14px var(--hkl-font); }
+.hkl-pick-head { padding: 10px 12px 4px; font: 600 12px var(--hkl-font); color: var(--hkl-tonal-ink); }
+.hkl-pick-item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 12px; cursor: pointer; }
+.hkl-pick-item:hover { background: var(--hkl-chip); }
+.hkl-pick-item[aria-selected="true"] { background: var(--hkl-tonal); color: var(--hkl-tonal-ink); font-weight: 600; }
+.hkl-pick-item.active { box-shadow: inset 0 0 0 2px var(--hkl-primary); }
+.hkl-pick.add .hkl-pick-box { border-style: dashed; border-radius: 20px; font: 500 13px var(--hkl-font); }
+.hkl-pick.add .hkl-pick-list { min-width: 240px; }
 .hkl-field.small { flex: 0 1 140px; }
 .hkl-field.wide { flex: 1 1 100%; }
 .hkl-field input, .hkl-field select, .hkl-field textarea, .hkl-input, .hkl-notes-form textarea, .hkl-code input { height: 40px; padding: 0 10px; border: 1px solid var(--hkl-outline); border-radius: 8px; background: var(--hkl-surface); color: var(--hkl-text); font: 14px var(--hkl-font); width: 100%; min-width: 0; }
