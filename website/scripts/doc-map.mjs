@@ -16,7 +16,7 @@ export const USER_SECTIONS = [
   {slug: 'overview', title: 'Overview', group: 'start'},
   {slug: 'installation', title: 'Installation', group: 'start'},
   {slug: 'people-and-privacy', title: 'People and privacy', group: 'start'},
-  {slug: 'work-in-progress', title: 'Work in progress', group: 'start'},
+  {slug: 'games-tab', title: 'Games tab', group: 'start'},
   {slug: 'dashboard-card', title: 'Dashboard card', label: 'Dashboard card', group: 'views'},
   {slug: 'services', title: 'Services and events', group: 'automation'},
   {slug: 'telegram', title: 'Telegram', group: 'automation'},

@@ -1,25 +1,24 @@
-# Work in progress
+# Games tab
 
-Home Keeper Games is a change of Home Keeper Library from books to video games. The change
-is in progress, and only [beta versions](installation.md#install-the-library) have it, so
-this guide does not describe each page of the tab.
+An admin manages the library in the **Games** tab of the Home Keeper panel.
 
-## What works now
+## What you can do
 
-- The **Games** tab of the Home Keeper panel, with the rooms, shelves and items.
-- A barcode scan into a shelf. A [barcode lookup](#barcode-lookup) finds the name of a
+- Keep the rooms, the cabinets, the shelves and the games on them.
+- Scan a barcode into a shelf. A [barcode lookup](#barcode-lookup) finds the name of a
   new barcode, else the scan asks for the title.
-- Copies with a [platform](#consoles), a physical or digital format, and the barcode of the case.
-- [Play progress](#play-progress) for each person on each platform.
-- The [Play log](#play-log) of each person, with each play session.
-- [IGDB game](#igdb-game): correct the IGDB details of a game.
-- A [Telegram blueprint](../automation/telegram.md) that adds a game from a chat.
-- [Play time from a PlayStation console](../automation/playstation.md).
-- Loans with a Home Keeper task, and a wishlist for each person.
-- A [CSV import and export](#csv-files) in the format of Home Keeper Games, also to
+- Keep copies with a [platform](#consoles), a physical or digital format, and the barcode of
+  the case.
+- Set the [play progress](#play-progress) of each person on each platform.
+- Read the [Play log](#play-log) of each person, with each play session.
+- Correct the [IGDB game](#igdb-game) of a game.
+- Keep the loans, each with a Home Keeper task, and a wishlist for each person.
+- Import and export a [CSV file](#csv-files) in the format of Home Keeper Games, also to
   update many games at once.
-- The [dashboard card](../views/dashboard-card.md), the sensors and the
-  [services](../automation/services.md).
+
+The library can also add a game [from Telegram](../automation/telegram.md), and record the
+play time from [PlayStation](../automation/playstation.md) and
+[Nintendo Switch](../automation/nintendo.md).
 
 ## Consoles
 
