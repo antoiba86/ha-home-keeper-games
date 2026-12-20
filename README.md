@@ -9,7 +9,7 @@
 | custom\_components/home\_keeper\_games/activity\_listener.py |      142 |        7 |       38 |        5 |     93% |61-\>67, 159-\>158, 185-\>184, 194, 221, 228-229, 253-255 |
 | custom\_components/home\_keeper\_games/api\_surface.py       |       92 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/backend\_i18n.py      |       58 |        3 |       12 |        1 |     94% | 65-66, 88 |
-| custom\_components/home\_keeper\_games/barcode.py            |       46 |        0 |       20 |        0 |    100% |           |
+| custom\_components/home\_keeper\_games/barcode.py            |       47 |        0 |       20 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/barcode\_client.py    |       46 |        1 |       10 |        1 |     96% |        39 |
 | custom\_components/home\_keeper\_games/card.py               |       79 |       19 |       28 |        6 |     73% |59, 80-82, 84-85, 89, 102, 115, 122-133, 137, 157-158 |
 | custom\_components/home\_keeper\_games/card\_resource.py     |       29 |        0 |        2 |        0 |    100% |           |
@@ -43,7 +43,7 @@
 | custom\_components/home\_keeper\_games/websocket\_api.py     |       79 |        6 |       12 |        2 |     91% |101-108, 124-125, 153-154 |
 | custom\_components/home\_keeper\_games/wishlist.py           |      117 |        0 |       44 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/wishlist\_sync.py     |      103 |        7 |       28 |        3 |     92% |72-\>exit, 92-\>exit, 98, 108-110, 128-130 |
-| **TOTAL**                                                    | **5490** |  **178** | **1702** |  **100** | **96%** |           |
+| **TOTAL**                                                    | **5491** |  **178** | **1702** |  **100** | **96%** |           |
 
 
 ## Setup coverage badge
