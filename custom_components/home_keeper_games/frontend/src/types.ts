@@ -6,7 +6,13 @@
 
 export type PlayStatus = 'backlog' | 'playing' | 'completed' | 'abandoned';
 export type CopyFormat = 'physical' | 'digital' | 'other';
-export type Platform = 'ps5' | 'ps4' | 'ps3' | 'switch2' | 'switch' | 'xbox_series' | 'xbox_one' | 'pc' | 'other';
+export type Platform =
+  | 'ps5' | 'ps4' | 'ps3' | 'ps2' | 'ps1' | 'ps_vita' | 'psp'
+  | 'switch2' | 'switch' | 'wii_u' | 'wii' | 'gamecube' | 'n64' | 'snes' | 'nes'
+  | '3ds' | 'ds' | 'game_boy_advance' | 'game_boy_color' | 'game_boy'
+  | 'xbox_series' | 'xbox_one' | 'xbox_360' | 'xbox'
+  | 'dreamcast' | 'saturn' | 'mega_drive' | 'master_system' | 'game_gear'
+  | 'pc' | 'other';
 export type CopyCondition = 'new' | 'fine' | 'good' | 'fair' | 'poor';
 
 export interface Room {

@@ -69,7 +69,8 @@ async function coversLoaded(page: Page): Promise<void> {
 async function openCopyDialog(page: Page): Promise<void> {
   const tab = libraryTab(page);
   await tab.locator('[data-k^="ec-"]').first().click();
-  await expect(tab.locator('.hkl-dialog [name="platform"]')).toBeVisible();
+  // A retro console, to show that the menu has more than the consoles of today.
+  await tab.locator('.hkl-dialog [name="platform"]').selectOption({ label: 'Game Boy Advance' });
 }
 
 async function deleteScanned(): Promise<void> {

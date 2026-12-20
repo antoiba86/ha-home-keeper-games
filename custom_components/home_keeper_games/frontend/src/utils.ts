@@ -640,20 +640,74 @@ export function gameByline(game: Game): string {
 /** The formats of a copy, in display order. */
 export const FORMATS = ['physical', 'digital', 'other'] as const;
 
-/** The platforms of a copy, in display order. */
-export const PLATFORMS = ['ps5', 'ps4', 'ps3', 'switch2', 'switch', 'xbox_series', 'xbox_one', 'pc', 'other'] as const;
-
 /** The names of the platforms. They are product names, the same in each language. */
 export const PLATFORM_NAMES: Record<string, string> = {
   ps5: 'PS5',
   ps4: 'PS4',
   ps3: 'PS3',
+  ps2: 'PS2',
+  ps1: 'PS1',
+  ps_vita: 'PS Vita',
+  psp: 'PSP',
   switch2: 'Switch 2',
   switch: 'Switch',
+  wii_u: 'Wii U',
+  wii: 'Wii',
+  gamecube: 'GameCube',
+  n64: 'Nintendo 64',
+  snes: 'SNES',
+  nes: 'NES',
+  '3ds': '3DS',
+  ds: 'DS',
+  game_boy_advance: 'Game Boy Advance',
+  game_boy_color: 'Game Boy Color',
+  game_boy: 'Game Boy',
   xbox_series: 'Xbox Series',
   xbox_one: 'Xbox One',
+  xbox_360: 'Xbox 360',
+  xbox: 'Xbox',
+  dreamcast: 'Dreamcast',
+  saturn: 'Saturn',
+  mega_drive: 'Mega Drive',
+  master_system: 'Master System',
+  game_gear: 'Game Gear',
   pc: 'PC',
 };
+
+/** The platforms of a copy, in display order: each brand with its newest console first. */
+export const PLATFORMS = [
+  'ps5',
+  'ps4',
+  'ps3',
+  'ps2',
+  'ps1',
+  'ps_vita',
+  'psp',
+  'switch2',
+  'switch',
+  'wii_u',
+  'wii',
+  'gamecube',
+  'n64',
+  'snes',
+  'nes',
+  '3ds',
+  'ds',
+  'game_boy_advance',
+  'game_boy_color',
+  'game_boy',
+  'xbox_series',
+  'xbox_one',
+  'xbox_360',
+  'xbox',
+  'dreamcast',
+  'saturn',
+  'mega_drive',
+  'master_system',
+  'game_gear',
+  'pc',
+  'other',
+] as const;
 
 /** The name of a platform. `other` and an unknown value read as "Other platform". */
 export function platformLabel(platform: string | null | undefined): string {

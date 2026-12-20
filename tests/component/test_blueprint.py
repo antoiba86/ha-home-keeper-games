@@ -8,6 +8,7 @@ Telegram bot integration. Fake ``telegram_bot`` actions keep each reply, and
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -23,6 +24,7 @@ from custom_components.home_keeper_games.const import (
     IGDB_IMAGES_URL,
     IGDB_TOKEN_URL,
 )
+from custom_components.home_keeper_games.models import PLATFORMS
 
 BLUEPRINT = (
     Path(__file__).resolve().parents[2]
@@ -153,6 +155,43 @@ async def test_a_2_word_platform_and_no_igdb_match(
     )
     # An Edit button needs an https URL.
     assert reply["inline_keyboard"] == [f"Undo:/hkg_g {game['id']}"]
+
+
+@pytest.mark.parametrize(
+    ("words", "title", "platform", "label"),
+    [
+        (["Tetris", "game", "boy"], "Tetris", "game_boy", "Game Boy"),
+        (
+            ["Pokemon", "Crystal", "Game", "Boy", "Color"],
+            "Pokemon Crystal",
+            "game_boy_color",
+            "Game Boy Color",
+        ),
+        (["Gears", "xbox", "360"], "Gears", "xbox_360", "Xbox 360"),
+        (["Halo", "xbox"], "Halo", "xbox_series", "Xbox Series"),
+        (["Pokemon", "X", "3DS"], "Pokemon X", "3ds", "3DS"),
+        (["Game", "Boy", "Color"], "Game Boy Color", "other", "Other"),
+    ],
+)
+async def test_the_words_of_an_old_console(
+    hass, setup_entry, telegram, words, title, platform, label
+) -> None:
+    await _automation(hass)
+    await _command(hass, *words)
+    [game] = _games(setup_entry)
+    assert game["title"] == title
+    assert _copies(setup_entry)[0]["platform"] == platform
+    [reply] = telegram["send_message"]
+    assert reply["message"].startswith(f"Added: {title} ({label})")
+
+
+async def test_the_blueprint_knows_each_platform() -> None:
+    """The menu, the labels and the words have each platform of the library."""
+    text = BLUEPRINT.read_text(encoding="utf-8")
+    for platform in PLATFORMS:
+        assert f"value: {platform}\n" in text
+        assert re.search(rf"^    {platform}: ", text, re.MULTILINE)
+        assert re.search(rf"^ {{16}}[^:\n]+: {platform}$", text, re.MULTILINE)
 
 
 async def test_with_no_igdb_keys_the_title_is_added_with_the_default_platform(

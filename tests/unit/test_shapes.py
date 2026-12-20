@@ -188,7 +188,7 @@ def test_field_names_in_errors() -> None:
     assert key(m.copy_field, "condition", "mint")[1]["field"] == "condition"
     assert key(m.copy_field, "acquired", "soon")[1] == {"field": "acquired"}
     assert key(m.copy_field, "steelbook", 1)[1] == {"field": "steelbook"}
-    assert key(m.copy_field, "platform", "wii")[1]["field"] == "platform"
+    assert key(m.copy_field, "platform", "atari_2600")[1]["field"] == "platform"
     assert key(m.copy_field, "storefront", [])[1] == {"field": "storefront"}
     assert key(m.copy_field, "region", "x" * 21)[1]["field"] == "region"
     for gone in ("signed", "first_edition"):

@@ -16,16 +16,42 @@ from typing import Any
 
 UPCITEMDB = "upcitemdb"
 
-#: The words of a shop title that name a platform, longest first, and the
-#: platform of the library for each.
+#: Words after a console name that make it part of a game name: "Wii Sports".
+_IN_A_NAME = r"(?!\s+(?:sports|fit|play|party|music)\b)"
+
+#: The words of a shop title that name a platform, and the platform of the library
+#: for each. A longer name comes before a shorter one: "Wii U" before "Wii". A brand
+#: alone names no platform, because a shop writes "Xbox" for each Xbox console.
 _PLATFORM_WORDS: tuple[tuple[str, str | None], ...] = (
     (r"(?:sony\s+)?playstation\s*5|ps\s?5", "ps5"),
     (r"(?:sony\s+)?playstation\s*4|ps\s?4", "ps4"),
     (r"(?:sony\s+)?playstation\s*3|ps\s?3", "ps3"),
+    (r"(?:sony\s+)?playstation\s*2|ps\s?2", "ps2"),
+    (r"(?:sony\s+)?playstation\s*(?:1|one)|ps\s?1|ps\s?one|psx", "ps1"),
+    (r"(?:sony\s+)?(?:playstation|ps)\s*vita", "ps_vita"),
+    (r"(?:sony\s+)?(?:playstation\s+portable|psp)", "psp"),
     (r"(?:nintendo\s+)?switch\s*2", "switch2"),
-    (r"(?:nintendo\s+)?switch(?:\s+oled)?", "switch"),
+    (r"(?:nintendo\s+)?switch(?:\s+oled)?" + _IN_A_NAME, "switch"),
+    (r"(?:nintendo\s+)?wii\s*u", "wii_u"),
+    (r"(?:nintendo\s+)?wii" + _IN_A_NAME, "wii"),
+    (r"(?:nintendo\s+)?game\s*cube", "gamecube"),
+    (r"nintendo\s*64|n64", "n64"),
+    (r"super\s+(?:nintendo(?:\s+entertainment\s+system)?|nes)|snes", "snes"),
+    (r"nintendo\s+entertainment\s+system|(?:nintendo\s+)?nes", "nes"),
+    (r"(?:new\s+)?(?:nintendo\s+)?[23]ds(?:\s+xl)?", "3ds"),
+    (r"(?:nintendo\s+)?dsi?", "ds"),
+    (r"(?:nintendo\s+)?game\s*boy\s+advance|gba", "game_boy_advance"),
+    (r"(?:nintendo\s+)?game\s*boy\s+colou?r|gbc", "game_boy_color"),
+    (r"(?:nintendo\s+)?game\s*boy", "game_boy"),
     (r"(?:microsoft\s+)?xbox\s+series\s+(?:x\s*\|\s*s|x\s*/\s*s|x|s)", "xbox_series"),
     (r"(?:microsoft\s+)?xbox\s+one", "xbox_one"),
+    (r"(?:microsoft\s+)?xbox\s*360", "xbox_360"),
+    (r"(?:microsoft\s+)?(?:original\s+xbox|xbox\s+(?:original|classic))", "xbox"),
+    (r"(?:sega\s+)?dreamcast", "dreamcast"),
+    (r"sega\s+saturn", "saturn"),
+    (r"(?:sega\s+)?mega\s*drive|sega\s+genesis", "mega_drive"),
+    (r"(?:sega\s+)?master\s+system", "master_system"),
+    (r"(?:sega\s+)?game\s+gear", "game_gear"),
     (r"pc(?:\s+dvd)?|windows", "pc"),
     (r"(?:sony\s+)?playstation|nintendo|xbox", None),
 )

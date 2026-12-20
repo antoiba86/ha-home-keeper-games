@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/store.py
   - custom_components/home_keeper_games/models.py
 related: [architecture, events-api, people-privilege, csv-import-export]
-source_hash: 4a3f618adb62
+source_hash: 32d8bcdd1a58
 ---
 
 # Store and models
@@ -141,6 +141,8 @@ listener. A listener that fails is logged and the others still run. The listener
 
 ## One-way doors
 
+- The platform names of `models.PLATFORMS`. The store, the services and the CSV files
+  have them, so a name never changes.
 - The storage key, the section names and the field names of each record.
 - The enum values: `models.FORMATS`, `models.CONDITIONS`, `models.PLATFORMS`,
   `models.PLAY_STATUSES`, `models.DIRECTIONS` and `models.COVER_KINDS`.

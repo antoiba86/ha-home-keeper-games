@@ -51,11 +51,35 @@ These words at the end are a platform. Upper-case and lower-case letters are the
 
 | Words | Platform |
 | --- | --- |
-| `ps5`, `ps4`, `ps3` | PS5, PS4, PS3 |
-| `switch 2`, `switch2`, `ns2` | Switch 2 |
+| `ps5` | PS5 |
+| `ps4` | PS4 |
+| `ps3` | PS3 |
+| `ps2` | PS2 |
+| `ps1`, `psx` | PS1 |
+| `ps vita`, `vita` | PS Vita |
+| `psp` | PSP |
+| `switch2`, `switch 2`, `ns2` | Switch 2 |
 | `switch` | Switch |
-| `xbox`, `xbox series`, `xsx` | Xbox Series |
+| `wii u`, `wiiu` | Wii U |
+| `wii` | Wii |
+| `gamecube`, `ngc` | GameCube |
+| `nintendo 64`, `n64` | Nintendo 64 |
+| `super nintendo`, `snes` | SNES |
+| `nes` | NES |
+| `3ds` | 3DS |
+| `nintendo ds`, `nds`, `ds` | DS |
+| `game boy advance`, `gba` | Game Boy Advance |
+| `game boy color`, `gbc` | Game Boy Color |
+| `game boy`, `gameboy`, `gb` | Game Boy |
+| `xbox series`, `xbox`, `xsx` | Xbox Series |
 | `xbox one` | Xbox One |
+| `xbox 360` | Xbox 360 |
+| `xbox original`, `original xbox` | Xbox |
+| `dreamcast` | Dreamcast |
+| `sega saturn` | Saturn |
+| `mega drive`, `megadrive`, `sega genesis` | Mega Drive |
+| `master system` | Master System |
+| `game gear` | Game Gear |
 | `pc`, `steam` | PC |
 | `other` | Other |
 

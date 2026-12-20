@@ -456,12 +456,22 @@ describe('progress helpers and search', () => {
 describe('copy formats and platforms', () => {
   it('lists the formats and the platforms in display order', () => {
     expect(u.FORMATS).toEqual(['physical', 'digital', 'other']);
-    expect(u.PLATFORMS).toEqual(['ps5', 'ps4', 'ps3', 'switch2', 'switch', 'xbox_series', 'xbox_one', 'pc', 'other']);
+    expect(u.PLATFORMS).toHaveLength(31);
+    expect(u.PLATFORMS.slice(0, 7)).toEqual(['ps5', 'ps4', 'ps3', 'ps2', 'ps1', 'ps_vita', 'psp']);
+    // Each platform has a name, and `other` is the last one with the text of the language.
+    expect(u.PLATFORMS.filter((p) => !u.PLATFORM_NAMES[p])).toEqual(['other']);
+    expect(u.PLATFORMS.at(-1)).toBe('other');
+    expect(u.platformLabel('3ds')).toBe('3DS');
   });
 
   it('names each platform, and any other value as Other platform', () => {
     expect(u.PLATFORMS.map((p) => u.platformLabel(p))).toEqual([
-      'PS5', 'PS4', 'PS3', 'Switch 2', 'Switch', 'Xbox Series', 'Xbox One', 'PC', 'Other platform',
+      'PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP',
+      'Switch 2', 'Switch', 'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'SNES', 'NES',
+      '3DS', 'DS', 'Game Boy Advance', 'Game Boy Color', 'Game Boy',
+      'Xbox Series', 'Xbox One', 'Xbox 360', 'Xbox',
+      'Dreamcast', 'Saturn', 'Mega Drive', 'Master System', 'Game Gear',
+      'PC', 'Other platform',
     ]);
     for (const value of [null, undefined, '', 'gameboy']) expect(u.platformLabel(value)).toBe('Other platform');
   });

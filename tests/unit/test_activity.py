@@ -21,7 +21,7 @@ def test_clean_consoles_keeps_the_valid_ones_once() -> None:
         _console(person_id="bob"),
         _console(entity_id="sensor.ps5"),
         _console(entity_id="media_player.ps4", person_id=""),
-        _console(entity_id="media_player.ps4", platform="dreamcast"),
+        _console(entity_id="media_player.ps4", platform="atari_2600"),
         _console(entity_id="media_player.ps4", source="manual"),
         _console(entity_id="media_player.ps4", source="steam"),
         "not a console",

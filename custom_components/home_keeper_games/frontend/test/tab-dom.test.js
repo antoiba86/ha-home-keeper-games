@@ -359,7 +359,12 @@ describe('game detail', () => {
     const dlg = el.shadowRoot.getElementById('dlg');
     const set = (name, value) => (dlg.querySelector(`[name="${name}"]`).value = value);
     expect([...dlg.querySelectorAll('[name="platform"] option')].map((o) => o.textContent)).toEqual([
-      'PS5', 'PS4', 'PS3', 'Switch 2', 'Switch', 'Xbox Series', 'Xbox One', 'PC', 'Other platform',
+      'PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP',
+      'Switch 2', 'Switch', 'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'SNES', 'NES',
+      '3DS', 'DS', 'Game Boy Advance', 'Game Boy Color', 'Game Boy',
+      'Xbox Series', 'Xbox One', 'Xbox 360', 'Xbox',
+      'Dreamcast', 'Saturn', 'Mega Drive', 'Master System', 'Game Gear',
+      'PC', 'Other platform',
     ]);
     set('platform', 'switch');
     set('format', 'digital');

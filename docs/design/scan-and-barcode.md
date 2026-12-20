@@ -8,7 +8,7 @@ implements:
   - custom_components/home_keeper_games/barcode.py
   - custom_components/home_keeper_games/barcode_client.py
 related: [covers, store-models, frontend-tab-card, loans-home-keeper]
-source_hash: 8d51111c31b9
+source_hash: d863b6246200
 ---
 
 # Scan and barcode
@@ -98,11 +98,12 @@ of the session, and adds no copy ([loans-home-keeper](loans-home-keeper.md)).
 
 `barcode_client.BarcodeClient.async_lookup` sends a code of 8 to 14 digits to UPCitemdb
 (free, no key). `barcode.upcitemdb_match` cleans the shop title (`clean_title`) and reads
-the platform from it. An error, a timeout (8 s) or a limit (429) gives no name.
-`services._barcode_game` then takes the oldest game with that title, else `add_game` with
-`lookup`, else the title with `needs_details`. `add_game` with `lookup`, a barcode and no
-title uses it too. The tests point the URL at a fake server. Setup deletes the
-`scandex_token` data and the `barcode_source` option that a 0.5.0 beta stored.
+the platform from it. A longer console name comes before a shorter one ("Wii U" before
+"Wii"), and a brand alone names no platform. An error, a timeout (8 s) or a limit (429)
+gives no name. `services._barcode_game` then takes the oldest game with that title, else
+`add_game` with `lookup`, else the title with `needs_details`. `add_game` with `lookup`, a
+barcode and no title uses it too. The tests point the URL at a fake server. Setup deletes
+the `scandex_token` data and the `barcode_source` option that a 0.5.0 beta stored.
 
 ### The `scan_barcode` service
 
