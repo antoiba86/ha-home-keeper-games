@@ -18,7 +18,7 @@
 | custom\_components/home\_keeper\_games/const.py              |      100 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/coordinator.py        |       54 |        0 |        8 |        1 |     98% | 110-\>108 |
 | custom\_components/home\_keeper\_games/covers.py             |      229 |       24 |       68 |       11 |     88% |91, 101, 111, 144, 159-161, 173-\>exit, 193, 224-225, 229-230, 252, 255, 261-263, 283-284, 311-312, 361, 370, 418 |
-| custom\_components/home\_keeper\_games/csv\_io.py            |      329 |        2 |      104 |        1 |     99% |  220, 495 |
+| custom\_components/home\_keeper\_games/csv\_io.py            |      469 |        2 |      182 |        1 |     99% |  236, 751 |
 | custom\_components/home\_keeper\_games/diagnostics.py        |       10 |        0 |        0 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/entity.py             |       50 |        1 |        8 |        1 |     97% |        62 |
 | custom\_components/home\_keeper\_games/events.py             |       44 |        0 |        0 |        0 |    100% |           |
@@ -37,13 +37,13 @@
 | custom\_components/home\_keeper\_games/psn\_client.py        |       40 |       27 |        6 |        0 |     28% |25-42, 46-48, 53, 57, 61, 68, 83-121 |
 | custom\_components/home\_keeper\_games/psn\_sync.py          |      103 |        3 |       22 |        1 |     97% |120-\>119, 186-190 |
 | custom\_components/home\_keeper\_games/sensor.py             |       74 |        0 |        0 |        0 |    100% |           |
-| custom\_components/home\_keeper\_games/services.py           |      507 |        7 |      152 |        9 |     98% |388-389, 393-\>392, 397, 666-\>668, 780, 826, 929-\>931, 1033, 1062 |
+| custom\_components/home\_keeper\_games/services.py           |      513 |        7 |      154 |        8 |     98% |389-390, 394-\>393, 398, 667-\>669, 781, 827, 1042, 1071 |
 | custom\_components/home\_keeper\_games/store.py              |      596 |       30 |      170 |       26 |     92% |86, 123-\>exit, 139-140, 230, 254-\>256, 258, 283-\>285, 287, 302, 416, 427-\>exit, 461, 613-\>615, 660, 746-754, 768, 883, 980, 988, 990-\>992, 1045, 1047-\>1053, 1054-1057, 1059, 1089, 1108-\>1106, 1114-\>1111, 1127-1135 |
 | custom\_components/home\_keeper\_games/todo.py               |       78 |        9 |       14 |        3 |     87% |117, 142-143, 149, 157-158, 168, 175-176 |
 | custom\_components/home\_keeper\_games/websocket\_api.py     |       79 |        6 |       12 |        2 |     91% |101-108, 124-125, 153-154 |
 | custom\_components/home\_keeper\_games/wishlist.py           |      117 |        0 |       44 |        0 |    100% |           |
 | custom\_components/home\_keeper\_games/wishlist\_sync.py     |      103 |        7 |       28 |        3 |     92% |72-\>exit, 92-\>exit, 98, 108-110, 128-130 |
-| **TOTAL**                                                    | **5491** |  **178** | **1702** |  **100** | **96%** |           |
+| **TOTAL**                                                    | **5637** |  **178** | **1782** |   **99** | **96%** |           |
 
 
 ## Setup coverage badge
