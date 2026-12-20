@@ -1002,6 +1002,10 @@
           "name": "Korvaa edistyminen",
           "description": "Korvaa olemassa oleva edistyminen."
         },
+        "update_existing": {
+          "name": "Päivitä nykyiset pelit",
+          "description": "Päivitä pelit ja kappaleet, joiden tunnus on tiedostossa. Tyhjä solu ei muuta mitään."
+        },
         "dry_run": {
           "name": "Koeajo",
           "description": "Raportoi vain tuonnin muutokset."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "CSV-tekstissä ei ole saraketta {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Tuonti ei voi käyttää tätä sarakkeen {column} arvoa: {value}"
     },
     "upload_requires_user": {
       "message": "Lataus vaatii kirjautuneen käyttäjän."

@@ -44,6 +44,7 @@ export interface ImportState {
   rowCount: number;
   importReview: boolean;
   replaceProgress: boolean;
+  updateExisting: boolean;
   summary: ImportSummary | null;
   busy: boolean;
   error: string;

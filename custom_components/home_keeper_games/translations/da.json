@@ -1002,6 +1002,10 @@
           "name": "Erstat fremskridt",
           "description": "Erstat det fremskridt, der findes."
         },
+        "update_existing": {
+          "name": "Opdater eksisterende spil",
+          "description": "Opdater de spil og eksemplarer, hvis ID er i filen. En tom celle ændrer intet."
+        },
         "dry_run": {
           "name": "Prøvekørsel",
           "description": "Rapportér kun importens ændringer."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "CSV-teksten har ingen kolonne {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Importen kan ikke bruge denne værdi i kolonnen {column}: {value}"
     },
     "upload_requires_user": {
       "message": "En upload kræver en logget ind bruger."

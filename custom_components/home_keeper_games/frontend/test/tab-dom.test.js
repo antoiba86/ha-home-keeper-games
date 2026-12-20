@@ -1188,6 +1188,40 @@ describe('import', () => {
     expect(text()).toContain('Import 1 row');
   });
 
+  it('shows each change of an update, and Discard saves nothing', async () => {
+    const changes = [
+      { field: 'price', old: '20', new: '15' },
+      { field: 'edition', old: '', new: '<b>Gold</b>' },
+    ];
+    const rows = Array.from({ length: 250 }, (_, i) => ({ line: i + 1, title: `Game ${i}`, barcode: null, game_id: 'g', action: 'existing', message: '', changes }));
+    rows.push({ line: 251, title: 'Plain', barcode: null, game_id: 'p', action: 'existing', message: '', changes: [] });
+    const reply = { dry_run: true, counts: { rows: 251, existing: 251, games_updated: 250, copies_updated: 249 }, rows, truncated: false };
+    const fake = await mount('/import', { replies: { import_csv: reply } });
+    expect($('[data-k="import-cancel"]').textContent).toBe('Cancel');
+    expect($('[data-k="im-update"]').checked).toBe(false);
+    const input = $('[data-k="im-file"]');
+    Object.defineProperty(input, 'files', { value: [new File(['title\nA\n'], 'games.csv')], configurable: true });
+    change(input, '');
+    await flush();
+    expect(fake.calls('import_csv')[0]).toMatchObject({ dry_run: true, update_existing: false });
+    change($('[data-k="im-update"]'), true);
+    await flush();
+    expect(fake.calls('import_csv')[1]).toMatchObject({ dry_run: true, update_existing: true });
+    expect($('[data-k="import-check"]').textContent).toContain('Nothing is saved yet.');
+    expect($('[data-k="import-rows"]').open).toBe(true);
+    const shown = $$('[data-k="import-rows"] tr');
+    expect(shown).toHaveLength(251);
+    expect([...shown[0].querySelectorAll('.hkl-change')].map((c) => c.textContent)).toEqual(['price: 20 → 15', 'edition: – → <b>Gold</b>']);
+    expect(shown[250].textContent).toContain('In the library');
+    expect(text()).toContain('Updated games250');
+    expect(text()).toContain('Updated copies249');
+    expect($('[data-k="import-cancel"]').textContent).toBe('Discard');
+    $('[data-k="import-cancel"]').click();
+    await flush();
+    expect($('[data-k="im-file"]')).toBeNull();
+    expect(fake.calls('import_csv').every((c) => c.dry_run)).toBe(true);
+  });
+
   it('runs a dry run, then the import', async () => {
     const summary = { dry_run: true, counts: { rows: 3, read: 2, wishlist: 1, existing: 1, new: 2, title_match: 0 }, rows: [], truncated: false };
     const fake = await mount('/import', { replies: { import_csv: summary } });

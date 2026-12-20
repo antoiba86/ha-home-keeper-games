@@ -1002,6 +1002,10 @@
           "name": "Ersätt framsteg",
           "description": "Ersätt framsteget som finns."
         },
+        "update_existing": {
+          "name": "Uppdatera befintliga spel",
+          "description": "Uppdatera de spel och exemplar vars ID finns i filen. En tom cell ändrar inget."
+        },
         "dry_run": {
           "name": "Testkörning",
           "description": "Rapportera bara importens ändringar."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "CSV-texten har ingen kolumn {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Importen kan inte använda det här värdet i kolumnen {column}: {value}"
     },
     "upload_requires_user": {
       "message": "En uppladdning behöver en inloggad användare."

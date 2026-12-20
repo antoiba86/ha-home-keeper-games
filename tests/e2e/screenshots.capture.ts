@@ -12,7 +12,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { library } from './ha-ws';
-import { adminState, gameByTitle, gamesWithCode, fakeCamera, fakeIgdbCovers, libraryTab, noServiceWorker, openCard, openTab, pickPlatform } from './tests/helpers';
+import { adminState, gameByTitle, gamesWithCode, fakeCamera, fakeIgdbCovers, libraryTab, noServiceWorker, openCard, openTab, pickPlatform, previewUpdate } from './tests/helpers';
 import { PHONE } from './viewports';
 
 const SHOT_DIR = resolve(__dirname, process.env.SHOT_DIR || '../../docs/images');
@@ -236,6 +236,12 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   await tab.locator('.hkl-details summary').click();
   await shot(page, 'import-desktop');
 
+  // An update from an edited file: each change and an error, before anything is saved.
+  await page.setViewportSize({ width: 1280, height: 1050 });
+  await previewUpdate(page);
+  await shot(page, 'import-update-desktop');
+  await page.setViewportSize(DESKTOP_SHOT);
+
   // Settings.
   tab = await openTab(page, '/settings');
   await expect(tab.locator('[data-k="currency"]')).toHaveValue('EUR');
@@ -294,6 +300,11 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   await tab.locator(`[data-k="pl-${outer.id}|pc"]`).click();
   await expect(tab.locator('.hkl-session')).toHaveCount(3);
   await shot(page, 'playlog-mobile');
+
+  const update = await previewUpdate(page);
+  await update.locator('[data-k="import-check"]').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await expect(update.locator('[data-k="import-run"]')).toBeVisible();
+  await shot(page, 'import-update-mobile');
 
   await scanSession(page, 'scan-miss-mobile', 'scan-miss-details-mobile', 'scan-setup-mobile');
   await shot(page, 'scan-mobile');

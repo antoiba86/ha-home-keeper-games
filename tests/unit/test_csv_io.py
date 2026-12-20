@@ -182,6 +182,8 @@ def test_apply_import() -> None:
         "existing": 0,
         "new": 5,
         "title_match": 1,
+        "games_updated": 0,
+        "copies_updated": 0,
         "progress_kept": 0,
     }
     assert [r["action"] for r in results] == [
@@ -199,12 +201,15 @@ def test_apply_import() -> None:
         "barcode": LEFT,
         "game_id": results[0]["game_id"],
         "action": "new",
+        "changes": [],
     }
     assert cio.summary_of(summary, 2) == {
         "rows": 6,
         "games_added": 5,
         "games_matched": 1,
+        "games_updated": 0,
         "copies_added": 2,
+        "copies_updated": 0,
         "progress_set": 4,
         "progress_kept": 2,
         "wishlist_added": 1,

@@ -1002,6 +1002,10 @@
           "name": "Reemplazar progreso",
           "description": "Reemplazar el progreso que ya existe."
         },
+        "update_existing": {
+          "name": "Actualizar los juegos existentes",
+          "description": "Actualizar los juegos y los ejemplares cuyo ID está en el archivo. Una celda vacía no cambia nada."
+        },
         "dry_run": {
           "name": "Prueba",
           "description": "Solo informar de los cambios de la importación."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "El texto CSV no tiene la columna {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "La importación no puede usar este valor de la columna {column}: {value}"
     },
     "upload_requires_user": {
       "message": "Una subida necesita un usuario con sesión iniciada."

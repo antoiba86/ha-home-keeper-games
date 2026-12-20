@@ -24,6 +24,12 @@ EVENT = "home_keeper_games_{}".format
 NINTENDO = "nintendo_parental_controls"
 
 
+@pytest.fixture(autouse=True)
+def _noon(freezer) -> None:
+    """Start at noon in the time zone of the tests, so that no test passes midnight."""
+    freezer.move_to("2026-12-19T20:00:00+00:00")
+
+
 class FakeReport:
     """The usage report action of Nintendo Switch Parental Controls."""
 

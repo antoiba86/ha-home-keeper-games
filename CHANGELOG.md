@@ -5,6 +5,14 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.5.0b25] - 2026-12-20
+
+### Added
+
+- **[CSV game updates](https://antoiba86.github.io/ha-home-keeper-games/docs/guide/work-in-progress#csv-files).**
+  Export your games, edit them in a spreadsheet, and import the file to update them all at
+  once. A preview shows each change, and you import the file or discard it.
+
 ## [0.5.0b24] - 2026-12-20
 
 ### Added

@@ -1002,6 +1002,10 @@
           "name": "Sostituisci progresso",
           "description": "Sostituisci il progresso esistente."
         },
+        "update_existing": {
+          "name": "Aggiorna i giochi esistenti",
+          "description": "Aggiorna i giochi e le copie il cui ID è nel file. Una cella vuota non cambia nulla."
+        },
         "dry_run": {
           "name": "Prova",
           "description": "Mostra solo le modifiche dell'importazione."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "Il testo CSV non ha la colonna {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "L'importazione non può usare questo valore della colonna {column}: {value}"
     },
     "upload_requires_user": {
       "message": "Un caricamento richiede un utente connesso."

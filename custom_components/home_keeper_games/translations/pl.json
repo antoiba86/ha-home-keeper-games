@@ -1002,6 +1002,10 @@
           "name": "Zastąp postęp",
           "description": "Zastąp istniejący postęp."
         },
+        "update_existing": {
+          "name": "Aktualizuj istniejące gry",
+          "description": "Aktualizuj gry i egzemplarze, których ID jest w pliku. Pusta komórka niczego nie zmienia."
+        },
         "dry_run": {
           "name": "Próba",
           "description": "Tylko pokaż zmiany importu."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "Tekst CSV nie ma kolumny {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Import nie może użyć tej wartości kolumny {column}: {value}"
     },
     "upload_requires_user": {
       "message": "Przesłanie wymaga zalogowanego użytkownika."

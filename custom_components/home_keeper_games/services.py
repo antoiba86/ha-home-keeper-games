@@ -300,6 +300,7 @@ SERVICE_FIELDS: dict[str, dict[Any, Any]] = {
         vol.Optional("shelf_id"): _OPT_STR,
         vol.Optional("import_review", default=True): cv.boolean,
         vol.Optional("replace_progress", default=False): cv.boolean,
+        vol.Optional("update_existing", default=False): cv.boolean,
         vol.Optional("dry_run", default=False): cv.boolean,
     },
     "export_csv": {vol.Optional("person_id"): _OPT_STR},
@@ -886,6 +887,8 @@ async def _import_csv(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
     person_id = _person_or_error(ctx, data["person_id"])
     shelf_id = ctx.store.check_shelf(data.get("shelf_id"))
     rows = csv_io.parse(content)
+    update = data.get("update_existing", False)
+    updates = csv_io.read_cells(content) if update else None
     snapshot = models.clone(ctx.store.state)
     new_state, counts, results = await ctx.hass.async_add_executor_job(
         lambda: csv_io.apply_import(
@@ -896,6 +899,7 @@ async def _import_csv(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
             import_review=data.get("import_review", True),
             replace_progress=data.get("replace_progress", False),
             now=now(),
+            updates=updates,
         )
     )
     dry_run = data.get("dry_run", False)
@@ -907,8 +911,13 @@ async def _import_csv(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
             snapshot, new_state, summary, person_id=person_id, source="csv"
         )
     lang = ctx.hass.config.language
+    limit = MAX_IMPORT_ROW_RESULTS
+    if update:
+        # The admin must see each change and each error before the import.
+        results.sort(key=lambda r: not (r["changes"] or "error" in r))
+        limit = max(limit, sum(bool(r["changes"] or "error" in r) for r in results))
     shown = []
-    for result in results[:MAX_IMPORT_ROW_RESULTS]:
+    for result in results[:limit]:
         row = {k: v for k, v in result.items() if k not in ("error", "placeholders")}
         row["message"] = (
             resolve_exception(lang, result["error"], **result["placeholders"])
@@ -920,7 +929,7 @@ async def _import_csv(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
         "dry_run": dry_run,
         "counts": {key: counts[key] for key in csv_io.COUNT_KEYS},
         "rows": shown,
-        "truncated": len(results) > MAX_IMPORT_ROW_RESULTS,
+        "truncated": len(results) > limit,
     }
 
 

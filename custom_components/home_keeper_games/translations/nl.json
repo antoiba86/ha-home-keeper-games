@@ -1002,6 +1002,10 @@
           "name": "Voortgang vervangen",
           "description": "De bestaande voortgang vervangen."
         },
+        "update_existing": {
+          "name": "Bestaande spellen bijwerken",
+          "description": "Werk de spellen en exemplaren bij waarvan de ID in het bestand staat. Een lege cel verandert niets."
+        },
         "dry_run": {
           "name": "Proefrun",
           "description": "Alleen de wijzigingen van de import melden."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "De CSV-tekst heeft geen kolom {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "De import kan deze waarde van de kolom {column} niet gebruiken: {value}"
     },
     "upload_requires_user": {
       "message": "Een upload heeft een aangemelde gebruiker nodig."

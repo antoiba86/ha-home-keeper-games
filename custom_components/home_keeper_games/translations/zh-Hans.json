@@ -1002,6 +1002,10 @@
           "name": "替换进度",
           "description": "替换已有的进度。"
         },
+        "update_existing": {
+          "name": "更新现有游戏",
+          "description": "更新文件中有其 ID 的游戏和副本。空单元格不会更改任何内容。"
+        },
         "dry_run": {
           "name": "试运行",
           "description": "只报告导入会做的更改。"
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "CSV 文本中没有 {column} 列。"
+    },
+    "csv_cell_unusable": {
+      "message": "导入无法使用 {column} 列的这个值：{value}"
     },
     "upload_requires_user": {
       "message": "上传需要已登录的用户。"

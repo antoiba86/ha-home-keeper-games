@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/csv_io.py
   - custom_components/home_keeper_games/frontend/src/tab-import.ts
 related: [store-models, events-api, import-export]
-source_hash: 33c8f49768d4
+source_hash: 3b7d3efc35c4
 ---
 
 # CSV import and export
@@ -19,8 +19,9 @@ the admin sees the counts before a write.
 - **G1. Preview before write.** A dry run is the same pure call as the import, with the
   result thrown away. The preview and the import cannot disagree.
 - **G2. No second game.** A row matches a stored game by id, then barcode, then title.
-- **G3. Keep what is there.** A progress row that the person has now stays, unless the
-  admin asks to replace it. A copy id that is already stored is not added again.
+- **G3. Keep what is there.** A stored game, copy or progress row stays as it is, unless
+  the admin asks to update or replace it. An update changes only the edited cells, and an
+  import never deletes a record. A copy id that is already stored is not added again.
 - **G4. Round trips.** `parse(write(rows))` gives the rows back.
 
 ## Non-goals
@@ -38,8 +39,9 @@ the admin sees the counts before a write.
 2. `csv_io.apply_import` plans the import on a snapshot of the document in an executor
    job. It returns the planned document, the counts and 1 result for each row.
 3. With `dry_run: true` the service returns the counts and the first 200 row results.
-   Else `LibraryStore.commit_import` writes the plan and fires `import_completed` with
-   the source `csv`.
+   With `update_existing: true`, each row with a change or an error comes first, and all of
+   them are in the reply. Else `LibraryStore.commit_import` writes the plan and fires
+   `import_completed` with the source `csv`.
 
 **An import never replaces the document.** Other changes can come in while the plan
 runs. `models.merge_changes` compares the snapshot with the plan, and writes into the
@@ -70,6 +72,30 @@ is a copy field. A row whose barcode is on a copy of another game is an error ro
   stays and counts as `progress_kept`, unless `replace_progress: true`.
 - A row with `wishlist` true puts a game with no copy on the wishlist of the person.
 
+### Updates
+
+With `update_existing: true`, a row whose `game_id` is in the library updates that game, and
+its `copy_id` updates that copy. A match by barcode or title never updates, because it can be
+a wrong match. `csv_io._plan_update` plans a row and changes nothing, so a row with an error
+changes no record. A row result has `changes`: the column, the old text and the new text.
+
+- An empty cell changes nothing. A cell with the text of the export changes nothing.
+- A game has 1 row for each copy, and the admin can edit only 1 of them. So a cell with the
+  value from before the import is no change. 2 different new values are an error.
+- The `tags` cell replaces the tags. Without the option, the import only adds tags.
+- A `location` must be a shelf that exists. A copy of another game is an error.
+- A copy with a new platform leaves its progress on the old platform, as in the tab.
+
+A spreadsheet app damages cells. `csv_io._update_value` takes a reading only if it is sure:
+
+| Cell | Result |
+|---|---|
+| `;` between the cells, `12,50` | Read as a separator and as 12.5 |
+| `05/03/2026` for a stored 2026-03-05 | No change, in both orders of day and month |
+| Another date with 2 readings, such as `04/06/2026` | `csv_cell_unusable` |
+| A barcode with no zeros at the start | No change |
+| `5.02E+12` in the barcode, or a letter that was lost | `csv_cell_unusable` |
+
 ### Export
 
 `csv_io.export` writes 1 row for each copy, and 1 row for a game with no copy. With a
@@ -80,13 +106,14 @@ file has all games and no progress.
 A spreadsheet app runs a cell that starts with `=`, `+`, `-` or `@` as a formula, and a
 title can come from any user through their Backlog list. So the writer puts a `'` in
 front of such a cell, and the reader removes it. `csv_io.export_filename` names the file
-with the date.
+with the date. The tab puts a byte order mark in front of the file, so that a spreadsheet app
+reads the accents.
 
 ### Tab
 
 `tab-import.ts` is the Import dialog at `/import`: person, shelf for new games, file,
-preview table and counts, then **Import**. It reads the file in the browser and sends the
-text to `import_csv`. A new person or shelf starts a new preview, and the tab uses only
+preview table and counts, then **Import** or **Discard**. It reads the file in the browser and
+sends the text to `import_csv`. A new person or shelf starts a new preview, and the tab uses only
 the reply of the latest preview.
 
 ## Trade-offs
@@ -101,5 +128,6 @@ the reply of the latest preview.
 ## One-way doors
 
 - The column names of the CSV format.
+- The `update_existing` field, and the `changes` of a row result.
 - The count keys of the import reply (`csv_io.COUNT_KEYS`).
 - The `import_completed` source value `csv`.
