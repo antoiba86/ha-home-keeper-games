@@ -102,6 +102,12 @@ bash ci/test-mutation-frontend.sh          # Stryker, changed line ranges only
 - **Keep the frontend `typescript` on version 5.** TypeScript 7 has no JavaScript API,
   and `@rollup/plugin-typescript` 12.3.0 needs it, so the build stops. Dependabot holds
   the major back. Before a move, `npm run build` in the frontend must pass.
+- **`overrides` in a `package.json` forces a safe version of a package that another package
+  holds back.** The root has it for Stryker, and `website/` for Docusaurus. Remove an entry
+  when `npm audit` finds nothing without it.
+- **To fix an npm alert, take a version that is at least 14 days old** if there is a safe one:
+  `npm audit fix --package-lock-only --ignore-scripts --before=<date>`. A harmful release is
+  often found in its first days. Then `npm ci`, and build and test what uses the package.
 - **Keep the `PSNAWP` range of `manifest.json` open to the pin of Home Assistant.** HA
   pins `PSNAWP==3.0.3` on stable and `3.0.0` on 2025.7.4, so the range starts at 3.0.0.
   `requirements-typing.txt` has the same range. Dependabot ignores `PSNAWP`, so change both
