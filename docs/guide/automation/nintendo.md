@@ -38,7 +38,7 @@ PlayStation platform for a Nintendo player, the form shows an error.
 The report has no start time and no end time. So the session has only the date and the
 minutes. The minutes that a player plays after the last report of a day can be lost.
 
-The [Play log](../start/work-in-progress.md#play-log) page of the Games tab shows the
+The [Play log](../start/games-tab.md#play-log) page of the Games tab shows the
 sessions, with the platform as the source. The event
 `home_keeper_games_session_logged` fires for the first report of a game on a day, and
 `home_keeper_games_session_updated` fires when a later report adds minutes

@@ -9,10 +9,10 @@ import {DEV_DOCS, DOC_ROUTES} from '../../website/scripts/doc-map.mjs';
 describe('pagesForChanges', () => {
   it('maps changed guide files to their User Guide routes in sidebar order', () => {
     const pages = pagesForChanges({
-      changedFiles: ['docs/guide/automation/services.md', 'docs/guide/start/work-in-progress.md'],
+      changedFiles: ['docs/guide/automation/services.md', 'docs/guide/start/games-tab.md'],
     });
     expect(pages).toEqual([
-      {title: 'Work in progress', route: '/docs/guide/work-in-progress'},
+      {title: 'Games tab', route: '/docs/guide/games-tab'},
       {title: 'Services and events', route: '/docs/guide/services'},
     ]);
   });
