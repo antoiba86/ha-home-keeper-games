@@ -1,5 +1,5 @@
 import { library } from '../ha-ws';
-import { gameByTitle, expect, openCard, openTab, test } from './helpers';
+import { gameByTitle, expect, openCard, openTab, test, pickPlatform } from './helpers';
 
 /**
  * The Play log view: the rows of a person, the sessions of a row, and a logged
@@ -32,7 +32,7 @@ test.describe('Play log', { tag: '@responsive' }, () => {
     await tab.locator('[data-k="log-session"]').click();
     const dialog = tab.locator('.hkl-dialog');
     await dialog.locator('[name="game_id"]').selectOption(game.id);
-    await dialog.locator('[name="platform"]').selectOption('switch');
+    await pickPlatform(dialog, 'd-platform', 'switch');
     await dialog.locator('[name="minutes"]').fill('25');
     await dialog.locator('[data-k="d-submit"]').click();
     const row = tab.locator(`[data-k="pl-${game.id}|switch"]`);

@@ -224,6 +224,7 @@
   "format.kind_physical": "Fyzická",
   "format.kind_digital": "Digitální",
   "copy.platform_other": "Jiná platforma",
+  "platform.mine": "Ve vaší knihovně",
   "format.kind_other": "Jiné",
   "import.action_error": "Chyba",
   "import.action_existing": "Už v knihovně",

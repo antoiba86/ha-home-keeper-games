@@ -137,7 +137,37 @@ test.describe('Game detail', { tag: '@responsive' }, () => {
     await tab.locator('[data-k="pp-switch"]').click();
     await expect(tab.locator('[data-k="pp-switch"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(tab.locator('[data-k="rs-playing"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(tab.locator('[data-k="pp-add"]')).toBeVisible();
+    await expect(tab.locator('[data-k="pp-add-btn"]')).toBeVisible();
+  });
+
+  test('a cover shows its consoles, and the platform menu works with the keys', async ({ page }) => {
+    const game = await gameByTitle('The Legend of Zelda: Tears of the Kingdom');
+    const tab = await openTab(page, '/games');
+    const marks = tab.locator(`[data-k="b-${game.id}"] .hkl-mark`);
+    await expect(marks.first()).toBeVisible();
+    await expect(marks.first().locator('svg')).toBeVisible();
+
+    await openTab(page, `/games/${game.id}`);
+    await tab.locator('[data-k^="ec-"]').first().click();
+    const dialog = tab.locator('.hkl-dialog');
+    const box = dialog.getByRole('combobox', { name: 'Platform' });
+    await box.focus();
+    await page.keyboard.press('Enter');
+    const menu = dialog.getByRole('listbox', { name: 'Platform' });
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('.hkl-pick-head').first()).toHaveText('In your library');
+    await expect(menu.locator('[role="option"] svg')).toHaveCount(31);
+    // Escape closes the menu and not the dialog.
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('dream');
+    await page.keyboard.press('Enter');
+    await expect(box).toHaveText('Dreamcast');
+    await expect(dialog.locator('[name="platform"]')).toHaveValue('dreamcast');
+    await dialog.locator('[data-k="d-cancel"]').click();
+    await expect(dialog).toHaveCount(0);
   });
 });
 

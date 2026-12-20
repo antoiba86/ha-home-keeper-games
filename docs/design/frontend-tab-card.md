@@ -21,18 +21,19 @@ implements:
   - custom_components/home_keeper_games/frontend/src/locales/index.ts
   - custom_components/home_keeper_games/frontend/src/markup.ts
   - custom_components/home_keeper_games/frontend/src/markdown.ts
+  - custom_components/home_keeper_games/frontend/src/picker.ts
+  - custom_components/home_keeper_games/frontend/src/console-icons.ts
   - custom_components/home_keeper_games/frontend/src/dom.ts
   - custom_components/home_keeper_games/frontend/src/styles.ts
   - custom_components/home_keeper_games/frontend/src/global.d.ts
 related: [home-keeper-dependency, scan-and-barcode, csv-import-export, people-privilege]
-source_hash: 434888de3a7f
+source_hash: 05e1683d21e2
 ---
 
 # Tab and card
 
 The frontend is 2 ES modules: the Games tab, which the Home Keeper panel loads for admins, and the
-card, which any user adds to a dashboard. Both are plain custom elements with no runtime framework.
-The rules for a change are in [frontend.md](../../.amazonq/rules/frontend.md).
+card, which any user adds to a dashboard ([rules](../../.amazonq/rules/frontend.md)).
 
 ## Goals
 
@@ -66,10 +67,9 @@ inlined, and the zxing decoder as a separate chunk. `card.async_register_card` d
 - **Frontend module.** With `resource_mode: yaml` (the field is `mode` before Home Assistant
   2026.2), or if the resource write fails, the card goes to `frontend.add_extra_js_url`.
 
-Only 1 path runs. Home Assistant 2026.9 puts a scoped custom element registry in front of
-`window.customElements`, and an app shell import that runs first puts the card in the native
-registry, where the dashboard does not find it. The write waits for Lovelace, off the setup path.
-The removal of the entry deletes the resource, and an unload keeps it.
+Only 1 path runs. In Home Assistant 2026.9, an app shell import that runs first puts the card in
+the native element registry, where the dashboard does not find it. The write waits for Lovelace,
+off the setup path. The removal of the entry deletes the resource, and an unload keeps it.
 
 ### State
 
@@ -107,7 +107,7 @@ reads the `data-act`, `data-chg`, `data-input` and `data-form` attributes. The d
 `tab-dialogs.ts` are a separate layer, so a data push does not clear a form. An error keeps the
 typed input. A failed command shows the stored values. A [sheet](scan-and-barcode.md#title-sheet)
 has no close button. The Progress part of a game edits 1 row: 1 person on 1 platform
-(`tab-games.progressTarget`), with a chip for each platform with a row or a copy and a select for
+(`tab-games.progressTarget`), with a chip for each platform with a row or a copy and a menu for
 another. It sends `set_progress` with that `platform`. On a row of the [PSN sync](psn-sync.md)
 (`utils.fromPsn`), it shows the trophies and marks the play time and last played date "From PSN".
 
@@ -127,19 +127,19 @@ calls `set_progress` for its own person with no `person_id`, on the `platform` o
   the initials. The cover view requires a token, and an `<img>` cannot send one. So
   `markup.wireCovers` signs each `cover_url` with `auth/sign_path` for 1 hour, and `utils.CoverUrls`
   signs it again after 45 minutes. A cover shows the block until its signed URL is ready.
-- `markdown.ts` renders the notes with `ha-markdown`, and plain escaped text until the
-  element loads.
+- `picker.ts` is the platform menu: a combobox with icons on top of a hidden `<select>`, which
+  keeps the value for the form and the `change` listener. `utils.platformGroups` gives its groups.
+  `console-icons.ts` has our own drawings, with no company logo, because a logo is a trademark.
+- `markdown.ts` renders the notes with `ha-markdown`, and escaped text until the element loads.
 - `i18n.ts` picks the table of the Home Assistant language, then its base language, then English,
   with `t()`, `tn()` and the number, date and money formats.
-- `styles.ts` defines the `--hkl-*` tokens from the Home Assistant theme variables. The
-  phone layout starts below 700 px, in CSS only.
+- `styles.ts` defines the `--hkl-*` tokens from the theme. The phone layout starts below 700 px.
 
 ## Trade-offs
 
 - **1 HTML string for each render** over **a virtual DOM**: no dependency, and the views
   test as pure functions in jsdom. The cost is the focus helper.
-- **Read the whole state** over **query each view**: every view and filter works on local
-  data. The design size of 5000 games is 1 reply of a few MB.
+- **Read the whole state** over **query each view**: every view and filter works on local data.
 
 ## One-way doors
 

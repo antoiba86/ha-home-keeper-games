@@ -464,6 +464,31 @@ describe('copy formats and platforms', () => {
     expect(u.platformLabel('3ds')).toBe('3DS');
   });
 
+  it('groups the platforms: mine first, then each brand with the rest', () => {
+    const groups = u.platformGroups(['wii', 'ps5']);
+    expect(groups.map(([brand]) => brand)).toEqual([null, 'PlayStation', 'Nintendo', 'Xbox', 'Sega', '']);
+    expect(groups[0][1]).toEqual(['ps5', 'wii']);
+    expect(groups[1][1]).toEqual(['ps4', 'ps3', 'ps2', 'ps1', 'ps_vita', 'psp']);
+    expect(groups[2][1]).not.toContain('wii');
+    expect(groups[5][1]).toEqual(['pc', 'other']);
+    // Each platform is in 1 group. With no console in the library, the order is the list.
+    expect(groups.flatMap(([, list]) => list).sort()).toEqual([...u.PLATFORMS].sort());
+    expect(u.platformGroups([]).flatMap(([, list]) => list)).toEqual([...u.PLATFORMS]);
+    expect(u.platformGroups([])[0][0]).toBe('PlayStation');
+  });
+
+  it('limits the groups to some platforms and drops an empty group', () => {
+    expect(u.platformGroups(['wii', 'ps5'], ['ps5', 'ps4', 'pc'])).toEqual([[null, ['ps5']], ['PlayStation', ['ps4']], ['', ['pc']]]);
+    expect(u.platformGroups(['wii'], ['wii'])).toEqual([[null, ['wii']]]);
+  });
+
+  it('has a short name for a mark', () => {
+    const short = ['n64', 'game_boy_advance', 'game_boy_color', 'game_boy', 'ps5', 'wii_u'].map(u.platformShort);
+    expect(short).toEqual(['N64', 'GBA', 'GBC', 'GB', 'PS5', 'Wii U']);
+    expect(u.platformShort('other')).toBe('');
+    expect(u.platformShort('atari_2600')).toBe('');
+  });
+
   it('names each platform, and any other value as Other platform', () => {
     expect(u.PLATFORMS.map((p) => u.platformLabel(p))).toEqual([
       'PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP',

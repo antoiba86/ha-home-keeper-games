@@ -212,6 +212,7 @@
   "format.kind_physical": "Fyysinen",
   "format.kind_digital": "Digitaalinen",
   "copy.platform_other": "Muu alusta",
+  "platform.mine": "Kirjastossasi",
   "format.kind_other": "Muu",
   "import.action_error": "Virhe",
   "import.action_existing": "Jo kirjastossa",

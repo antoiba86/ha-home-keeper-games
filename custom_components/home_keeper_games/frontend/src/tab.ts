@@ -12,6 +12,7 @@ import { renderKeepFocus } from './dom';
 import { setLanguage, t, tn } from './i18n';
 import { ensureMarkdown, wireMarkdown } from './markdown';
 import { wireCovers } from './markup';
+import { wirePickers } from './picker';
 import { camLogLines, logCam, Scanner } from './scanner';
 import { STYLES } from './styles';
 import { gamesPath, progressTarget, renderGame, renderGames } from './tab-games';
@@ -146,6 +147,7 @@ export class HomeKeeperGamesTab extends HTMLElement {
     this._root.innerHTML = `<style>${STYLES}</style><div class="hkl-root" id="main"></div><div id="dlg"></div>`;
     this._main = this._root.getElementById('main')!;
     this._dlg = this._root.getElementById('dlg')!;
+    wirePickers(this._root);
     this._root.addEventListener('click', (ev) => this._onClick(ev as MouseEvent));
     this._root.addEventListener('change', (ev) => void this._onChange(ev));
     this._root.addEventListener('input', (ev) => this._onInput(ev));

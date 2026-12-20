@@ -212,6 +212,7 @@
   "format.kind_physical": "Fysisk",
   "format.kind_digital": "Digital",
   "copy.platform_other": "Anden platform",
+  "platform.mine": "I dit bibliotek",
   "format.kind_other": "Andet",
   "import.action_error": "Fejl",
   "import.action_existing": "Findes i biblioteket",

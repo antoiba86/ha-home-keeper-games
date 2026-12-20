@@ -212,6 +212,7 @@
   "format.kind_physical": "Fysiek",
   "format.kind_digital": "Digitaal",
   "copy.platform_other": "Ander platform",
+  "platform.mine": "In je bibliotheek",
   "format.kind_other": "Anders",
   "import.action_error": "Fout",
   "import.action_existing": "Al in de bibliotheek",

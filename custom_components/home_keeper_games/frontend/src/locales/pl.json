@@ -224,6 +224,7 @@
   "format.kind_physical": "Fizyczna",
   "format.kind_digital": "Cyfrowa",
   "copy.platform_other": "Inna platforma",
+  "platform.mine": "W twojej bibliotece",
   "format.kind_other": "Inny",
   "import.action_error": "Błąd",
   "import.action_existing": "Już w bibliotece",

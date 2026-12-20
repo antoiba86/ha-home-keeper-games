@@ -12,6 +12,8 @@ import {
   navBar,
   options,
   personDot,
+  platformAdder,
+  platformMarks,
   statusLabel,
   statusPill,
 } from './markup';
@@ -80,13 +82,19 @@ function firstShelf(ctx: ViewCtx, game: Game): string | null {
   return copies.find((c) => c.shelf_id)?.shelf_id ?? null;
 }
 
+/** The consoles of the copies of a game. `other` names no console, so it has no mark. */
+function gamePlatforms(ctx: ViewCtx, game: Game): Platform[] {
+  return copyPlatforms(ctx.idx.copiesByGame.get(game.id) ?? []).filter((p) => p !== 'other');
+}
+
 function tile(ctx: ViewCtx, game: Game): string {
   const path = `/games/${encodeURIComponent(game.id)}`;
   const loc = game.owned ? shortLocation(ctx.idx, firstShelf(ctx, game)) || t('common.no_shelf') : '';
   const badge = game.cover?.kind === 'custom' ? `<span class="hkl-cover-badge">${escapeHTML(t('game.custom_cover'))}</span>` : '';
+  const plats = gamePlatforms(ctx, game);
   return `<a class="hkl-tile" href="${escapeHTML(href(path))}" data-act="nav" data-path="${escapeHTML(path)}" data-k="b-${escapeHTML(game.id)}">
-    ${cover(game, 'tile', badge)}
-    <span class="hkl-tile-title">${escapeHTML(game.title)}</span>
+    ${cover(game, 'tile', badge + platformMarks(plats))}
+    <span class="hkl-tile-title">${escapeHTML(game.title)}</span>${plats.length ? `<span class="hkl-sr">${escapeHTML(plats.map(platformLabel).join(', '))}</span>` : ''}
     <span class="hkl-tile-author">${escapeHTML(gameByline(game))}</span>
     <span class="hkl-tile-meta">${loc ? `<span class="hkl-loc">${escapeHTML(loc)}</span>` : ''}${game.wishlist ? `<span class="hkl-loc">${escapeHTML(t('nav.wishlist'))}</span>` : ''}</span>
     <span class="hkl-tile-readers">${readerDots(ctx, game)}</span>
@@ -100,7 +108,7 @@ function row(ctx: ViewCtx, game: Game): string {
   const loc = game.owned ? shortLocation(ctx.idx, firstShelf(ctx, game)) || t('common.no_shelf') : t('game.not_owned');
   return `<a class="hkl-row" href="${escapeHTML(href(path))}" data-act="nav" data-path="${escapeHTML(path)}" data-k="b-${escapeHTML(game.id)}">
     ${cover(game, 'thumb')}
-    <span class="hkl-row-main"><span class="hkl-row-title">${escapeHTML(game.title)}</span><span class="hkl-row-sub">${escapeHTML(gameByline(game))}</span><span class="hkl-row-loc">${escapeHTML(loc)}</span></span>
+    <span class="hkl-row-main"><span class="hkl-row-title">${escapeHTML(game.title)}</span><span class="hkl-row-sub">${escapeHTML(gameByline(game))}</span><span class="hkl-row-loc">${platformMarks(gamePlatforms(ctx, game))}${escapeHTML(loc)}</span></span>
     <span class="hkl-row-dots">${readerDots(ctx, game)}${loanPill(ctx, game)}</span>
     ${statusPill(statusOf(game, ctx.me))}
   </a>`;
@@ -304,9 +312,7 @@ function progressSection(ctx: ViewCtx, game: Game): string {
     })
     .join('');
   const rest = PLATFORMS.filter((p) => !chips.includes(p));
-  const add = rest.length
-    ? `<select class="hkl-plat-add" data-chg="progress-platform" data-k="pp-add" aria-label="${escapeHTML(t('game.add_platform'))}"><option value="">+ ${escapeHTML(t('game.platform'))}</option>${options(rest.map((p): [string, string] => [p, platformLabel(p)]), null)}</select>`
-    : '';
+  const add = rest.length ? platformAdder(ctx.lib, rest) : '';
   const seg = PLAY_STATUSES.map((s) => {
     const on = st === s;
     return `<button class="hkl-seg${on ? ' on' : ''}" data-act="set-status" data-value="${s}" data-k="rs-${s}" aria-pressed="${on}">${on ? ICONS.check : ''}${escapeHTML(statusLabel(s))}</button>`;

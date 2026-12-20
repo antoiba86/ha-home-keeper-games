@@ -12,7 +12,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { library } from './ha-ws';
-import { adminState, gameByTitle, gamesWithCode, fakeCamera, fakeIgdbCovers, libraryTab, noServiceWorker, openCard, openTab } from './tests/helpers';
+import { adminState, gameByTitle, gamesWithCode, fakeCamera, fakeIgdbCovers, libraryTab, noServiceWorker, openCard, openTab, pickPlatform } from './tests/helpers';
 import { PHONE } from './viewports';
 
 const SHOT_DIR = resolve(__dirname, process.env.SHOT_DIR || '../../docs/images');
@@ -70,7 +70,15 @@ async function openCopyDialog(page: Page): Promise<void> {
   const tab = libraryTab(page);
   await tab.locator('[data-k^="ec-"]').first().click();
   // A retro console, to show that the menu has more than the consoles of today.
-  await tab.locator('.hkl-dialog [name="platform"]').selectOption({ label: 'Game Boy Advance' });
+  await pickPlatform(tab, 'd-platform', 'game_boy_advance');
+}
+
+/** Open the platform menu of the copy dialog, from its first item. */
+async function openPlatformMenu(page: Page): Promise<void> {
+  const tab = libraryTab(page);
+  await tab.locator('[data-k="d-platform-btn"]').click();
+  await page.keyboard.press('Home');
+  await expect(tab.locator('.hkl-pick-head').first()).toBeInViewport();
 }
 
 async function deleteScanned(): Promise<void> {
@@ -93,7 +101,7 @@ async function scanSession(page: Page, missShot: string, detailsShot?: string, s
   await tab.locator('[data-k="m-manual"]').check();
   await expect(tab.locator('[data-k="m-manual"]')).toBeChecked();
   // Each copy that the scan adds gets the platform and the format of the setup.
-  await tab.locator('[data-k="sc-platform"]').selectOption('switch');
+  await pickPlatform(tab, 'sc-platform', 'switch');
   if (setupShot) await shot(page, setupShot);
   await tab.locator('[data-k="scan-start"]').click();
   for (const code of SCAN_CODES) {
@@ -183,6 +191,8 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   // The copy dialog: the platform, the format, the store, the region, the edition and the barcode.
   await openCopyDialog(page);
   await shot(page, 'copy-dialog-desktop');
+  await openPlatformMenu(page);
+  await shot(page, 'platform-menu-desktop');
 
   // The Lend dialog after an error: the error line shows and the typed text stays.
   await page.setViewportSize(DESKTOP_SHOT);
@@ -254,6 +264,8 @@ test('capture the Library screenshots', async ({ page, browser }) => {
 
   await openCopyDialog(page);
   await shot(page, 'copy-dialog-mobile');
+  await openPlatformMenu(page);
+  await shot(page, 'platform-menu-mobile');
 
   await openLendError(page);
   await shot(page, 'dialog-error-mobile');

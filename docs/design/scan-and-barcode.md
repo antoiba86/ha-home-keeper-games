@@ -8,7 +8,7 @@ implements:
   - custom_components/home_keeper_games/barcode.py
   - custom_components/home_keeper_games/barcode_client.py
 related: [covers, store-models, frontend-tab-card, loans-home-keeper]
-source_hash: d863b6246200
+source_hash: 14c56e754a11
 ---
 
 # Scan and barcode

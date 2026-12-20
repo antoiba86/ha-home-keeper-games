@@ -17,7 +17,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { library } from './ha-ws';
-import { adminState, fakeIgdbCovers, gameByTitle, gamesWithCode, noServiceWorker, openCard, openTab, restoreProgress } from './tests/helpers';
+import { adminState, fakeIgdbCovers, gameByTitle, gamesWithCode, noServiceWorker, openCard, openTab, restoreProgress, pickPlatform } from './tests/helpers';
 import { DESKTOP } from './viewports';
 
 const OUT = process.env.VIDEO_DIR || '/tmp/home-keeper-games-video';
@@ -89,7 +89,7 @@ test('record the Library walkthrough', async ({ browser }) => {
     await beat(page);
 
     // 3a. Each platform has its own progress: add a PC chip, then go back to PS4.
-    await tab.locator('[data-k="pp-add"]').selectOption('pc');
+    await pickPlatform(tab, 'pp-add', 'pc');
     await expect(tab.locator('[data-k="pp-pc"]')).toHaveAttribute('aria-pressed', 'true');
     await beat(page, 2);
     await tab.locator('[data-k="pp-ps4"]').click();
@@ -101,7 +101,13 @@ test('record the Library walkthrough', async ({ browser }) => {
     await editCopy.scrollIntoViewIfNeeded();
     await editCopy.click();
     const copyDialog = tab.locator('.hkl-dialog');
-    await expect(copyDialog.locator('[name="platform"]')).toBeVisible();
+    // The platform menu starts with the consoles of the library. Then come the brands.
+    await copyDialog.locator('[data-k="d-platform-btn"]').click();
+    await expect(copyDialog.locator('.hkl-pick-head').first()).toHaveText('In your library');
+    await beat(page, 2);
+    await copyDialog.locator('[data-value="game_boy_advance"]').scrollIntoViewIfNeeded();
+    await beat(page);
+    await copyDialog.locator('[data-value="game_boy_advance"]').click();
     await beat(page, 2);
     await copyDialog.locator('[data-k="d-cancel"]').click();
     await expect(copyDialog).toHaveCount(0);
@@ -118,7 +124,7 @@ test('record the Library walkthrough', async ({ browser }) => {
     await tab.locator('[data-k="m-manual"]').check();
     await expect(tab.locator('[data-k="m-manual"]')).toBeChecked();
     // Each copy that the scan adds gets the platform and the format of the setup.
-    await tab.locator('[data-k="sc-platform"]').selectOption('switch');
+    await pickPlatform(tab, 'sc-platform', 'switch');
     await beat(page);
     await tab.locator('[data-k="scan-start"]').click();
     await expect(tab.locator('[data-k="barcode-input"]')).toBeVisible();

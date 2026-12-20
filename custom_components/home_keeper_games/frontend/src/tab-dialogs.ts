@@ -3,7 +3,7 @@
 // view, so a data push does not clear what the user types.
 
 import { t } from './i18n';
-import { formatOptions, ICONS, options, personOptions, platformOptions, shelfOptions } from './markup';
+import { formatOptions, ICONS, options, personOptions, platformField, shelfOptions } from './markup';
 import type { ViewCtx } from './tab-types';
 import type { Candidate, Copy } from './types';
 import { escapeHTML, locationLabel, PLATFORMS, platformLabel } from './utils';
@@ -63,7 +63,7 @@ function copyFields(ctx: ViewCtx, copy: Copy | null): string {
   const conditions: Array<[string, string]> = [['', t('common.none')], ...['new', 'fine', 'good', 'fair', 'poor'].map((c): [string, string] => [c, t(`condition.${c}`)])];
   return `<div class="hkl-fields">
     ${field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, copy?.shelf_id ?? null)}</select>`)}
-    ${field(t('copy.platform'), `<select name="platform" data-k="d-platform">${platformOptions(copy?.platform ?? 'other')}</select>`)}
+    ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', copy?.platform ?? 'other')}
     ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions(copy?.format ?? 'physical')}</select>`)}
     ${field(t('copy.storefront'), text('storefront', copy?.storefront))}
     ${field(t('copy.region'), text('region', copy?.region), 'small')}
@@ -105,7 +105,7 @@ function scanTitleBody(ctx: ViewCtx, d: Extract<Dialog, { kind: 'scan-title' }>)
           ${field(t('game.franchise'), text('franchise'), 'wide')}
           ${field(t('game.genres'), text('genres'), 'wide')}
           ${field(t('game.release_date'), text('release_date'), 'small')}
-          ${field(t('copy.platform'), `<select name="platform" data-k="d-platform">${platformOptions(copy?.platform ?? 'other')}</select>`)}
+          ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', copy?.platform ?? 'other')}
           ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions(copy?.format ?? 'physical')}</select>`)}
           <label class="hkl-btn outline hkl-miss-cover">${ICONS.camera}<input class="hkl-sr" type="file" name="cover" accept="image/jpeg,image/png,image/webp" capture="environment" data-chg="miss-cover" data-k="d-cover" /><span data-k="d-cover-name">${escapeHTML(t('scan.miss_cover'))}</span></label>
         </div>
@@ -130,10 +130,7 @@ function candidateRow(c: Candidate, d: IgdbDialog): string {
 }
 
 function igdbBody(ctx: ViewCtx, d: IgdbDialog): DialogBody {
-  const platforms: Array<[string, string]> = [
-    ['', t('igdb.any_platform')],
-    ...PLATFORMS.filter((p) => p !== 'other').map((p): [string, string] => [p, platformLabel(p)]),
-  ];
+  const known = PLATFORMS.filter((p) => p !== 'other');
   const status = (text: string) => `<p class="hkl-muted" data-k="d-igdb-status">${escapeHTML(text)}</p>`;
   const list = d.searching
     ? status(t('igdb.searching'))
@@ -146,7 +143,7 @@ function igdbBody(ctx: ViewCtx, d: IgdbDialog): DialogBody {
     submit: t('igdb.use'),
     html: `<div class="hkl-igdb-search">
         ${field(t('igdb.search'), `<input name="igdb_query" value="${escapeHTML(d.query)}" data-k="d-igdb-query" data-input="igdb-query" autocomplete="off" enterkeyhint="search" />`, 'wide')}
-        ${field(t('copy.platform'), `<select name="igdb_platform" data-k="d-igdb-platform">${options(platforms, d.platform)}</select>`)}
+        ${platformField(ctx.lib, t('copy.platform'), 'd-igdb-platform', 'name="igdb_platform"', d.platform, t('igdb.any_platform'), known)}
         <button type="button" class="hkl-btn outline" data-act="igdb-search" data-k="d-igdb-search"${d.searching ? ' disabled' : ''}>${escapeHTML(t('igdb.search_action'))}</button>
       </div>
       <div class="hkl-igdb-list" role="radiogroup" aria-label="${escapeHTML(t('igdb.results'))}" aria-busy="${d.searching}">${list}</div>
@@ -164,7 +161,7 @@ function body(ctx: ViewCtx, d: Dialog, areas: Array<[string, string]>): DialogBo
           ${check('own', t('dialog.own_copy'), true)}
           <div class="hkl-fields">
             ${field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, null)}</select>`)}
-            ${field(t('copy.platform'), `<select name="platform" data-k="d-platform">${platformOptions('other')}</select>`)}
+            ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', 'other')}
             ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions('physical')}</select>`)}
           </div>`,
       };
@@ -235,14 +232,13 @@ function body(ctx: ViewCtx, d: Dialog, areas: Array<[string, string]>): DialogBo
       const games = [...ctx.lib.games]
         .sort((a, b) => a.title.localeCompare(b.title))
         .map((g): [string, string] => [g.id, g.title]);
-      const platforms: Array<[string, string]> = [['', t('playlog.platform_auto')], ...PLATFORMS.map((p): [string, string] => [p, platformLabel(p)])];
       return {
         title: t('playlog.log_session'),
         submit: t('action.add'),
         html: `${field(t('common.person'), `<select name="person_id" data-k="d-person">${personOptions(ctx.lib, d.personId)}</select>`)}
           ${field(t('playlog.game'), `<select name="game_id" required data-k="d-game">${options(games, games[0]?.[0] ?? '')}</select>`, 'wide')}
           <div class="hkl-fields">
-            ${field(t('game.platform'), `<select name="platform" data-k="d-platform">${options(platforms, '')}</select>`)}
+            ${platformField(ctx.lib, t('game.platform'), 'd-platform', 'name="platform"', '', t('playlog.platform_auto'))}
             ${field(t('playlog.minutes'), text('minutes', '', 'type="number" min="1" max="1440" required inputmode="numeric"'), 'small')}
             ${field(t('playlog.date'), text('date', ctx.today, 'type="date"'), 'small')}
           </div>`,
@@ -281,7 +277,7 @@ function body(ctx: ViewCtx, d: Dialog, areas: Array<[string, string]>): DialogBo
         submit: t('action.save'),
         html: `<p><b>${escapeHTML(b?.title ?? '')}</b></p><div class="hkl-fields">
           ${field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, null)}</select>`)}
-          ${field(t('copy.platform'), `<select name="platform" data-k="d-platform">${platformOptions('other')}</select>`)}
+          ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', 'other')}
             ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions('physical')}</select>`)}
         </div>`,
       };
