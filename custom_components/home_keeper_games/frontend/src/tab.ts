@@ -63,6 +63,7 @@ function freshImport(personId: string | null): ImportState {
     rowCount: 0,
     importReview: true,
     replaceProgress: false,
+    updateExisting: false,
     summary: null,
     busy: false,
     error: '',
@@ -1243,6 +1244,7 @@ export class HomeKeeperGamesTab extends HTMLElement {
       shelf_id: s.shelfId || null,
       import_review: s.importReview,
       replace_progress: s.replaceProgress,
+      update_existing: s.updateExisting,
       dry_run: dryRun,
     };
   }
@@ -1289,7 +1291,8 @@ export class HomeKeeperGamesTab extends HTMLElement {
   private async _export(): Promise<void> {
     try {
       const res = await this._api!.exportCsv({ person_id: this._ui.exportPerson || undefined });
-      const blob = new Blob([res.content], { type: 'text/csv;charset=utf-8' });
+      // With this mark at the start, a spreadsheet app reads the accents correctly.
+      const blob = new Blob(['\ufeff', res.content], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

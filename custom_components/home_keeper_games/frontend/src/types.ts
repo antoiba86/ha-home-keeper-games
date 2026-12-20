@@ -281,6 +281,8 @@ export interface ImportRow {
   action: 'new' | 'existing' | 'title_match' | 'error';
   /** The error text, or '' for a row with no error. */
   message: string;
+  /** The fields that an update changes, with the name of the column. */
+  changes?: Array<{ field: string; old: string; new: string }>;
 }
 
 /** The `import_csv` reply. `rows` holds the first 200 rows; `truncated` says there are more. */

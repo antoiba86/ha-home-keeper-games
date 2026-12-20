@@ -1002,6 +1002,10 @@
           "name": "Fortschritt ersetzen",
           "description": "Den vorhandenen Fortschritt ersetzen."
         },
+        "update_existing": {
+          "name": "Vorhandene Spiele aktualisieren",
+          "description": "Die Spiele und Exemplare aktualisieren, deren ID in der Datei steht. Eine leere Zelle ändert nichts."
+        },
         "dry_run": {
           "name": "Probelauf",
           "description": "Nur die Änderungen des Imports melden."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "Der CSV-Text hat keine Spalte {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Der Import kann diesen Wert der Spalte {column} nicht verwenden: {value}"
     },
     "upload_requires_user": {
       "message": "Ein Upload braucht einen angemeldeten Benutzer."

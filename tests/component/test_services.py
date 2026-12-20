@@ -6,6 +6,7 @@ import pytest
 from homeassistant.exceptions import ServiceValidationError, Unauthorized
 from pytest_homeassistant_custom_component.common import async_capture_events
 
+from custom_components.home_keeper_games import services
 from custom_components.home_keeper_games.api_surface import SERVICES
 
 ALICE = "p_alice"
@@ -398,6 +399,62 @@ async def test_wishlist_services(hass, setup_entry, call) -> None:
     assert len(removed) == 2
 
 
+async def test_import_updates_games_and_copies(hass, setup_entry, call) -> None:
+    for title in ("Alpha", "Beta", "Gamma"):
+        game = (await call("add_game", {"title": title}))["game"]
+        await call("add_copy", {"game_id": game["id"], "price": 20, "platform": "wii"})
+    content = (await call("export_csv", {}))["content"]
+    edited = content.replace("Gamma", "Gamma 2").replace("\r\n", "\n")
+    data = {"content": edited, "person_id": BOB}
+    store = setup_entry.runtime_data.store
+    games = {g["title"] for g in store.state["games"].values()}
+
+    # Off by default: the row matches its game and changes nothing.
+    plain = await call("import_csv", data)
+    assert plain["counts"]["existing"] == 3 and plain["counts"]["games_updated"] == 0
+    assert {g["title"] for g in store.state["games"].values()} == games
+
+    dry = await call("import_csv", {**data, "update_existing": True, "dry_run": True})
+    assert dry["counts"]["games_updated"] == 1
+    # The row with the change is first.
+    assert dry["rows"][0]["changes"] == [
+        {"field": "title", "old": "Gamma", "new": "Gamma 2"}
+    ]
+    assert [r["line"] for r in dry["rows"]] == [3, 1, 2]
+    assert {g["title"] for g in store.state["games"].values()} == games
+
+    done = async_capture_events(hass, EVENT("import_completed"))
+    broken = edited.replace(",20,", ",abc,", 1)
+    reply = await call(
+        "import_csv", {**data, "content": broken, "update_existing": True}
+    )
+    await hass.async_block_till_done()
+    assert {g["title"] for g in store.state["games"].values()} == {
+        "Alpha",
+        "Beta",
+        "Gamma 2",
+    }
+    assert done[0].data["games_updated"] == 1 and done[0].data["errors"] == 1
+    bad = next(r for r in reply["rows"] if r["action"] == "error")
+    assert "price" in bad["message"] and "abc" in bad["message"]
+
+
+async def test_import_preview_shows_every_change(
+    hass, setup_entry, call, monkeypatch
+) -> None:
+    monkeypatch.setattr(services, "MAX_IMPORT_ROW_RESULTS", 1)
+    for title in ("Alpha", "Beta", "Gamma"):
+        await call("add_game", {"title": title})
+    content = (await call("export_csv", {}))["content"]
+    edited = content.replace("Alpha", "Alpha 2").replace("Gamma", "Gamma 2")
+    data = {"content": edited, "person_id": BOB, "dry_run": True}
+    reply = await call("import_csv", {**data, "update_existing": True})
+    assert [r["title"] for r in reply["rows"]] == ["Alpha 2", "Gamma 2"]
+    assert reply["truncated"] is True
+    reply = await call("import_csv", data)
+    assert len(reply["rows"]) == 1 and reply["truncated"] is True
+
+
 async def test_import_and_export(hass, setup_entry, call) -> None:
     shelf = await _shelf(call)
     csv_text = (
@@ -428,6 +485,8 @@ async def test_import_and_export(hass, setup_entry, call) -> None:
         "existing": 0,
         "new": 2,
         "title_match": 0,
+        "games_updated": 0,
+        "copies_updated": 0,
     }
     assert dry["rows"][0] == {
         "line": 1,
@@ -435,6 +494,7 @@ async def test_import_and_export(hass, setup_entry, call) -> None:
         "barcode": "9780441013593",
         "game_id": dry["rows"][0]["game_id"],
         "action": "new",
+        "changes": [],
         "message": "",
     }
     assert setup_entry.runtime_data.store.state["games"] == {}
@@ -475,7 +535,6 @@ async def test_import_and_export(hass, setup_entry, call) -> None:
 
 
 async def test_service_without_a_loaded_entry(hass, setup_entry, call) -> None:
-    from custom_components.home_keeper_games import services
 
     await hass.config_entries.async_unload(setup_entry.entry_id)
     with pytest.raises(ServiceValidationError) as info:

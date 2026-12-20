@@ -1002,6 +1002,10 @@
           "name": "Substituir progrés",
           "description": "Substituir el progrés que ja existeix."
         },
+        "update_existing": {
+          "name": "Actualitza els jocs existents",
+          "description": "Actualitza els jocs i els exemplars amb l'ID al fitxer. Una cel·la buida no canvia res."
+        },
         "dry_run": {
           "name": "Prova",
           "description": "Només informa dels canvis de la importació."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "El text CSV no té la columna {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "La importació no pot fer servir aquest valor de la columna {column}: {value}"
     },
     "upload_requires_user": {
       "message": "Una pujada necessita un usuari amb la sessió iniciada."

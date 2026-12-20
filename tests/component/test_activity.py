@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+import pytest
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import (
@@ -18,6 +19,12 @@ BOB = "p_bob"
 PS5 = "media_player.ps5"
 EVENT = "home_keeper_games_{}".format
 HADES = {"media_title": "Hades", "media_content_id": "PPSA01"}
+
+
+@pytest.fixture(autouse=True)
+def _noon(freezer) -> None:
+    """Start at noon in the time zone of the tests, so that no test passes midnight."""
+    freezer.move_to("2026-12-19T20:00:00+00:00")
 
 
 async def _watch(hass, entry, *consoles: dict) -> None:

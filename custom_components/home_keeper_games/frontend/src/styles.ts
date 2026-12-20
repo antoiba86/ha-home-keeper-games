@@ -168,6 +168,7 @@ button { font: inherit; color: inherit; }
 .hkl-banner-text span { color: var(--hkl-muted); font-size: 13px; }
 .hkl-banner-acts { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .hkl-note { border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.hkl-note.info { margin: 0; background: var(--hkl-tonal); color: var(--hkl-tonal-ink); }
 .hkl-note.ok { background: var(--hkl-ok-soft); color: var(--hkl-ok-ink); }
 .hkl-note.warn { background: var(--hkl-warn-soft); color: var(--hkl-warn-ink); }
 .hkl-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--hkl-tonal); border-top-color: var(--hkl-primary); animation: hkl-spin 1s linear infinite; flex: 0 0 auto; }
@@ -219,6 +220,7 @@ button { font: inherit; color: inherit; }
 .hkl-grade-dot.bronze { background: var(--hkl-trophy-bronze); }
 .hkl-trophy { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-variant-numeric: tabular-nums; }
 .hkl-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--hkl-muted); flex: 1 1 180px; min-width: 0; }
+.hkl-change { overflow-wrap: anywhere; }
 .hkl-pick { position: relative; min-width: 0; color: var(--hkl-text); }
 .hkl-pick-box { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border: 1px solid var(--hkl-outline); border-radius: 8px; background: var(--hkl-surface); font: 14px var(--hkl-font); cursor: pointer; user-select: none; }
 .hkl-pick-box span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -324,6 +326,9 @@ button { font: inherit; color: inherit; }
 
 /* Tables */
 .hkl-tablewrap { overflow-x: auto; }
+/* A full dialog scrolls. Its tables keep their height, and a long list scrolls alone. */
+.hkl-dialog > .hkl-tablewrap, .hkl-dialog > .hkl-details { flex: none; }
+.hkl-details .hkl-tablewrap { max-height: 360px; overflow-y: auto; }
 .hkl-table { width: 100%; border-collapse: collapse; }
 .hkl-table th, .hkl-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hkl-divider); vertical-align: middle; }
 .hkl-table th { font-size: 12px; font-weight: 500; color: var(--hkl-muted); }

@@ -8,6 +8,9 @@ Import has 2 steps:
    result for each row. It changes no argument, so a dry run is the same call
    with the result thrown away.
 
+With the cells of :func:`read_cells`, ``apply_import`` also updates the games and
+the copies whose id is in the file (:func:`_plan_update`).
+
 Export writes every game and copy field. The ``platform`` column is the
 platform of the copy and of the progress on the row. ``rows_from_state`` makes
 the rows, and ``write(rows)`` writes them, so ``parse(write(rows))`` gives the
@@ -41,6 +44,8 @@ from .models import (
     find_shelf_by_path,
     location_path,
     title_key,
+    update_copy,
+    update_game,
 )
 
 LIBRARY_COLUMNS = (
@@ -165,9 +170,16 @@ def _int(value: str) -> int | None:
     return None
 
 
+_DECIMAL_COMMA_RE = re.compile(r"\d+,\d{1,2}")
+
+
 def _float(value: str) -> float | None:
+    value = value.strip()
+    if _DECIMAL_COMMA_RE.fullmatch(value):
+        # A spreadsheet app writes 12,50 in many languages.
+        value = value.replace(",", ".")
     try:
-        number = float(value.strip())
+        number = float(value)
     except ValueError:
         return None
     return number if number == number and abs(number) != float("inf") else None
@@ -206,7 +218,11 @@ def _rating(value: str) -> int | None:
 def _reader(text: str) -> csv.DictReader[str]:
     if text.startswith("﻿"):
         text = text[1:]
-    return csv.DictReader(io.StringIO(text, newline=""))
+    # A spreadsheet app writes ``;`` between the cells in many languages.
+    head = text.split("\n", 1)[0].strip()
+    names = [name.strip('"') for name in head.split(";")]
+    delimiter = ";" if len(names) > 1 and "title" in names else ","
+    return csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
 
 
 def _rows(text: str, required: str) -> list[dict[str, Any]]:
@@ -306,6 +322,209 @@ def parse(text: str) -> list[dict[str, Any]]:
 # ── Import ───────────────────────────────────────────────────────────────────
 
 
+def read_cells(text: str) -> list[dict[str, str]]:
+    """The text of each cell of CSV *text*, by column: 1 dict for each row.
+
+    An update needs the text. The rows of :func:`parse` do not show the difference
+    between an empty cell and a cell that the reader does not understand.
+    """
+    return [
+        {column: _cell(raw, column) for column in LIBRARY_COLUMNS}
+        for raw in _rows(text, "title")
+    ]
+
+
+# ── Updates ──────────────────────────────────────────────────────────────────
+
+# A day and a month in front of a year, as a spreadsheet app writes a date.
+_LOCAL_DATE_RE = re.compile(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})")
+# A long number after a spreadsheet app made it short, such as 5.02629E+12.
+_SHORT_NUMBER_RE = re.compile(r"\d([.,]\d+)?E\+\d+", re.IGNORECASE)
+# What a text has in the place of a letter that was saved in another encoding.
+_BROKEN_LETTER = "\ufffd"
+# The most characters of a value in the list of changes and in an error.
+_SHOWN = 100
+
+
+def _unusable(column: str, value: str) -> LibraryError:
+    return LibraryError("csv_cell_unusable", column=column, value=value[:_SHOWN])
+
+
+def _cell_text(value: Any) -> str:
+    """The text that the export writes for *value*, as :func:`_cell` reads it."""
+    if isinstance(value, bool):
+        return _bool_text(value)
+    if isinstance(value, list):
+        return LIST_SEP.join(value).strip()
+    return _num(value).strip()
+
+
+def _update_date(column: str, value: str, old: str | None) -> str:
+    """The date of a cell as ``YYYY-MM-DD``.
+
+    A spreadsheet app can write 2026-03-05 as 05/03/2026 or as 3/5/2026. If *old* is
+    1 of the 2 readings, the date did not change. Else only a date with 1 reading
+    is taken.
+    """
+    iso = _date(value)
+    if iso:
+        return iso
+    match = _LOCAL_DATE_RE.fullmatch(value)
+    if match:
+        first, second, year = match.groups()
+        found = {
+            day
+            for day in (
+                _date(f"{year}-{second}-{first}"),
+                _date(f"{year}-{first}-{second}"),
+            )
+            if day
+        }
+        if old in found:
+            return str(old)
+        if len(found) == 1:
+            return found.pop()
+    raise _unusable(column, value)
+
+
+def _update_value(column: str, value: str, old: Any) -> Any:
+    """The new value of a field from the text of its cell. *old* means no change."""
+    if value == _cell_text(old):
+        return old
+    if _BROKEN_LETTER in value:
+        raise _unusable(column, value)
+    if column in ("genres", "tags"):
+        return _split(value, LIST_SEP.strip())
+    if column == "acquired" or (
+        column == "release_date" and _LOCAL_DATE_RE.fullmatch(value)
+    ):
+        return _update_date(column, value, old)
+    if column == "steelbook":
+        if value.casefold() not in ("true", "yes", "1", "false", "no", "0"):
+            raise _unusable(column, value)
+        return _bool_cell(value)
+    if column == "barcode":
+        if _SHORT_NUMBER_RE.fullmatch(value):
+            raise _unusable(column, value)
+        # A spreadsheet app removes the zeros at the start of a number.
+        return old if old and value == old.lstrip("0") else value
+    if column in ("price", "value", "igdb_id"):
+        number = _int(value) if column == "igdb_id" else _money_cell(value)
+        if number is None:
+            raise _unusable(column, value)
+        return number
+    return value
+
+
+def _patch(
+    columns: dict[str, str],
+    cells: dict[str, str],
+    before: dict[str, Any],
+    current: dict[str, Any],
+) -> dict[str, Any]:
+    """The fields that *cells* change. *columns* maps a field to its column.
+
+    A game has 1 row for each copy, and an admin can edit only 1 of them. So a cell
+    with the value from *before* the import is no change. 2 rows with different new
+    values are an error on the later row.
+    """
+    patch: dict[str, Any] = {}
+    for field, column in columns.items():
+        value = cells[column]
+        if not value:
+            continue
+        new = _update_value(column, value, before[field])
+        if new == before[field]:
+            continue
+        if current[field] not in (before[field], new):
+            raise _unusable(column, value)
+        patch[field] = new
+    return patch
+
+
+class _Update:
+    """The planned update of the game and the copy of a row."""
+
+    def __init__(self, game: dict[str, Any], copy: dict[str, Any] | None) -> None:
+        self.game = game
+        self.copy = copy
+        # The platform that the copy had before the import. Its progress stays there.
+        self.platform: str | None = None
+        self.changes: list[dict[str, str]] = []
+
+    def note(self, column: str, old: Any, new: Any) -> None:
+        """Add a change to the list that the preview shows."""
+        self.changes.append(
+            {
+                "field": column,
+                "old": _cell_text(old)[:_SHOWN],
+                "new": _cell_text(new)[:_SHOWN],
+            }
+        )
+
+
+def _plan_update(
+    state: dict[str, Any],
+    new: dict[str, Any],
+    cells: dict[str, str],
+    game_id: str,
+    barcodes: dict[str, str],
+    now: str,
+) -> _Update:
+    """Plan the update of a row. It changes nothing, so an error leaves the row alone.
+
+    *state* is the library before the import, and *new* has the rows so far.
+    """
+    current = new["games"][game_id]
+    patch = _patch(
+        {field: field for field in _ROW_GAME_FIELDS},
+        cells,
+        state["games"][game_id],
+        current,
+    )
+    game, changed = update_game(current, patch, now=now)
+    plan = _Update(game, None)
+    for field in changed:
+        plan.note(field, current[field], game[field])
+    before = state["copies"].get(_record_id(cells["copy_id"]))
+    if before is None:
+        return plan
+    if before["game_id"] != game_id:
+        raise _unusable("copy_id", cells["copy_id"])
+    plan.platform = before["platform"]
+    current = new["copies"][before["id"]]
+    patch = _patch({**_COPY_COLUMNS, "barcode": "barcode"}, cells, before, current)
+    path = PATH_SEP.join(location_path(state, before["shelf_id"]))
+    if cells["location"] not in ("", path.strip()):
+        shelf = find_shelf_by_path(new, cells["location"].split(PATH_SEP))
+        if shelf is None:
+            raise _unusable("location", cells["location"])
+        if patch.get("format", current["format"]) == "digital":
+            raise LibraryError("digital_copy_no_shelf")
+        patch["shelf_id"] = shelf
+    copy, changed = update_copy(current, patch)
+    if "barcode" in changed and barcodes.get(copy["barcode"], game_id) != game_id:
+        raise LibraryError("duplicate_barcode", barcode=copy["barcode"])
+    for field in changed:
+        if field == "shelf_id":
+            shelf_path = location_path(new, copy["shelf_id"])
+            plan.note("location", path, PATH_SEP.join(shelf_path))
+        else:
+            plan.note(_COPY_COLUMNS.get(field, field), current[field], copy[field])
+    if changed:
+        plan.copy = copy
+    return plan
+
+
+def _check_progress_dates(
+    row: dict[str, Any], cells: dict[str, str], old: dict[str, Any] | None
+) -> None:
+    """Read the dates of the progress of *row* as :func:`_update_date` does."""
+    for field in _ROW_DATES:
+        if cells[field]:
+            row[field] = _update_date(field, cells[field], (old or {}).get(field))
+
+
 class _Index:
     """The match keys of the games: id, the barcode of a copy, then title."""
 
@@ -382,6 +601,8 @@ COUNT_KEYS = (
     "existing",
     "new",
     "title_match",
+    "games_updated",
+    "copies_updated",
 )
 
 
@@ -391,7 +612,9 @@ def summary_of(counts: dict[str, int], kept: int) -> dict[str, int]:
         "rows": counts["rows"],
         "games_added": counts["new"],
         "games_matched": counts["existing"] + counts["title_match"],
+        "games_updated": counts["games_updated"],
         "copies_added": counts["copies"],
+        "copies_updated": counts["copies_updated"],
         "progress_set": sum(counts[status] for status in PLAY_STATUSES),
         "progress_kept": kept,
         "wishlist_added": counts["wishlist"],
@@ -408,14 +631,20 @@ def apply_import(
     import_review: bool,
     replace_progress: bool,
     now: str,
+    updates: list[dict[str, str]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
     """Apply import rows to a copy of *state*.
 
     Return ``(new_state, counts, results)``. ``counts`` has the keys of
     :data:`COUNT_KEYS` and ``progress_kept``. Each result has ``line``, ``title``,
-    ``barcode``, ``game_id`` and ``action`` (``new``, ``existing``,
-    ``title_match`` or ``error``). An error result also has ``error`` (a
+    ``barcode``, ``game_id``, ``action`` (``new``, ``existing``,
+    ``title_match`` or ``error``) and ``changes``: the ``field``, ``old`` and
+    ``new`` text of each updated field. An error result also has ``error`` (a
     translation key) and ``placeholders``.
+
+    *updates* is the result of :func:`read_cells`. With it, a row with the id of a
+    game in the library updates the game and its copy. An empty cell changes
+    nothing, and no update removes a value.
     """
     new = clone(state)
     index = _Index(new["games"], new["copies"].values())
@@ -427,14 +656,19 @@ def apply_import(
     counts["rows"] = len(rows)
     counts["progress_kept"] = 0
     results: list[dict[str, Any]] = []
-    for row in rows:
+    updated_games: set[str] = set()
+    updated_copies: set[str] = set()
+    for number, row in enumerate(rows):
         result: dict[str, Any] = {
             "line": row["line"],
             "title": row["title"],
             "barcode": row["barcode"],
             "game_id": None,
             "action": ACTION_NEW,
+            "changes": [],
         }
+        plan: _Update | None = None
+        cells = updates[number] if updates is not None else None
         try:
             # Check the copy first, so a row with a bad copy changes no record.
             copy_data = row.get("copy") or {}
@@ -449,6 +683,8 @@ def apply_import(
                 game_id = game["id"]
                 if row["tags"]:
                     counts["tags"] += 1
+            elif cells is not None and row["game_id"] in state["games"]:
+                plan = _plan_update(state, new, cells, game_id, index.barcode, now)
             else:
                 game = new["games"][game_id]
                 extra = [t for t in row["tags"] if t not in game["tags"]]
@@ -458,16 +694,34 @@ def apply_import(
             owner = index.barcode.get(row["barcode"] or "")
             if row["copy"] is not None and owner not in (None, game_id):
                 raise LibraryError("duplicate_barcode", barcode=row["barcode"])
+            platform = row["platform"] or DEFAULT_PLATFORM
+            if plan is not None:
+                platform = plan.platform or platform
+            stored = progress.get(game_id, {}).get(platform)
+            sets_progress = (
+                row["play_status"] and (game_id, platform) not in progress_done
+            )
+            writes = sets_progress and (replace_progress or not stored)
+            if cells is not None and plan is not None and writes:
+                _check_progress_dates(row, cells, stored)
             counts[action] += 1
             result["action"] = action
             result["game_id"] = game_id
+            if plan is not None:
+                result["changes"] = plan.changes
+                if plan.game != new["games"][game_id]:
+                    new["games"][game_id] = plan.game
+                    updated_games.add(game_id)
+                if plan.copy is not None:
+                    new["copies"][plan.copy["id"]] = plan.copy
+                    updated_copies.add(plan.copy["id"])
+                    index.add_barcode(plan.copy["barcode"], game_id)
             if _import_copy(new, row, game_id, shelf_id, copy_ids, owned_games, now):
                 counts["copies"] += 1
                 index.add_barcode(row["barcode"], game_id)
             # A library file has 1 row for each copy. The first row of a game
             # and a platform sets the progress on that platform.
-            platform = row["platform"] or DEFAULT_PLATFORM
-            if row["play_status"] and (game_id, platform) not in progress_done:
+            if sets_progress:
                 progress_done.add((game_id, platform))
                 rows_of_game = progress.setdefault(game_id, {})
                 if platform in rows_of_game and not replace_progress:
@@ -491,6 +745,8 @@ def apply_import(
             result["placeholders"] = err.placeholders
             counts["errors"] += 1
         results.append(result)
+    counts["games_updated"] = len(updated_games)
+    counts["copies_updated"] = len(updated_copies)
     for game_id in [g for g, rows in progress.items() if not rows]:
         del progress[game_id]
     if not progress:
@@ -711,6 +967,7 @@ __all__ = [
     "export_filename",
     "parse",
     "parse_library",
+    "read_cells",
     "rows_from_state",
     "write",
 ]

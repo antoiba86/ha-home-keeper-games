@@ -1002,6 +1002,10 @@
           "name": "Replace progress",
           "description": "Replace the progress that exists."
         },
+        "update_existing": {
+          "name": "Update existing games",
+          "description": "Update the games and the copies whose ID is in the file. An empty cell changes nothing."
+        },
         "dry_run": {
           "name": "Dry run",
           "description": "Only report the changes of the import."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "The CSV text has no {column} column."
+    },
+    "csv_cell_unusable": {
+      "message": "The import cannot use this value of the {column} column: {value}"
     },
     "upload_requires_user": {
       "message": "An upload needs a signed-in user."

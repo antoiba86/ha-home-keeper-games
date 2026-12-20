@@ -1059,6 +1059,9 @@ import_csv:
     replace_progress:
       selector:
         boolean:
+    update_existing:
+      selector:
+        boolean:
     dry_run:
       selector:
         boolean:

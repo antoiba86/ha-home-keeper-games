@@ -1002,6 +1002,10 @@
           "name": "Erstatt fremdrift",
           "description": "Erstatt fremdriften som finnes."
         },
+        "update_existing": {
+          "name": "Oppdater eksisterende spill",
+          "description": "Oppdater spillene og eksemplarene med ID i filen. En tom celle endrer ingenting."
+        },
         "dry_run": {
           "name": "Prøvekjøring",
           "description": "Rapporter bare endringene fra importen."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "CSV-teksten har ingen kolonne {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Importen kan ikke bruke denne verdien i kolonnen {column}: {value}"
     },
     "upload_requires_user": {
       "message": "En opplasting krever en innlogget bruker."

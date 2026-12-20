@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { library } from '../ha-ws';
 import { adminState, expect, openTab, test } from './helpers';
 
 /**
@@ -25,5 +26,35 @@ test.describe('Import', { tag: '@responsive' }, () => {
     expect(after.games.length).toBe(before.games.length);
     await dialog.locator('[data-k="import-cancel"]').click();
     await expect(page).toHaveURL(/\/home-keeper\/games\/games$/);
+  });
+
+  test('an update shows each change, Discard saves nothing, and Import saves it', async ({ page }) => {
+    const { game } = await library<{ game: { id: string } }>('add_game', { title: 'Update me', summary: 'Old' });
+    const summary = async () => (await adminState()).games.find((g: { id: string }) => g.id === game.id).summary;
+    const file = { name: 'edit.csv', mimeType: 'text/csv', buffer: Buffer.from(`game_id;title;summary\n${game.id};Update me;New\n`) };
+    const preview = async () => {
+      const tab = await openTab(page, '/import');
+      const dialog = tab.locator('.hkl-dialog');
+      await dialog.locator('[data-k="im-file"]').setInputFiles(file);
+      await dialog.locator('[data-k="im-update"]').check();
+      await expect(dialog.locator('.hkl-change')).toHaveText('summary: Old → New');
+      await expect(dialog.locator('[data-k="import-check"]')).toContainText('Nothing is saved yet.');
+      // The table of the counts keeps its full height, also on a phone.
+      const cut = await dialog.locator('.hkl-tablewrap').first().evaluate((el) => el.scrollHeight - el.clientHeight);
+      expect(cut).toBeLessThanOrEqual(1);
+      return dialog;
+    };
+    try {
+      let dialog = await preview();
+      await dialog.getByRole('button', { name: 'Discard' }).click();
+      await expect(page).toHaveURL(/\/home-keeper\/games\/games$/);
+      expect(await summary()).toBe('Old');
+      dialog = await preview();
+      await dialog.locator('[data-k="import-run"]').click();
+      await expect(dialog.locator('[data-k="import-done"]')).toBeVisible();
+      expect(await summary()).toBe('New');
+    } finally {
+      await library('delete_game', { game_id: game.id });
+    }
   });
 });

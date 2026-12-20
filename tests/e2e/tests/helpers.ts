@@ -196,3 +196,31 @@ export async function pickPlatform(scope: Locator, key: string, value: string): 
   // The menu that adds a progress row goes back to its first item.
   if (key !== 'pp-add') await expect(scope.locator(`[data-k="${key}-btn"]`)).toHaveText(label);
 }
+
+/**
+ * Preview an edited CSV export: 2 games with changes and 1 row with an error. The
+ * caller discards the preview, so the library does not change.
+ */
+export async function previewUpdate(page: Page): Promise<Locator> {
+  const { content } = await library<{ content: string }>('export_csv', {});
+  const [head, ...lines] = content.split('\r\n');
+  const columns = head.split(',');
+  const state = await adminState();
+  const cells = (title: string, edit: Record<string, string>) => {
+    const game = state.games.find((g: { title: string }) => g.title === title);
+    const copy = state.copies.find((c: { game_id: string }) => c.game_id === game.id);
+    return columns.map((c) => ({ game_id: game.id, copy_id: copy.id, title, ...edit })[c] ?? '').join(',');
+  };
+  const rows = [
+    cells('Hades', { price: '15', condition: 'good', tags: 'roguelike; favorite' }),
+    cells('Celeste', { platform: 'switch', edition: 'Collector' }),
+    cells('Elden Ring', { acquired: '04/06/2026' }),
+  ];
+  expect(lines.length).toBeGreaterThan(rows.length);
+  const tab = await openTab(page, '/import');
+  const dialog = tab.locator('.hkl-dialog');
+  await dialog.locator('[data-k="im-file"]').setInputFiles({ name: 'games-edited.csv', mimeType: 'text/csv', buffer: Buffer.from([head, ...rows].join('\r\n')) });
+  await dialog.locator('[data-k="im-update"]').check();
+  await expect(dialog.locator('.hkl-change').first()).toBeVisible();
+  return dialog;
+}

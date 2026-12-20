@@ -17,7 +17,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { library } from './ha-ws';
-import { adminState, fakeIgdbCovers, gameByTitle, gamesWithCode, noServiceWorker, openCard, openTab, restoreProgress, pickPlatform } from './tests/helpers';
+import { adminState, fakeIgdbCovers, gameByTitle, gamesWithCode, noServiceWorker, openCard, openTab, restoreProgress, pickPlatform, previewUpdate } from './tests/helpers';
 import { DESKTOP } from './viewports';
 
 const OUT = process.env.VIDEO_DIR || '/tmp/home-keeper-games-video';
@@ -111,6 +111,14 @@ test('record the Library walkthrough', async ({ browser }) => {
     await beat(page, 2);
     await copyDialog.locator('[data-k="d-cancel"]').click();
     await expect(copyDialog).toHaveCount(0);
+
+    // 3c. Update games from an edited CSV file: the preview shows each change. Discard it.
+    const importDialog = await previewUpdate(page);
+    await expect(importDialog.locator('[data-k="import-check"]')).toBeVisible();
+    await importDialog.locator('[data-k="import-rows"]').scrollIntoViewIfNeeded();
+    await beat(page, 3);
+    await importDialog.getByRole('button', { name: 'Discard' }).click();
+    await expect(importDialog).toHaveCount(0);
 
     // 4. Scan barcodes into a shelf.
     const state = await adminState();

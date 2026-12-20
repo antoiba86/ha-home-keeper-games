@@ -16,7 +16,8 @@ this guide does not describe each page of the tab.
 - A [Telegram blueprint](../automation/telegram.md) that adds a game from a chat.
 - [Play time from a PlayStation console](../automation/playstation.md).
 - Loans with a Home Keeper task, and a wishlist for each person.
-- A CSV import and export in the format of Home Keeper Games.
+- A [CSV import and export](#csv-files) in the format of Home Keeper Games, also to
+  update many games at once.
 - The [dashboard card](../views/dashboard-card.md), the sensors and the
   [services](../automation/services.md).
 
@@ -87,6 +88,33 @@ and takes its minutes off the play time. **Log session** adds a session by hand.
 
 A user who is not an admin sees the log of a person who shares the progress, and their
 own log.
+
+## CSV files
+
+An admin can change many games at once in a spreadsheet:
+
+1. In the **Games** tab, select **Settings** and export the library as a CSV file.
+2. Edit the cells in a spreadsheet app. Keep the `game_id` and `copy_id` columns, because
+   they tell the import which game and which copy a row is.
+3. Save the file as CSV.
+4. In the **Games** tab, select **Import** and choose the file.
+5. Select **Update the games that are in the library**.
+6. Check the preview. It shows each change, such as "price: 20 → 15", and each error.
+7. Select **Import** to save the changes, or **Discard** to save nothing.
+
+![The import preview with the changes of 2 games and an error](../../images/import-update-desktop.png)
+
+![The import preview at phone width](../../images/import-update-mobile.png)
+
+- An empty cell or a missing column changes nothing. An import never deletes a game or a
+  copy, and it cannot make a field empty. To do that, use the **Games** tab.
+- A game with more than 1 copy has 1 row for each copy. Edit the title, genres and other
+  game cells in only 1 of the rows.
+- A row with an error changes nothing. The other rows are imported.
+- The play progress stays, unless you select **Replace the progress**.
+- A spreadsheet app can change a date, a price or a barcode. The import reads `25/12/2026`
+  and `12,50`. If it cannot be sure, as with `04/06/2026` or `5.02E+12`, the row is an
+  error. Then write the date as `2026-06-04`, or write the full barcode.
 
 ## Home Keeper export
 

@@ -1002,6 +1002,10 @@
           "name": "Nahradit postup",
           "description": "Nahradit existující postup."
         },
+        "update_existing": {
+          "name": "Aktualizovat stávající hry",
+          "description": "Aktualizovat hry a kopie, jejichž ID je v souboru. Prázdná buňka nic nezmění."
+        },
         "dry_run": {
           "name": "Zkušební běh",
           "description": "Jen ohlásit změny importu."
@@ -1227,6 +1231,9 @@
     },
     "csv_unreadable": {
       "message": "Text CSV nemá sloupec {column}."
+    },
+    "csv_cell_unusable": {
+      "message": "Import nemůže použít tuto hodnotu sloupce {column}: {value}"
     },
     "upload_requires_user": {
       "message": "Nahrání vyžaduje přihlášeného uživatele."
