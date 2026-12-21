@@ -56,4 +56,4 @@ Fixes #
 - [ ] The **Security** section lists each changed surface as admin-only or open, and
       `api_surface.py` and `docs/SECURITY.md` agree with it
 - [ ] New prose follows `.amazonq/rules/writing-style.md` and reads clean under vale
-- [ ] `/q review` requested after the last push
+- [ ] A code review of the diff ran before the last push, and its findings are listed below

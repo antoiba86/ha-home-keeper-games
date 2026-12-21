@@ -32,15 +32,15 @@ summary: The branch, review, screenshot, walkthrough and documentation gates tha
   not an admin can now read or write. Below the table, name each new limit (file size,
   count, disk use) and each change to `admin_only` in `api_surface.py` and to
   `docs/SECURITY.md`. If no surface changes, write "No surface changed".
-- **Ask Amazon Q for a review after each push and when you open the PR.** Post a PR
-  comment `/q review {request}`. Ask for critical, skeptical feedback, most serious
-  first, and name the topics: correctness (edge cases, time zones, error paths),
-  maintainability, performance, security, and Home Assistant practice. Fix the valid
-  findings. Reply with a reason to a false positive.
+- **Review the change before each push.** Run a code review of the diff (`/code-review`
+  in Claude Code). Look for the most serious problems first: correctness (edge cases,
+  time zones, error paths), maintainability, performance, security, and Home Assistant
+  practice. Fix the valid findings. In the PR body, list each finding with its fix, or
+  with the reason that it is a false positive.
 - **Never comment on a GitHub issue.** Issues are where users talk to the maintainer.
   Findings and status go in the PR or in the reply to the person who asked. The PR links
-  the issue with `Fixes #N` and the release closes it. PR comments, `/q review` and
-  replies to review threads are still required. Repo automation that posts from a fixed
+  the issue with `Fixes #N` and the release closes it. PR comments and replies to
+  review threads are still required. Repo automation that posts from a fixed
   template (`notify-issues` in `release.yml`, the `ha-beta.yml` reporter) is allowed.
   There is 1 exception: the preview-build note of the `preview-comment` skill
   (`.claude/skills/preview-comment/SKILL.md`). The maintainer must ask for it in the
@@ -62,8 +62,8 @@ The maintainer can ask for a change to stay local, with no PR. Then:
   change to the tab, the card or the Home Keeper link, run the e2e tier too.
 - Write the plan, the one-way doors and the security table in the reply to the
   maintainer, not in a PR body.
-- Squash merge into local `main`. Push only when the maintainer says so. CI, Amazon Q
-  and the walkthrough run after that push, and their findings are still yours to clear.
+- Squash merge into local `main`. Push only when the maintainer says so. CI and the
+  walkthrough run after that push, and their findings are still yours to clear.
 
 ## Screenshots: desktop and phone
 
