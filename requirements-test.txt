@@ -27,8 +27,9 @@ ruff
 pytest-homeassistant-custom-component
 # habluetooth 10 removed habluetooth.util.recover_adapter, and the harness above still
 # patches it, so every component test errors at setup. Remove this pin when a harness
-# release stops that patch.
-habluetooth<10
+# release stops that patch. Python 3.13 gets an older harness and Home Assistant, which
+# do not accept habluetooth 9, so the pin is for Python 3.14 and newer only.
+habluetooth<10; python_version >= "3.14"
 
 # Provides the ``hass_frontend`` module that the ``frontend`` dependency imports
 # at setup. Without it the component tier can't set up the config entry (the
