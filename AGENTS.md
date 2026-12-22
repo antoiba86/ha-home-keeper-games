@@ -65,8 +65,8 @@ in the rules files below. Read the file for your topic before you change code or
   the component tier, `npx vitest run` and `mypy` too
   ([testing.md](.amazonq/rules/testing.md)). The component tier and the Docker tier
   never share a pytest run.
-- **Ask Amazon Q for a review after each push.** Post `/q review {request}` and ask for
-  critical feedback on named topics. Triage what comes back.
+- **Review the change before each push** with `/code-review`, and list each finding and
+  its fix in the PR body ([pr-workflow.md](.amazonq/rules/pr-workflow.md)).
 - **Never comment on a GitHub issue.** Findings go in the PR. Link the issue with
   `Fixes #N`; the release closes it. The 1 exception is the `preview-comment` skill, after
   the maintainer approves the exact text.
