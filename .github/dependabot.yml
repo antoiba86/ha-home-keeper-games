@@ -1,4 +1,6 @@
 version: 2
+# cooldown: Dependabot offers only versions that are at least 14 days old, the same as
+# the npm rule in .amazonq/rules/ci-and-ha-versions.md.
 updates:
   # GitHub Actions used by the workflows.
   - package-ecosystem: github-actions
@@ -6,6 +8,8 @@ updates:
     schedule:
       interval: weekly
     labels: ["dependencies"]
+    cooldown:
+      default-days: 14
 
   # Python test/lint dependencies.
   - package-ecosystem: pip
@@ -13,7 +17,15 @@ updates:
     schedule:
       interval: weekly
     labels: ["dependencies"]
+    cooldown:
+      default-days: 14
     ignore:
+      # habluetooth 10 removed habluetooth.util.recover_adapter, and
+      # pytest-homeassistant-custom-component still patches it, so every component test
+      # errors at setup. requirements-test.txt pins habluetooth<10. Remove this rule and
+      # that pin when a harness release stops that patch.
+      - dependency-name: "habluetooth"
+        versions: [">=10"]
       # Home Assistant pins PSNAWP (playstation_network): 3.0.3 on stable, 3.0.0 on
       # 2025.7.4. The manifest must accept each pin, and requirements-typing.txt keeps
       # the manifest range. So a person changes both files together, when the pin of
@@ -26,6 +38,8 @@ updates:
     schedule:
       interval: weekly
     labels: ["dependencies"]
+    cooldown:
+      default-days: 14
     ignore:
       # TypeScript 7 has no JavaScript API, and @rollup/plugin-typescript 12.3.0 needs
       # it, so the build stops. Remove this rule when the plugin supports TypeScript 7,
@@ -39,6 +53,8 @@ updates:
     schedule:
       interval: weekly
     labels: ["dependencies"]
+    cooldown:
+      default-days: 14
     ignore:
       # The root vitest is the one Stryker drives. @stryker-mutator/vitest-runner
       # 10.0.0 runs no test per mutant under vitest 5, so every mutant survives and
@@ -47,6 +63,11 @@ updates:
       # can see it. Remove this rule when a Stryker vitest runner supports vitest 5.
       - dependency-name: "vitest"
         update-types: ["version-update:semver-major"]
+    groups:
+      # @stryker-mutator/core and @stryker-mutator/vitest-runner must have the same
+      # version, or npm ci stops with ERESOLVE. So they update in 1 PR.
+      stryker:
+        patterns: ["@stryker-mutator/*"]
 
   # Playwright e2e deps.
   - package-ecosystem: npm
@@ -54,3 +75,5 @@ updates:
     schedule:
       interval: weekly
     labels: ["dependencies"]
+    cooldown:
+      default-days: 14

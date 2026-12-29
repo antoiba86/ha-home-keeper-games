@@ -108,6 +108,10 @@ bash ci/test-mutation-frontend.sh          # Stryker, changed line ranges only
 - **To fix an npm alert, take a version that is at least 14 days old** if there is a safe one:
   `npm audit fix --package-lock-only --ignore-scripts --before=<date>`. A harmful release is
   often found in its first days. Then `npm ci`, and build and test what uses the package.
+  For the same reason, `.github/dependabot.yml` sets a 14-day `cooldown` for each ecosystem.
+- **Packages that must have the same version update in 1 Dependabot group**, such as
+  `@stryker-mutator/*`. A version that breaks the test harness goes in the `ignore` list,
+  with a comment that says when to remove it.
 - **Keep the `PSNAWP` range of `manifest.json` open to the pin of Home Assistant.** HA
   pins `PSNAWP==3.0.3` on stable and `3.0.0` on 2025.7.4, so the range starts at 3.0.0.
   `requirements-typing.txt` has the same range. Dependabot ignores `PSNAWP`, so change both
