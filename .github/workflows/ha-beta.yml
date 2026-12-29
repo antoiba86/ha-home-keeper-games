@@ -134,9 +134,17 @@ jobs:
       - name: Install e2e deps
         run: npm ci --prefix tests/e2e
 
+      # A slow download once used up the 20 minutes of the job (2026-12-28). Each try
+      # gets 5 minutes, and a 2nd try follows a slow or failed 1st try.
       - name: Install Playwright Chromium
         working-directory: tests/e2e
-        run: npx playwright install --with-deps chromium
+        timeout-minutes: 11
+        run: |
+          for try in 1 2; do
+            timeout 300 npx playwright install --with-deps chromium && exit 0
+            echo "The browser install failed or took more than 5 minutes (try $try)."
+          done
+          exit 1
 
       # The same script as e2e.yml and a local run, with HA_TAG from the workflow.
       - name: Build, seed and start Home Assistant
