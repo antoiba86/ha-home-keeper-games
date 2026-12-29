@@ -5,7 +5,7 @@ implements:
   - custom_components/home_keeper_games/store.py
   - custom_components/home_keeper_games/models.py
 related: [architecture, events-api, people-privilege, csv-import-export]
-source_hash: 32d8bcdd1a58
+source_hash: 0787c440b037
 ---
 
 # Store and models
@@ -73,7 +73,7 @@ storage version stays 1.1.
 - `models.find_game_by_igdb_id` returns the oldest game with an `igdb_id`, so
   `add_game` from IGDB does not add 1 game 2 times ([catalog-igdb](catalog-igdb.md)).
 - A cover `kind` is `custom` (an upload), `igdb` (a download) or `none`. `set_cover`
-  takes only `models.SET_COVER_KINDS`, `custom` and `none` ([covers](covers.md)).
+  takes `models.SET_COVER_KINDS`: all 3 ([covers](covers.md)).
 
 ### The write path
 

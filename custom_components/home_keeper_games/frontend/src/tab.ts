@@ -830,6 +830,13 @@ export class HomeKeeperGamesTab extends HTMLElement {
       case 'change-cover':
         this._main.querySelector<HTMLInputElement>('[data-k="cover-file"]')?.click();
         return;
+      case 'remove-cover':
+        if (game) {
+          // A game linked to IGDB gets its IGDB cover again.
+          const kind = game.igdb_id && this._lib?.igdb ? 'igdb' : 'none';
+          await this._run('set_cover', { game_id: game.id, kind }, t('game.cover_removed'));
+        }
+        return;
       case 'lend':
         this._openDialog({ kind: 'lend', gameId: el.dataset.game ?? null });
         return;

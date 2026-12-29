@@ -104,7 +104,7 @@ export interface Game {
   igdb_id: number | null;
   tags: string[];
   shared_notes: string;
-  cover: { kind: 'custom' | 'none'; file: string | null };
+  cover: { kind: 'custom' | 'igdb' | 'none'; file: string | null };
   needs_details: boolean;
   created_at: string;
   updated_at: string;

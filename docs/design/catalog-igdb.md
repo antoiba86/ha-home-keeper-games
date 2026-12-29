@@ -102,7 +102,8 @@ reads never see them. The options flow writes them with `async_update_entry`.
   `catalog.replacement_fields` gives the title and the IGDB fields, an empty value for a
   field that the IGDB game does not have, and `needs_details: false`. The tags, notes,
   copies, progress and loans stay. The IGDB cover replaces an IGDB cover, and an IGDB game
-  with no cover removes it. An uploaded cover stays. An `igdb_id` of another game is
+  with no cover removes it. An uploaded cover stays, and only `set_cover` with
+  `kind: igdb` replaces it ([covers](covers.md)). An `igdb_id` of another game is
   `igdb_in_use` (`{title}`). The check runs after the read, so a game that another call
   adds during the read is also found.
 - A barcode that a copy has wins over both, as in a plain `add_game`. A field that the

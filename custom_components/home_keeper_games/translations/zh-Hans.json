@@ -1304,6 +1304,9 @@
     "igdb_in_use": {
       "message": "{title} 已有此 IGDB 游戏。"
     },
+    "igdb_not_linked": {
+      "message": "{title} 没有 IGDB 游戏。请先将其关联到 IGDB 游戏。"
+    },
     "psn_auth": {
       "message": "PSN 不接受该 NPSSO 令牌。请在选项中重新登录。"
     },

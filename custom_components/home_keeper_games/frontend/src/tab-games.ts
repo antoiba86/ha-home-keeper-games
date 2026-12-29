@@ -90,10 +90,9 @@ function gamePlatforms(ctx: ViewCtx, game: Game): Platform[] {
 function tile(ctx: ViewCtx, game: Game): string {
   const path = `/games/${encodeURIComponent(game.id)}`;
   const loc = game.owned ? shortLocation(ctx.idx, firstShelf(ctx, game)) || t('common.no_shelf') : '';
-  const badge = game.cover?.kind === 'custom' ? `<span class="hkl-cover-badge">${escapeHTML(t('game.custom_cover'))}</span>` : '';
   const plats = gamePlatforms(ctx, game);
   return `<a class="hkl-tile" href="${escapeHTML(href(path))}" data-act="nav" data-path="${escapeHTML(path)}" data-k="b-${escapeHTML(game.id)}">
-    ${cover(game, 'tile', badge + platformMarks(plats))}
+    ${cover(game, 'tile', platformMarks(plats))}
     <span class="hkl-tile-title">${escapeHTML(game.title)}</span>${plats.length ? `<span class="hkl-sr">${escapeHTML(plats.map(platformLabel).join(', '))}</span>` : ''}
     <span class="hkl-tile-author">${escapeHTML(gameByline(game))}</span>
     <span class="hkl-tile-meta">${loc ? `<span class="hkl-loc">${escapeHTML(loc)}</span>` : ''}${game.wishlist ? `<span class="hkl-loc">${escapeHTML(t('nav.wishlist'))}</span>` : ''}</span>
@@ -393,7 +392,6 @@ export function renderGame(ctx: ViewCtx, game: Game | undefined): string {
   const needs = game.needs_details
     ? `<div class="hkl-banner warn">${escapeHTML(t('game.needs_details'))}${igdb ? button(escapeHTML(t('igdb.find')), 'igdb-game', 'tonal', 'data-k="needs-igdb"') : ''}${button(escapeHTML(t('action.add_details')), 'edit-game', igdb ? 'text' : 'tonal', 'data-k="needs-edit"')}</div>`
     : '';
-  const badge = game.cover?.kind === 'custom' ? `<span class="hkl-cover-badge">${escapeHTML(t('game.custom_cover'))}</span>` : '';
   const actions = [
     button(escapeHTML(t('action.edit')), 'edit-game', 'tonal', 'data-k="edit-game"'),
     igdb ? button(escapeHTML(t('igdb.change')), 'igdb-game', 'tonal', 'data-k="igdb-game"') : '',
@@ -405,8 +403,8 @@ export function renderGame(ctx: ViewCtx, game: Game | undefined): string {
   ${back}
   <div class="hkl-detail">
     <div class="hkl-detail-cover">
-      ${cover(game, 'large', badge)}
-      <div class="hkl-cover-actions">${button(escapeHTML(t('action.change_cover')), 'change-cover', 'tonal', 'data-k="change-cover"')}</div>
+      ${cover(game, 'large')}
+      <div class="hkl-cover-actions">${button(escapeHTML(t('action.change_cover')), 'change-cover', 'tonal', 'data-k="change-cover"')}${game.cover?.kind === 'custom' ? button(escapeHTML(t('action.remove_cover')), 'remove-cover', 'text', 'data-k="remove-cover"') : ''}</div>
       <input type="file" accept="image/jpeg,image/png,image/webp" data-chg="cover-file" data-k="cover-file" hidden />
     </div>
     <div class="hkl-detail-info">

@@ -1304,6 +1304,9 @@
     "igdb_in_use": {
       "message": "{title} ya tiene este juego de IGDB."
     },
+    "igdb_not_linked": {
+      "message": "{title} no tiene un juego de IGDB. Vincúlalo primero a un juego de IGDB."
+    },
     "psn_auth": {
       "message": "PSN no acepta el token NPSSO. Vuelve a iniciar sesión en las opciones."
     },

@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { library } from '../ha-ws';
 import { adminState, gameByTitle, expect, libraryTab, openTab, restoreProgress, test, trackErrors } from './helpers';
 
@@ -7,6 +8,8 @@ import { adminState, gameByTitle, expect, libraryTab, openTab, restoreProgress, 
  * (tests/e2e/seed/build_seed.py). A test that changes a progress row puts the seed
  * row back after.
  */
+const COVER = resolve(__dirname, '../seed/covers/13be6b0e5c354e1981a89fe2766196e0-552257a9.jpg');
+
 /** A game with a paper copy that is not lent, so the Lend dialog has a copy. */
 async function lendableGame(): Promise<Record<string, any>> {
   const state = await adminState();
@@ -204,6 +207,23 @@ test.describe('Change IGDB game', { tag: '@responsive' }, () => {
         return [game.igdb_id, game.needs_details, game.genres, Boolean(game.cover_url)];
       })
       .toEqual([1001, false, ['Role-playing (RPG)', 'Indie'], true]);
+    expect(errors).toEqual([]);
+  });
+
+  test('Remove cover puts the IGDB cover back over an upload', async ({ page }) => {
+    const errors = trackErrors(page);
+    await library('set_igdb_game', { game_id: gameId, igdb_id: 1001 });
+    const kind = async () => (await adminState()).games.find((g: any) => g.id === gameId).cover.kind;
+    const tab = await openTab(page, `/games/${gameId}`);
+    // An IGDB cover has no remove button.
+    await expect(tab.locator('[data-k="change-cover"]')).toBeVisible();
+    await expect(tab.locator('[data-k="remove-cover"]')).toHaveCount(0);
+    await tab.locator('[data-k="cover-file"]').setInputFiles(COVER);
+    await expect.poll(kind).toBe('custom');
+    await expect(tab.locator('.hkl-detail-cover')).not.toContainText('Custom cover');
+    await tab.locator('[data-k="remove-cover"]').click();
+    await expect.poll(kind).toBe('igdb');
+    await expect(tab.locator('[data-k="remove-cover"]')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 });

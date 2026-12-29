@@ -1304,6 +1304,9 @@
     "igdb_in_use": {
       "message": "{title} heeft deze IGDB-game al."
     },
+    "igdb_not_linked": {
+      "message": "{title} heeft geen IGDB-game. Koppel het eerst aan een IGDB-game."
+    },
     "psn_auth": {
       "message": "PSN accepteert het NPSSO-token niet. Meld je opnieuw aan in de opties."
     },

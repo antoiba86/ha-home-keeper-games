@@ -84,8 +84,9 @@ DIRECTIONS = ("out", "in")
 # ``custom`` is an upload, ``igdb`` a download from IGDB. An upload replaces an IGDB
 # cover, but an IGDB download never replaces an upload.
 COVER_KINDS = ("custom", "igdb", "none")
-# The kinds that the ``set_cover`` service takes.
-SET_COVER_KINDS = ("custom", "none")
+# The kinds that the ``set_cover`` service takes. ``igdb`` removes an upload and gets
+# the IGDB cover of the linked game again.
+SET_COVER_KINDS = ("custom", "igdb", "none")
 # A barcode: letters and digits, with no spaces or hyphens.
 MAX_BARCODE = 50
 _BARCODE_RE = re.compile(rf"[0-9A-Z]{{1,{MAX_BARCODE}}}")

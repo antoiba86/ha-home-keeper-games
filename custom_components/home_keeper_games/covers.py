@@ -201,17 +201,34 @@ async def async_use_upload(
 
 
 async def async_store_igdb_cover(
-    hass: HomeAssistant, coordinator: LibraryCoordinator, game_id: str, image: str
+    hass: HomeAssistant,
+    coordinator: LibraryCoordinator,
+    game_id: str,
+    image: str,
+    *,
+    replace_upload: bool = False,
 ) -> bool:
     """Download the IGDB cover *image* and put it on a game.
 
-    Return whether the game got the cover. A game with an uploaded cover keeps it.
+    Return whether the game got the cover. A game with an uploaded cover keeps it,
+    unless *replace_upload* is set. Then only the upload that the game had at the
+    start is replaced: a new upload during the download stays.
     A failure returns False and never raises: the game is already added.
     """
 
-    def keeps_its_cover() -> bool:
+    def current() -> dict[str, Any] | None:
         game = coordinator.store.state["games"].get(game_id)
-        return game is None or (game.get("cover") or {}).get("kind") == "custom"
+        return None if game is None else game.get("cover") or {}
+
+    start = current()
+
+    def keeps_its_cover() -> bool:
+        cover = current()
+        if cover is None:
+            return True
+        if cover.get("kind") != "custom":
+            return False
+        return not replace_upload or cover != start
 
     if keeps_its_cover():
         return False

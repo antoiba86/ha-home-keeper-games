@@ -1304,6 +1304,9 @@
     "igdb_in_use": {
       "message": "У «{title}» уже есть эта игра IGDB."
     },
+    "igdb_not_linked": {
+      "message": "У игры {title} нет игры из IGDB. Сначала свяжите её с игрой из IGDB."
+    },
     "psn_auth": {
       "message": "PSN не принимает токен NPSSO. Войдите снова в параметрах."
     },

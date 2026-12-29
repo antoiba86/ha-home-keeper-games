@@ -15,7 +15,7 @@ import pytest
 from aiohttp import ClientError, StreamReader
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import ServiceValidationError, Unauthorized
 from PIL import Image
 from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMockResponse,
@@ -402,12 +402,105 @@ async def test_an_igdb_cover_never_replaces_an_upload(
     assert aioclient_mock.call_count == 0
 
 
-async def test_set_cover_does_not_take_the_igdb_kind(hass, setup_entry, call) -> None:
-    import voluptuous as vol
-
+async def _linked_upload(call, store, igdb_id: int) -> str:
+    """A game with an uploaded cover and the IGDB id *igdb_id*."""
     game = (await call("add_game", {"title": "Mine"}))["game"]
-    with pytest.raises(vol.Invalid):
+    await call("update_game", {"game_id": game["id"], "igdb_id": igdb_id})
+    await store.set_cover(game["id"], "custom", "f.jpg")
+    return game["id"]
+
+
+async def test_set_cover_igdb_replaces_an_upload_with_the_igdb_cover(
+    hass, igdb_entry, call, aioclient_mock
+) -> None:
+    _igdb(aioclient_mock)
+    store = igdb_entry.runtime_data.store
+    game_id = await _linked_upload(call, store, 7346)
+    reply = await call("set_cover", {"game_id": game_id, "kind": "igdb"})
+    cover = store.game(game_id)["cover"]
+    assert cover["kind"] == "igdb"
+    assert cover["file"] not in (None, "f.jpg")
+    assert reply["game"]["cover_url"] is not None
+    assert len(_calls(aioclient_mock, COVER)) == 1
+    # A game that has the IGDB cover already sends nothing.
+    count = aioclient_mock.call_count
+    await call("set_cover", {"game_id": game_id, "kind": "igdb"})
+    assert aioclient_mock.call_count == count
+    assert store.game(game_id)["cover"] == cover
+
+
+async def test_set_cover_igdb_gets_no_cover_when_igdb_has_none(
+    hass, igdb_entry, call, aioclient_mock
+) -> None:
+    _igdb(aioclient_mock)
+    store = igdb_entry.runtime_data.store
+    game_id = await _linked_upload(call, store, 113112)
+    await call("set_cover", {"game_id": game_id, "kind": "igdb"})
+    assert store.game(game_id)["cover"] == {"kind": "none", "file": None}
+    assert _calls(aioclient_mock, COVER) == []
+
+
+@pytest.mark.parametrize("cover", [{"status": 404}, {"exc": ClientError()}])
+async def test_set_cover_igdb_keeps_the_upload_when_the_download_fails(
+    hass, igdb_entry, call, aioclient_mock, cover
+) -> None:
+    _token(aioclient_mock)
+    aioclient_mock.post(GAMES, json=[ZELDA])
+    aioclient_mock.get(COVER, **cover)
+    store = igdb_entry.runtime_data.store
+    game_id = await _linked_upload(call, store, 7346)
+    data = {"game_id": game_id, "kind": "igdb"}
+    assert await _key(call, "set_cover", data) == "igdb_unavailable"
+    assert store.game(game_id)["cover"] == {"kind": "custom", "file": "f.jpg"}
+
+
+async def test_set_cover_igdb_keeps_an_upload_that_comes_during_the_download(
+    hass, igdb_entry, call, aioclient_mock, monkeypatch
+) -> None:
+    _igdb(aioclient_mock)
+    coordinator = igdb_entry.runtime_data
+    store = coordinator.store
+    game_id = await _linked_upload(call, store, 7346)
+    download = coordinator.igdb.async_cover
+
+    async def upload_during_the_download(image: str) -> bytes | None:
+        await store.set_cover(game_id, "custom", "new.jpg")
+        return await download(image)
+
+    monkeypatch.setattr(coordinator.igdb, "async_cover", upload_during_the_download)
+    reply = await call("set_cover", {"game_id": game_id, "kind": "igdb"})
+    assert store.game(game_id)["cover"] == {"kind": "custom", "file": "new.jpg"}
+    assert reply["game"]["cover"]["kind"] == "custom"
+
+
+async def test_set_cover_igdb_errors(hass, igdb_entry, call, aioclient_mock) -> None:
+    _igdb(aioclient_mock)
+    store = igdb_entry.runtime_data.store
+    game = (await call("add_game", {"title": "Mine"}))["game"]
+    await store.set_cover(game["id"], "custom", "f.jpg")
+    with pytest.raises(ServiceValidationError) as info:
         await call("set_cover", {"game_id": game["id"], "kind": "igdb"})
+    assert info.value.translation_key == "igdb_not_linked"
+    assert info.value.translation_placeholders == {"title": "Mine"}
+    await call("update_game", {"game_id": game["id"], "igdb_id": 999})
+    data = {"game_id": game["id"], "kind": "igdb"}
+    assert await _key(call, "set_cover", data) == "igdb_not_found"
+    assert store.game(game["id"])["cover"] == {"kind": "custom", "file": "f.jpg"}
+    data = {"game_id": "nope", "kind": "igdb"}
+    assert await _key(call, "set_cover", data) == "game_not_found"
+
+
+async def test_set_cover_igdb_needs_the_keys(hass, setup_entry, call) -> None:
+    game = (await call("add_game", {"title": "Mine"}))["game"]
+    await call("update_game", {"game_id": game["id"], "igdb_id": 7346})
+    data = {"game_id": game["id"], "kind": "igdb"}
+    assert await _key(call, "set_cover", data) == "igdb_not_configured"
+
+
+async def test_set_cover_igdb_is_admin_only(hass, igdb_entry, call) -> None:
+    game = (await call("add_game", {"title": "Mine"}))["game"]
+    with pytest.raises(Unauthorized):
+        await call("set_cover", {"game_id": game["id"], "kind": "igdb"}, as_="user")
 
 
 # ── Errors of the client ─────────────────────────────────────────────────────

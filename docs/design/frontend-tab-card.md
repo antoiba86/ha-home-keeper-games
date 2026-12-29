@@ -27,7 +27,7 @@ implements:
   - custom_components/home_keeper_games/frontend/src/styles.ts
   - custom_components/home_keeper_games/frontend/src/global.d.ts
 related: [home-keeper-dependency, scan-and-barcode, csv-import-export, people-privilege]
-source_hash: 3c0e2a87b46a
+source_hash: 055917f3bb81
 ---
 
 # Tab and card
@@ -77,9 +77,9 @@ off the setup path. The removal of the entry deletes the resource, and an unload
 call `get_state` again on each `changed` message. An element that leaves the page before the
 `subscribe` reply ends it. `utils.normalizeState` turns the reply into arrays in display order, and
 `utils.buildIndex` makes the lookups of a render. A cover upload posts the file with
-`fetchWithAuth`, then calls `set_cover` with its `file_id`. A CSV file above `MAX_WS_IMPORT_BYTES`
-(3 MB) goes to the `import_csv` service over REST, because Home Assistant closes a websocket on a
-message of 4 MB or more.
+`fetchWithAuth`, then calls `set_cover` with its `file_id`. **Remove cover** shows only for an
+upload ([covers](covers.md)). A CSV file above `MAX_WS_IMPORT_BYTES` (3 MB) goes to the `import_csv`
+service over REST, because Home Assistant closes a websocket on a message of 4 MB or more.
 
 ### The tab
 

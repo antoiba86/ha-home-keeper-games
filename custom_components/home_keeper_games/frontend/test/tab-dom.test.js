@@ -180,10 +180,44 @@ describe('covers', () => {
     expect(signs[0].expires).toBe(3600);
     const tile = $(`[data-k="b-${game.id}"]`);
     expect(tile.querySelector('img').getAttribute('src')).toBe(`${game.cover_url}&authSig=t3600`);
-    expect(tile.querySelector('.hkl-cover-badge').textContent).toBe('Custom cover');
+    expect(tile.textContent).not.toContain('Custom cover');
     const plain = $$('.hkl-tile .hkl-cover:not([data-cover])');
     expect(plain.length).toBeGreaterThan(0);
     expect(plain[0].querySelector('img')).toBeNull();
+  });
+
+  it('removes an uploaded cover, and asks for the IGDB cover of a linked game', async () => {
+    const state = fixture();
+    state.igdb = true;
+    const game = state.games.find((b) => b.title === 'The Legend of Zelda: Tears of the Kingdom');
+    game.igdb_id = 119388;
+    const fake = await mount(`/games/${game.id}`, { state });
+    expect($('.hkl-detail-cover').textContent).not.toContain('Custom cover');
+    $('[data-k="remove-cover"]').click();
+    await flush();
+    expect(fake.calls('set_cover')).toEqual([{ type: 'home_keeper_games/set_cover', game_id: game.id, kind: 'igdb' }]);
+    expect(host.showToast).toHaveBeenCalledWith('Cover removed.');
+  });
+
+  it('removes an uploaded cover with no IGDB link, or with no IGDB keys', async () => {
+    for (const [igdb, igdbId] of [[true, null], [false, 119388]]) {
+      const state = fixture();
+      state.igdb = igdb;
+      const game = state.games.find((b) => b.title === 'The Legend of Zelda: Tears of the Kingdom');
+      game.igdb_id = igdbId;
+      const fake = await mount(`/games/${game.id}`, { state });
+      $('[data-k="remove-cover"]').click();
+      await flush();
+      expect(fake.calls('set_cover')).toEqual([{ type: 'home_keeper_games/set_cover', game_id: game.id, kind: 'none' }]);
+    }
+  });
+
+  it('shows no remove button for a cover that is not an upload', async () => {
+    const state = fixture();
+    const game = state.games.find((b) => b.cover?.kind !== 'custom');
+    await mount(`/games/${game.id}`, { state });
+    expect($('[data-k="change-cover"]')).not.toBeNull();
+    expect($('[data-k="remove-cover"]')).toBeNull();
   });
 
   it('shows the title block when the sign fails', async () => {

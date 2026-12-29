@@ -715,9 +715,37 @@ async def _set_cover(ctx: Ctx, data: dict[str, Any]) -> dict[str, Any]:
         game = await async_use_upload(
             ctx.hass, ctx.coordinator, game_id, data["file_id"]
         )
+    elif kind == "igdb":
+        game = await _igdb_cover_again(ctx, game_id)
     else:
         game = await ctx.store.set_cover(game_id, "none", None)
     return {"game": ctx.game_reply(game)}
+
+
+async def _igdb_cover_again(ctx: Ctx, game_id: str) -> dict[str, Any]:
+    """Replace the cover of a game with the cover of its IGDB game.
+
+    If IGDB has no cover for the game, the game gets no cover. If the download
+    fails, the old cover stays and the call raises ``igdb_unavailable``.
+    """
+    game = ctx.store.game(game_id)
+    if not game.get("igdb_id"):
+        raise LibraryError("igdb_not_linked", title=game["title"])
+    start = game.get("cover") or {}
+    if start.get("kind") == "igdb":
+        return game
+    raw = await ctx.coordinator.igdb.async_game(int(game["igdb_id"]))
+    if raw is None:
+        raise LibraryError("igdb_not_found", igdb_id=game["igdb_id"])
+    if not (image := catalog.image_id(raw)):
+        return await ctx.store.set_cover(game_id, "none", None)
+    stored = await async_store_igdb_cover(
+        ctx.hass, ctx.coordinator, game_id, image, replace_upload=True
+    )
+    game = ctx.store.game(game_id)
+    if not stored and (game.get("cover") or {}) == start:
+        raise LibraryError("igdb_unavailable")
+    return game
 
 
 # ── Progress ─────────────────────────────────────────────────────────────────

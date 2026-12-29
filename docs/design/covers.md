@@ -4,7 +4,7 @@ summary: How the integration uploads, downloads, stores and serves the cover fil
 implements:
   - custom_components/home_keeper_games/covers.py
 related: [scan-and-barcode, store-models, people-privilege, import-export, catalog-igdb]
-source_hash: 3ca41bf2d931
+source_hash: d260c4c19446
 ---
 
 # Covers
@@ -19,7 +19,8 @@ serves it.
   1200 px, whatever the source.
 - **G2. No stale image.** A new cover gets a new URL, so a browser cache never shows the
   old one.
-- **G3. An upload wins.** An IGDB cover never replaces a cover that an admin uploaded.
+- **G3. An upload wins.** An IGDB cover replaces a cover that an admin uploaded only
+  when an admin asks for it.
 
 ## Non-goals
 
@@ -46,8 +47,15 @@ file. The token changes with each new cover. `cover_url` is
   a caller cannot make the integration read another host. The bytes get the same type
   check and the same `reencode`, and the game gets `kind: igdb`. A game with
   `kind: custom` keeps its cover, also when an upload comes during the download. A
-  failure leaves the game with no cover. `set_cover` does not take `kind: igdb`.
-- **Remove.** `set_cover` with `kind: none` removes the cover of a game.
+  failure leaves the game with no cover.
+- **IGDB again.** `set_cover` with `kind: igdb` reads the linked IGDB game and downloads
+  its cover over an upload. It replaces only the upload that the game had at the start.
+  If IGDB has no cover, the game gets no cover. If the download fails, the upload stays
+  and the call raises `igdb_unavailable`. A game with no IGDB id raises
+  `igdb_not_linked`.
+- **Remove.** `set_cover` with `kind: none` removes the cover of a game. The **Remove
+  cover** button of the game page sends `kind: igdb` for a linked game when the IGDB
+  keys are set, and `kind: none` if not.
 - **Serve.** `CoverView` returns the file of a game to each signed-in user, with a long
   private cache time. An `<img>` element cannot send a token, so the client signs the
   path.
