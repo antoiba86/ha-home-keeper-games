@@ -153,6 +153,10 @@ The title, summary, genres, release date, franchise and cover come from IGDB. Th
 notes, copies, progress and loans do not change. A cover that you uploaded stays. A game
 that is already in the library shows **In library**, and you cannot select it.
 
+To use the IGDB cover in place of a cover that you uploaded, select **Remove cover** below
+the cover. If the game has no IGDB game, or the IGDB keys are not set, the game gets no
+cover.
+
 ![The Change IGDB game dialog with 3 results](../../images/igdb-dialog-desktop.png)
 
 ![The Change IGDB game dialog at phone width](../../images/igdb-dialog-mobile.png)

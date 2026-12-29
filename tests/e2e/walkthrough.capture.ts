@@ -32,6 +32,7 @@ const PARTY = 'Robin';
 const STATUS_TITLE = 'Pikmin 4';
 // The fake IGDB finds "Hades" (IGDB id 1001) for this title.
 const IGDB_TITLE = 'Hade';
+const COVER = resolve(__dirname, 'seed/covers/13be6b0e5c354e1981a89fe2766196e0-552257a9.jpg');
 
 async function beat(page: Page, n = 1): Promise<void> {
   await page.waitForTimeout(BEAT * n);
@@ -175,6 +176,14 @@ test('record the Library walkthrough', async ({ browser }) => {
     await beat(page, 2);
     await tab.locator('[data-k="d-submit"]').click();
     await expect(tab.locator('.hkl-detail-info h1')).toHaveText('Hades');
+    await beat(page, 2);
+
+    // 4b. An uploaded cover: Remove cover puts the IGDB cover back.
+    await tab.locator('[data-k="cover-file"]').setInputFiles(COVER);
+    await expect(tab.locator('[data-k="remove-cover"]')).toBeVisible();
+    await beat(page, 2);
+    await tab.locator('[data-k="remove-cover"]').click();
+    await expect(tab.locator('[data-k="remove-cover"]')).toHaveCount(0);
     await beat(page, 2);
 
     // 5. Lend a game. The loan has a due date, so Home Keeper gets a task.

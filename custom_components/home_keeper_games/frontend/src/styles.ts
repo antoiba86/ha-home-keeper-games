@@ -106,7 +106,6 @@ button { font: inherit; color: inherit; }
 .hkl-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hkl-cover-title { font-family: Fraunces, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .hkl-cover-author { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; opacity: .85; }
-.hkl-cover-badge { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.92); color: #01579b; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 8px; }
 .hkl-marks { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }
 .hkl-mark { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 6px; border-radius: 6px; background: var(--hkl-chip); color: var(--hkl-text); font: 600 11px/1.2 var(--hkl-font); white-space: nowrap; overflow: hidden; }
 .hkl-mark svg { flex: none; }
@@ -423,8 +422,7 @@ button { font: inherit; color: inherit; }
   .hkl-progress .hkl-seg { border-left: none; border-top: 1px solid var(--hkl-divider); justify-content: center; }
   .hkl-progress .hkl-seg:nth-child(-n+2) { border-top: none; }
   .hkl-progress .hkl-seg:nth-child(even) { border-left: 1px solid var(--hkl-divider); }
-  .hkl-cover-large .hkl-cover-badge { display: none; }
-  .hkl-detail-cover { flex-direction: row; align-items: flex-end; }
+  .hkl-cover-large   .hkl-detail-cover { flex-direction: row; align-items: flex-end; }
   .hkl-cover-large { max-width: 120px; padding: 12px 10px 10px 16px; }
   .hkl-cover-large .hkl-cover-title { font-size: 15px; }
   .hkl-cover-actions { flex-direction: column; align-items: flex-start; }

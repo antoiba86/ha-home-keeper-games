@@ -1304,6 +1304,9 @@
     "igdb_in_use": {
       "message": "{title} ja té aquest joc d'IGDB."
     },
+    "igdb_not_linked": {
+      "message": "{title} no té cap joc d'IGDB. Vincula'l primer a un joc d'IGDB."
+    },
     "psn_auth": {
       "message": "PSN no accepta el testimoni NPSSO. Torna a iniciar la sessió a les opcions."
     },

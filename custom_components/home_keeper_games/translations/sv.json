@@ -1304,6 +1304,9 @@
     "igdb_in_use": {
       "message": "{title} har redan detta IGDB-spel."
     },
+    "igdb_not_linked": {
+      "message": "{title} har inget IGDB-spel. Koppla det till ett IGDB-spel först."
+    },
     "psn_auth": {
       "message": "PSN godtar inte NPSSO-token. Logga in igen i alternativen."
     },

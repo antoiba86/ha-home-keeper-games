@@ -645,6 +645,7 @@ set_cover:
         select:
           options:
             - custom
+            - igdb
             - none
     file_id:
       selector:

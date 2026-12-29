@@ -5,6 +5,14 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.6.0b1] - 2026-12-29
+
+### Changed
+
+- **Removable uploaded covers.** The game page has a **Remove cover** button for a cover
+  that you uploaded. If the game has an IGDB game, the IGDB cover comes back. The "Custom
+  cover" badge no longer shows on the games list or on the game page.
+
 ## [0.5.0] - 2026-12-20
 
 This is the first stable version for video games. It is a new integration with the domain
