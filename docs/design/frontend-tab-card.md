@@ -27,7 +27,7 @@ implements:
   - custom_components/home_keeper_games/frontend/src/styles.ts
   - custom_components/home_keeper_games/frontend/src/global.d.ts
 related: [home-keeper-dependency, scan-and-barcode, csv-import-export, people-privilege]
-source_hash: e7c2bb3b2788
+source_hash: 055917f3bb81
 ---
 
 # Tab and card

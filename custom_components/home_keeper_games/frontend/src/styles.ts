@@ -422,7 +422,7 @@ button { font: inherit; color: inherit; }
   .hkl-progress .hkl-seg { border-left: none; border-top: 1px solid var(--hkl-divider); justify-content: center; }
   .hkl-progress .hkl-seg:nth-child(-n+2) { border-top: none; }
   .hkl-progress .hkl-seg:nth-child(even) { border-left: 1px solid var(--hkl-divider); }
-  .hkl-cover-large   .hkl-detail-cover { flex-direction: row; align-items: flex-end; }
+  .hkl-detail-cover { flex-direction: row; align-items: flex-end; }
   .hkl-cover-large { max-width: 120px; padding: 12px 10px 10px 16px; }
   .hkl-cover-large .hkl-cover-title { font-size: 15px; }
   .hkl-cover-actions { flex-direction: column; align-items: flex-start; }
