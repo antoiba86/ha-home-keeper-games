@@ -31,14 +31,16 @@ There is no manual `git tag` step.
       PR time.
    4. Builds `frontend/dist/` (`games-tab.js`, its decoder chunk and `games-card.js`)
       from TypeScript with Rollup.
-   5. Builds `home_keeper_games.zip` (the HACS asset).
+   5. Builds `home_keeper_games.zip` (the Marketplace asset).
    6. Pushes tag `vX.Y.Z` and creates the GitHub Release. The body is the changelog
-      section, and `home_keeper_games.zip` is attached.
+      section, and `home_keeper_games.zip` is attached. Steps 1 to 5 run in the
+      `release` job, which can only read. Step 6 runs in the `publish` job, which gets
+      the zip and the notes as an artifact, and installs and builds nothing.
    7. Comments on every issue that the section says this version fixes. On a stable
       release, it also closes the issue. See [Issue notifications](#issue-notifications).
 
-3. **HACS finds the release** through `hacs.json` (`zip_release: true`,
-   `filename: home_keeper_games.zip`).
+3. **The Marketplace finds the release** (HACS before Home Assistant 2026.11) through
+   `hacs.json` (`zip_release: true`, `filename: home_keeper_games.zip`).
 
 ### Link the docs from every feature bullet
 
@@ -125,13 +127,13 @@ python3 ci/release-issues.py --version 0.1.0 --notes   # the release body
 
 Betas use the same flow. Only the version string is different. Use a PEP 440
 pre-release suffix: `bN` (beta), `aN` (alpha), or `rcN`, for example `0.2.0b1`.
-`release.yml` finds the suffix and publishes a **pre-release**. HACS offers it only to
+`release.yml` finds the suffix and publishes a **pre-release**. The Marketplace offers it only to
 users who turn on "Show beta versions". Cut the final `0.2.0`, with its own
 `## [0.2.0]` section, when it is ready.
 
 ## Preview releases
 
-A preview release lets a tester install a PR's build through HACS before the merge. It
+A preview release lets a tester install a PR's build from the Marketplace before the merge. It
 does not bump the version or cut a real release. `preview-release.yml` does the work.
 
 - **Trigger.** Add the **`preview-release`** label to the PR. Only users with write
@@ -139,18 +141,25 @@ does not bump the version or cut a real release. `preview-release.yml` does the 
   publishes again.
 - **Same-repository PRs only.** A fork PR gets no write token, and the workflow does not
   use `pull_request_target`, so it never builds untrusted code with write scope.
-- **Owner approval.** The publish job runs in the `preview-release` GitHub Environment.
-  To make each build wait for approval, add **Required reviewers** to it (Settings →
-  Environments). This is a repository setting, not workflow YAML.
+- **Read-only build.** The `build` job builds the zip with a token that can only read.
+  The `publish` job gets the zip as an artifact, and makes the pre-release and the
+  comment.
+- **Owner approval.** The approval gates the publish step only. The build job runs
+  at once, with a token that can only read. Only users with write access can push a
+  branch of this repository, so the build runs only their code. The publish job runs
+  in the `preview-release` GitHub Environment. To make each publish wait for approval,
+  add **Required reviewers** to it (Settings → Environments). This is a repository
+  setting, not workflow YAML.
 - **Version.** The workflow takes the `X.Y.Z` core of `manifest.json` and stamps
   `X.Y.Z.dev<pr>` into the zip's manifest only. It never commits the change, so the
-  release gates do not apply. The `.dev<pr>` version sorts *below* `X.Y.Z`, so HACS
-  never offers it as an update. The PR number keeps it unique.
+  release gates do not apply. The `.dev<pr>` version sorts *below* `X.Y.Z`, so the
+  Marketplace never offers it as an update. The PR number keeps it unique.
 - **Build.** It runs `ci/build-panel.sh` and `ci/build-zip.sh`, as `release.yml` does.
   It then publishes a GitHub pre-release with tag `vX.Y.Z.dev<pr>` and `home_keeper_games.zip`
   attached, and posts a sticky PR comment with the install steps.
-- **Install.** In HACS, open *Home Keeper Games* → ⋮ → **Redownload**, turn on **Show beta
-  versions**, and select `X.Y.Z.dev<pr>`. HACS can need a refresh to show it. As an
+- **Install.** In the Marketplace (HACS before Home Assistant 2026.11), open *Home Keeper
+  Games* → ⋮ → **Redownload**, turn on **Show beta versions**, and select
+  `X.Y.Z.dev<pr>`. The Marketplace can need a refresh to show it. As an
   alternative, unzip `home_keeper_games.zip` from the release into
   `config/custom_components/home_keeper_games/`.
 - **Cleanup.** Each push deletes the previous preview release and tag first. When the PR

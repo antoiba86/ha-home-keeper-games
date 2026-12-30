@@ -61,6 +61,9 @@ jobs:
       # errata-ai renamed this org to vale-cli; SHA-pinned to v3.0.0.
       - uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.1
         with:
+          # The same version as VALE_VERSION in ci/setup-ci-deps.sh. A unit test
+          # compares the 2.
+          version: 3.32.0
           fail_on_error: true
           # v3.0.0 changed fail_on_error to fail only on `error`-severity findings
           # (previously any severity). fail_level: any restores the old, stricter

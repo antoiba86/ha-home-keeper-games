@@ -31,11 +31,11 @@ BIN_DIR="${BIN_DIR:-$HOME/.local/bin}"
 # The lock lives in the repository, so two checkouts of it do not share one.
 LOCK_DIR="${LOCK_DIR:-$ROOT/.setup-ci-deps.lock}"
 
-# CI pins the vale binary in its own action, and AGENTS.md says a local vale can
-# miss what CI reports. So this version is the local one, and there is no CI pin
-# to read it from. The ai-tells style package needs no pin here: .vale.ini holds
-# the release URL, and "vale sync" reads it.
-VALE_VERSION="${VALE_VERSION:-3.9.1}"
+# Keep this version the same as the `version` of the vale action in lint.yml, so a
+# local vale run finds the same problems as CI. A unit test compares the 2. The
+# ai-tells style package needs no pin here: .vale.ini holds the release URL, and
+# "vale sync" reads it.
+VALE_VERSION="${VALE_VERSION:-3.32.0}"
 
 # Read the pins that CI already holds, so this script cannot go stale on its own.
 # sed and awk only: grep -oP is GNU, and this script also runs on macOS.

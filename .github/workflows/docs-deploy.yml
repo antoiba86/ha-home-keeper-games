@@ -27,19 +27,26 @@ on:
 # Production publishes to the root of the gh-pages branch. PR previews live under
 # pr-preview/ (docs) and pr-preview-media/ (walkthrough videos) on the same branch,
 # so clean-exclude keeps them from being wiped.
+#
+# The `build` job installs packages and builds the site with a token that can only
+# read. The `deploy` job installs nothing and runs no project code: it gets the site
+# as an artifact and pushes it to gh-pages.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: docs-deploy
   cancel-in-progress: true
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           # Build from the release tag passed by the caller (workflow_call) or by
           # a manual dispatch. Falls back to the default branch HEAD when no ref
           # is given (plain workflow_dispatch).
@@ -77,6 +84,30 @@ jobs:
           DOCS_BASE_URL: /${{ github.event.repository.name }}/
           DOCS_VERSION: ${{ steps.version.outputs.version }}
         run: npm run build
+
+      - name: Store the site
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-site
+          path: website/build
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The deploy action works in a git checkout. Nothing from it runs here.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Get the site
+        uses: actions/download-artifact@v8
+        with:
+          name: docs-site
+          path: website/build
 
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4
