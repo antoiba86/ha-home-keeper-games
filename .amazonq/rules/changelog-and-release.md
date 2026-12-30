@@ -76,10 +76,10 @@ feature PR must follow so that its work ships.
 
 - `manifest.json` `version` is the source of truth. `const.py` `PANEL_VERSION` must match,
   and `rollup.config.mjs` reads it to stamp both bundles. A `bN`, `aN` or `rcN` suffix
-  ships as a GitHub pre-release, which is the HACS beta channel.
+  ships as a GitHub pre-release, which is the Marketplace beta channel.
 - **Use the next release number for a beta.** After stable `X.Y.0` ships, bump `main` to
   `X.(Y+1).0b1` at once and rename `## [Unreleased]` to `## [X.(Y+1).0b1]`. Never cut
-  `X.Y.0bN` after `X.Y.0`: PEP 440 sorts it below the stable, so HACS offers the stable
+  `X.Y.0bN` after `X.Y.0`: PEP 440 sorts it below the stable, so the Marketplace offers the stable
   to beta users as an upgrade.
 - **A new feature cuts a beta.** The feature PR bumps `manifest.json` and `PANEL_VERSION`
   to the next `bN` and adds a matching `## [X.Y.0bN]` section. If the top section is an
@@ -92,7 +92,7 @@ feature PR must follow so that its work ships.
   that `manifest.json` does not carry and that is not tagged.
 - **Label a new-feature PR `preview-release`** as soon as it is open.
   `preview-release.yml` then publishes an installable `X.Y.Z.dev<pr>` pre-release from the
-  PR head, so testers can try it in HACS before the merge. A bug-fix or developer-only PR
-  does not need the label.
+  PR head, so testers can try it from the Marketplace before the merge. A bug-fix or
+  developer-only PR does not need the label.
 - The built bundles in `frontend/dist/` (`games-tab.js` and `games-card.js`) are gitignored.
   CI builds them.

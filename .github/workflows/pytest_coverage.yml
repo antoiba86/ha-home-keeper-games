@@ -9,6 +9,11 @@ name: pytest and coverage
 # code and only uploads an artifact; post_coverage_to_pr.yml runs from the base
 # branch with write permissions and posts it. See
 # https://securitylab.github.com/research/github-actions-preventing-pwn-requests/
+#
+# In this workflow, the `tests` job installs packages and runs the tests with a token
+# that can only read. The `coverage` job installs nothing and runs no project code. It
+# gets the coverage data as an artifact, and has the write token: on `main` the action
+# pushes the coverage badge and data to its branch.
 
 on:
   push:
@@ -23,12 +28,13 @@ jobs:
     if: ${{ !(github.event_name == 'pull_request' && ( contains(github.event.pull_request.labels.*.name, 'dependencies') || github.event.pull_request.user.type == 'Bot' )) }}
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: write
-      contents: write
+      contents: read
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # The component tier installs Home Assistant through its test harness, so this
       # Python is at or above the Python floor of Home Assistant. Below it, pip
@@ -66,6 +72,34 @@ jobs:
           python -m pytest tests/component -o asyncio_mode=auto \
             --cov=custom_components/home_keeper_games --cov-append \
             --cov-report=term-missing
+
+      # `include-hidden-files`: upload-artifact skips dot files, and the data file
+      # is `.coverage`.
+      - name: Store the coverage data
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-data
+          path: .coverage
+          include-hidden-files: true
+          retention-days: 1
+
+  coverage:
+    name: coverage comment
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
+    steps:
+      # The action reads the source files to map the coverage data to lines. It
+      # runs none of them, and this job installs nothing.
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Get the coverage data
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-data
 
       - name: "Generate coverage Comment (and possibly Post to PR)"
         id: coverage_comment

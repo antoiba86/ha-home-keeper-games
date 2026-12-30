@@ -3,7 +3,7 @@
 Without the gate, a ``notify_dry_run`` dispatch on a branch whose manifest version
 has no tag runs the full release job: it tags the branch head, publishes a GitHub
 Release and deploys the docs. The publish decision is one step, run here with bash,
-and every publishing step and job must read it.
+and the publish job and every job after it must read it.
 """
 
 from __future__ import annotations
@@ -67,12 +67,11 @@ def test_publish_decision(tmp_path, event, ref, dry_run, expected) -> None:
     assert _publish(tmp_path, event, ref, dry_run) == expected
 
 
-def test_tag_and_release_steps_read_the_decision() -> None:
+def test_the_release_files_are_stored_only_to_publish() -> None:
     by_name = {s.get("name"): s for s in _steps()}
-    for name in ("Create and push tag", "Create GitHub Release"):
-        cond = by_name[name]["if"]
-        assert "steps.publish.outputs.publish == 'true'" in cond, name
-        assert "github.event_name != 'pull_request'" not in cond, name
+    cond = by_name["Store the zip and the notes"]["if"]
+    assert "steps.publish.outputs.publish == 'true'" in cond
+    assert "github.event_name != 'pull_request'" not in cond
 
 
 def test_jobs_read_the_decision() -> None:
@@ -80,8 +79,27 @@ def test_jobs_read_the_decision() -> None:
     assert (
         jobs["release"]["outputs"]["publish"] == "${{ steps.publish.outputs.publish }}"
     )
+    assert "needs.release.outputs.publish == 'true'" in jobs["publish"]["if"]
+    assert "needs.release.outputs.release == 'true'" in jobs["publish"]["if"]
     assert "needs.release.outputs.publish == 'true'" in jobs["deploy-docs"]["if"]
     assert "needs.release.outputs.publish == 'true'" in jobs["notify-issues"]["if"]
+    assert "needs.publish.result == 'success'" in jobs["notify-issues"]["if"]
+    assert jobs["deploy-docs"]["needs"] == ["release", "publish"]
+
+
+def test_runs_wait_and_a_version_is_published_once() -> None:
+    doc = _doc()
+    assert doc["concurrency"]["cancel-in-progress"] is False
+    first = doc["jobs"]["publish"]["steps"][0]
+    assert first["name"] == "Stop if the tag exists"
+    assert "exit 1" in first["run"]
+
+
+def test_the_publish_job_tags_the_commit_of_the_run() -> None:
+    step = _doc()["jobs"]["publish"]["steps"][-1]
+    assert step["with"]["tag_name"] == "v${{ needs.release.outputs.version }}"
+    assert step["with"]["target_commitish"] == "${{ github.sha }}"
+    assert step["with"]["body_path"] == "release_notes.txt"
 
 
 def _target(tmp_path: Path, **env: str) -> tuple[int, str]:

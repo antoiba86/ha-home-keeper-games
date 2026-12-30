@@ -58,6 +58,7 @@ conventions behind them are in [`AGENTS.md`](../AGENTS.md) and
 | **Docs site build** | `docs-preview.yml` | A guide page with no sidebar entry, a broken link or anchor, and a missing image. Posts a preview link. |
 | **Walkthrough capture** | `walkthrough-preview.yml` | A tour that no longer runs. A failed capture fails the check. |
 | **Pinned actions and read-only tokens** | `tests/unit/test_ci_action_pins.py` | A third-party action that is not pinned in a job that can write. |
+| **Read-only builds** | `tests/unit/test_ci_workflow_permissions.py` | A job that installs packages or builds code and has a write token. It also fails when a workflow lets all its jobs write, or when the local vale version is not the CI version. |
 | **HACS validation and hassfest** | `test.yml`, `hacs.yml` | Manifest, brand and repository problems that block an install. |
 | **Release consistency** | `release.yml` | A `manifest.json` version, `PANEL_VERSION` and CHANGELOG section that disagree. |
 | **Release publish gate** | `release.yml`, `tests/unit/test_ci_release_publish_gate.py` | A tag, a release or a docs deploy from a branch other than `main`, or from a dry run. |
