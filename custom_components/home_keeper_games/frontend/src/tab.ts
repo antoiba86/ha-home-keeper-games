@@ -22,7 +22,7 @@ import { playLogPerson, renderLoans, renderPlayLog, renderSettings, renderWishli
 import { cameraBlocked, isBorrowedMode, renderScan, routeShelf } from './tab-scan';
 import { renderShelves } from './tab-shelves';
 import type { ImportState, ScanEntry, UiState, ViewCtx } from './tab-types';
-import type { Candidate, Game, HomeAssistant, ImportSummary, Lib, Platform, PlayStatus, RawState, ScanResult, Session, TabHost } from './types';
+import type { Candidate, CopyFormat, Game, HomeAssistant, ImportSummary, Lib, Platform, PlayStatus, RawState, ScanResult, Session, TabHost } from './types';
 import {
   buildIndex,
   buildPath,
@@ -1005,6 +1005,9 @@ export class HomeKeeperGamesTab extends HTMLElement {
     try {
       const api = this._api!;
       let after: string | undefined;
+      let next: Dialog | undefined;
+      // A digital copy has no shelf.
+      const shelf = str('format') === 'digital' ? null : str('shelf_id') || null;
       switch (d.kind) {
         case 'add-game': {
           const query = str('query');
@@ -1015,12 +1018,17 @@ export class HomeKeeperGamesTab extends HTMLElement {
           });
           const gameId = replyId(res, 'game');
           const existing = Boolean(res?.existing ?? (res?.game as Record<string, unknown> | undefined)?.existing);
-          if (existing) this._toast(t('dialog.existing'));
-          else if (gameId && on('own')) {
+          if (existing) {
+            this._toast(t('dialog.existing'));
+            if (gameId && on('own')) {
+              const draft = { barcode: code, platform: str('platform') as Platform, format: str('format') as CopyFormat, shelf_id: shelf };
+              next = { kind: 'copy', gameId, copyId: null, draft };
+            }
+          } else if (gameId && on('own')) {
             // The barcode of the case goes on the copy, so a scan finds the game later.
             await api.call('add_copy', {
               game_id: gameId,
-              shelf_id: str('shelf_id') || null,
+              shelf_id: shelf,
               platform: str('platform'),
               format: str('format'),
               ...(code ? { barcode: code } : {}),
@@ -1098,8 +1106,6 @@ export class HomeKeeperGamesTab extends HTMLElement {
             if (!code) throw new Error(t('scan.bad_barcode'));
             fields.barcode = code;
           }
-          // A digital copy has no shelf.
-          const shelf = str('format') === 'digital' ? null : str('shelf_id') || null;
           if (d.copyId) {
             await api.call('update_copy', { copy_id: d.copyId, ...fields });
             if ((this._idx?.copy.get(d.copyId)?.shelf_id ?? null) !== shelf) await api.call('move_copy', { copy_id: d.copyId, shelf_id: shelf });
@@ -1112,7 +1118,6 @@ export class HomeKeeperGamesTab extends HTMLElement {
           await api.call('move_copy', { copy_id: d.copyId, shelf_id: str('shelf_id') || null });
           break;
         case 'set-shelf': {
-          const shelf = str('shelf_id') || null;
           for (const copyId of data.getAll('copy')) await api.call('move_copy', { copy_id: String(copyId), shelf_id: shelf });
           break;
         }
@@ -1168,7 +1173,7 @@ export class HomeKeeperGamesTab extends HTMLElement {
           break;
         }
         case 'got-it':
-          await api.call('got_wishlist_game', { game_id: d.gameId, shelf_id: str('shelf_id') || null, platform: str('platform'), format: str('format') });
+          await api.call('got_wishlist_game', { game_id: d.gameId, shelf_id: shelf, platform: str('platform'), format: str('format') });
           break;
         case 'room': {
           const fields = { name: str('name'), area_id: str('area_id') || null };
@@ -1214,6 +1219,7 @@ export class HomeKeeperGamesTab extends HTMLElement {
       if (this._dialog === state) this._closeDialog();
       void this._refresh();
       if (after) this._go(after, d.kind === 'confirm');
+      if (next && !this._dialog) this._openDialog(next);
     } catch (err) {
       state.busy = false;
       state.error = errorText(err);

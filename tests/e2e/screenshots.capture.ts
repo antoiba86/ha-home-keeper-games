@@ -158,6 +158,24 @@ async function openLendError(page: Page): Promise<void> {
 
 test.describe.configure({ mode: 'serial' });
 
+/** The Add game dialog for a digital game, with no shelf field. */
+async function openAddDigital(page: Page): Promise<void> {
+  const tab = await openTab(page, '/games');
+  await coversLoaded(page);
+  await tab.locator('[data-k="add-game"]').click();
+  const dialog = tab.locator('.hkl-dialog');
+  await dialog.locator('[name="query"]').fill('Celeste');
+  await dialog.locator('[name="format"]').selectOption('digital');
+  await expect(dialog.locator('[name="shelf_id"]')).toBeHidden();
+}
+
+/** A search with matches that have no copy, and the link that shows them. */
+async function openNotOwned(page: Page): Promise<void> {
+  const tab = await openTab(page, '/games;q=professor%20layton');
+  await expect(tab.locator('[data-k="show-not-owned"]')).toBeVisible();
+  await coversLoaded(page);
+}
+
 test('capture the Library screenshots', async ({ page, browser }) => {
   test.setTimeout(300_000);
   await noServiceWorker(page.context());
@@ -169,6 +187,10 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   await openTab(page, '/games');
   await coversLoaded(page);
   await shot(page, 'games-desktop');
+  await openAddDigital(page);
+  await shot(page, 'add-game-desktop');
+  await openNotOwned(page);
+  await shot(page, 'search-not-owned-desktop');
 
   // The Change IGDB game dialog of a game that needs details, before a shot scrolls the page.
   let igdbGame = await openIgdbDialog(page);
@@ -262,6 +284,10 @@ test('capture the Library screenshots', async ({ page, browser }) => {
   await openTab(page, '/games');
   await coversLoaded(page);
   await shot(page, 'games-mobile');
+  await openAddDigital(page);
+  await shot(page, 'add-game-mobile');
+  await openNotOwned(page);
+  await shot(page, 'search-not-owned-mobile');
 
   await openTab(page, `/games/${left.id}`);
   await coversLoaded(page);

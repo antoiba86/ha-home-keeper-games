@@ -5,6 +5,14 @@ Each change that a user can see is in this file. The format is based on
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `manifest.json` `version`
 is the single source of truth (see `RELEASE.md`).
 
+## [0.6.0b2] - 2026-12-31
+
+### Fixed
+
+- **Digital games in the library.** A digital game that you add in the **Games** tab now
+  shows in the list and in the search, with "Digital" in place of "No shelf". The search
+  also tells you when it leaves out a game that you do not own.
+
 ## [0.6.0b1] - 2026-12-29
 
 ### Changed

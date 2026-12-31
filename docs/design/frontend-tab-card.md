@@ -27,7 +27,7 @@ implements:
   - custom_components/home_keeper_games/frontend/src/styles.ts
   - custom_components/home_keeper_games/frontend/src/global.d.ts
 related: [home-keeper-dependency, scan-and-barcode, csv-import-export, people-privilege]
-source_hash: 055917f3bb81
+source_hash: 549a580a8a77
 ---
 
 # Tab and card
@@ -100,16 +100,16 @@ Host calls: `navigate`, `showToast`, `taskLink` for a loan task, `openTask` (if 
 | `/scan`, `/import` | Scan flow, import | `tab-scan.ts`, `tab-import.ts` |
 
 The game filters are `q`, `status`, `room`, `shelf`, `reader`, `genre`, `owned`, `sort` and `view`.
-`utils.filterGames` and `sortGames` apply them. Each view is a free function over `ViewCtx`
-(`tab-types.ts`) that returns HTML. `tab.ts` renders it with `dom.renderKeepFocus`. It keeps the
-focus, the caret, the typed text and the camera video. A delegated listener for each event type
-reads the `data-act`, `data-chg`, `data-input` and `data-form` attributes. The dialogs of
-`tab-dialogs.ts` are a separate layer, so a data push does not clear a form. An error keeps the
-typed input. A failed command shows the stored values. A [sheet](scan-and-barcode.md#title-sheet)
-has no close button. The Progress part of a game edits 1 row: 1 person on 1 platform
-(`tab-games.progressTarget`), with a chip for each platform with a row or a copy and a menu for
-another. It sends `set_progress` with that `platform`. On a row of the [PSN sync](psn-sync.md)
-(`utils.fromPsn`), it shows the trophies and marks the play time and last played date "From PSN".
+`utils.filterGames` and `sortGames` apply them. A search reports its matches with no copy. Each view
+is a free function over `ViewCtx` (`tab-types.ts`) that returns HTML. `tab.ts` renders it with
+`dom.renderKeepFocus`. It keeps the focus, the caret, the typed text and the camera video. A
+delegated listener for each event type reads the `data-act`, `data-chg`, `data-input` and
+`data-form` attributes. The dialogs of `tab-dialogs.ts` are a separate layer, so a data push does
+not clear a form. An error keeps the input. A failed command shows the stored values. A
+[sheet](scan-and-barcode.md#title-sheet) has no close button. The Progress part of a game edits 1
+row: 1 person on 1 platform (`tab-games.progressTarget`), with a chip for each platform with a row
+or a copy and a menu for another. It sends `set_progress` with that `platform`. On a row of the [PSN
+sync](psn-sync.md), it shows the trophies and marks the play time and last date "From PSN".
 
 ### The card
 

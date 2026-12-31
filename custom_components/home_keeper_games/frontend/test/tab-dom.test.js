@@ -167,6 +167,105 @@ describe('games view', () => {
   });
 });
 
+describe('digital games', () => {
+  const dlg = () => el.shadowRoot.getElementById('dlg');
+  /** The fixture with a digital copy of Fire Emblem Engage in place of its copies. */
+  function digitalState() {
+    const state = fixture();
+    const id = gameId(state, 'Fire Emblem Engage');
+    const [first] = state.copies.filter((c) => c.game_id === id);
+    state.copies = state.copies.filter((c) => c.game_id !== id || c === first);
+    Object.assign(first, { format: 'digital', shelf_id: null });
+    return { state, id, copyId: first.id };
+  }
+
+  it('shows Digital in place of No shelf', async () => {
+    const { state, id, copyId } = digitalState();
+    await mount('/games;q=fire%20emblem%20engage', { state });
+    expect($$('.hkl-tile .hkl-loc').map((x) => x.textContent)).toEqual(['Digital']);
+    await mount(`/games/${id}`, { state });
+    expect($('.hkl-box-main').textContent).toBe('Digital');
+    expect($(`[data-k="mv-${copyId}"]`)).toBeNull();
+    expect($('[data-k="lend"]')).toBeNull();
+  });
+
+  it('shows the shelf of a game with a digital and a physical copy', async () => {
+    const { state, id } = digitalState();
+    const shelf = state.shelves[0];
+    const first = state.copies.find((c) => c.game_id === id);
+    state.copies.push({ ...first, id: 'paper', format: 'physical', shelf_id: shelf.id });
+    await mount('/games;q=fire%20emblem%20engage', { state });
+    expect($('.hkl-tile .hkl-loc').textContent).toContain(shelf.name);
+    state.copies.at(-1).shelf_id = null;
+    await mount('/games;q=fire%20emblem%20engage', { state });
+    expect($('.hkl-tile .hkl-loc').textContent).toBe('No shelf');
+    await mount(`/games/${id}`, { state });
+    expect($('[data-k="mv-paper"]')).not.toBeNull();
+    expect($('[data-k="lend"]')).not.toBeNull();
+  });
+
+  it('leaves a digital copy out of the shelf tools', async () => {
+    const { state, copyId } = digitalState();
+    await mount('/shelves', { state });
+    expect(text()).toContain('No shelf: 2 copies');
+    $('[data-k="set-shelf"]').click();
+    const values = [...dlg().querySelectorAll('[name="copy"]')].map((x) => x.value);
+    expect(values).toHaveLength(2);
+    expect(values).not.toContain(copyId);
+  });
+
+  it('adds a digital copy with no shelf', async () => {
+    const fake = await mount('/games', { replies: { add_game: { game: { id: 'new' }, existing: false } } });
+    $('[data-k="add-game"]').click();
+    expect(dlg().textContent).toContain('I own this game');
+    expect(dlg().querySelector('.hkl-shelf-field [name="shelf_id"]')).not.toBeNull();
+    dlg().querySelector('[name="query"]').value = 'Celeste';
+    dlg().querySelector('[name="shelf_id"]').value = fake.state.shelves[0].id;
+    dlg().querySelector('[name="format"]').value = 'digital';
+    dlg().querySelector('[data-k="d-submit"]').click();
+    await flush();
+    expect(fake.calls('add_copy')).toHaveLength(1);
+    expect(fake.calls('add_copy')[0]).toMatchObject({ game_id: 'new', format: 'digital', shelf_id: null });
+    expect(host.navigate).toHaveBeenLastCalledWith('/games/new', { replace: false });
+    expect(dlg().querySelector('form')).toBeNull();
+  });
+
+  it('offers a new copy when the barcode has a game', async () => {
+    const id = gameId(fixture(), 'Fire Emblem Engage');
+    const fake = await mount('/games', { replies: { add_game: { game: { id }, existing: true } } });
+    const add = async (own) => {
+      $('[data-k="add-game"]').click();
+      dlg().querySelector('[name="query"]').value = DUNE_CODE;
+      dlg().querySelector('[name="own"]').checked = own;
+      dlg().querySelector('[name="format"]').value = 'digital';
+      dlg().querySelector('[data-k="d-submit"]').click();
+      await flush();
+    };
+    await add(false);
+    expect(dlg().querySelector('form')).toBeNull();
+    el.route = { path: '/games' };
+    await add(true);
+    expect(host.showToast).toHaveBeenCalled();
+    expect(fake.calls('add_copy')).toHaveLength(0);
+    expect(dlg().textContent).toContain('Add copy');
+    expect(dlg().querySelector('[name="format"]').value).toBe('digital');
+    expect(dlg().querySelector('[name="barcode"]').value).toBe(DUNE_CODE);
+    dlg().querySelector('[data-k="d-submit"]').click();
+    await flush();
+    expect(fake.calls('add_copy')[0]).toMatchObject({ game_id: id, format: 'digital', barcode: DUNE_CODE, shelf_id: null });
+  });
+
+  it('says when the search leaves out a game that is not owned', async () => {
+    await mount('/games;q=spiritfarer;view=rows');
+    expect($$('.hkl-row')).toHaveLength(0);
+    expect($('[data-k="show-not-owned"]').textContent).toBe('Show 1 match that you do not own');
+    $('[data-k="show-not-owned"]').click();
+    expect(host.navigate).toHaveBeenLastCalledWith('/games;q=spiritfarer;owned=all;view=rows', { replace: true });
+    expect($$('.hkl-row')).toHaveLength(1);
+    expect($('[data-k="show-not-owned"]')).toBeNull();
+  });
+});
+
 describe('covers', () => {
   beforeEach(() => coverUrls.clear());
 

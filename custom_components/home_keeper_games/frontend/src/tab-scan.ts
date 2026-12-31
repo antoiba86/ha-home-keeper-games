@@ -2,7 +2,7 @@
 
 import { t, tn } from './i18n';
 import { cameraNeedsHttps } from './scanner';
-import { button, cover, formatOptions, ICONS, personOptions, platformField } from './markup';
+import { button, copyPlace, cover, formatOptions, ICONS, personOptions, platformField } from './markup';
 import type { ScanEntry, ViewCtx } from './tab-types';
 import { buildPath, escapeHTML, gameByline, locationLabel, nextMiss, nextShelf, scanTally, shelfPath } from './utils';
 
@@ -118,7 +118,7 @@ function resultRow(ctx: ViewCtx, e: ScanEntry): string {
     cls = 'late';
   } else if (e.res?.result === 'duplicate' && !e.choice) {
     const where = e.res.existing_copies
-      .map((c) => (c.shelf_id ? locationLabel(ctx.idx, c.shelf_id) : t('common.no_shelf')))
+      .map((c) => copyPlace(ctx.idx, c))
       .join(', ');
     sub = escapeHTML(t('scan.already_in', { place: where }));
     right = `<div class="hkl-dup">${button(escapeHTML(t('scan.move_here')), 'scan-dup', 'tonal', `${k} data-value="move" data-k="dup-m-${e.key}"`)}${button(escapeHTML(t('scan.add_copy')), 'scan-dup', 'tonal', `${k} data-value="add_copy" data-k="dup-a-${e.key}"`)}${button(escapeHTML(t('scan.skip')), 'scan-dup', 'text', `${k} data-value="skip" data-k="dup-s-${e.key}"`)}</div>`;

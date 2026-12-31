@@ -20,6 +20,18 @@ The library can also add a game [from Telegram](../automation/telegram.md), and 
 play time from [PlayStation](../automation/playstation.md) and
 [Nintendo Switch](../automation/nintendo.md).
 
+## Digital games
+
+To add a digital game, select **Add game**, keep **I own this game** on, and set the format
+to **Digital**. A digital copy has no shelf, so the list shows "Digital" as its place.
+
+The list and the search show the games that you own. If a search also matches games with no
+copy, a link below the filters shows them.
+
+![The Add game dialog for a digital game](../../images/add-game-desktop.png)
+
+![A search with a match that you do not own](../../images/search-not-owned-desktop.png)
+
 ## Consoles
 
 The platform of a copy is 1 of these consoles, **PC** or **Other platform**:

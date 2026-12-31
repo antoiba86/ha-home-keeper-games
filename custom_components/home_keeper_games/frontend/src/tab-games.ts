@@ -4,7 +4,9 @@ import { formatDate, formatMoney, formatPercent, t, tn } from './i18n';
 import { markdownBlock } from './markdown';
 import {
   button,
+  copyPlace,
   cover,
+  gamePlace,
   taskLinkHtml,
   href,
   ICONS,
@@ -31,7 +33,8 @@ import {
   filterGames,
   fromPsn,
   hasFilters,
-  locationLabel,
+  hiddenMatches,
+  isDigital,
   PLATFORMS,
   PLAY_STATUSES,
   progressOf,
@@ -77,9 +80,8 @@ function loanPill(ctx: ViewCtx, game: Game): string {
   return `<span class="hkl-pill loan${late}">${escapeHTML(label)}${escapeHTML(due)}</span>`;
 }
 
-function firstShelf(ctx: ViewCtx, game: Game): string | null {
-  const copies = ctx.idx.copiesByGame.get(game.id) ?? [];
-  return copies.find((c) => c.shelf_id)?.shelf_id ?? null;
+function placeOf(ctx: ViewCtx, game: Game): string {
+  return gamePlace(ctx.idx.copiesByGame.get(game.id) ?? [], (id) => shortLocation(ctx.idx, id));
 }
 
 /** The consoles of the copies of a game. `other` names no console, so it has no mark. */
@@ -89,7 +91,7 @@ function gamePlatforms(ctx: ViewCtx, game: Game): Platform[] {
 
 function tile(ctx: ViewCtx, game: Game): string {
   const path = `/games/${encodeURIComponent(game.id)}`;
-  const loc = game.owned ? shortLocation(ctx.idx, firstShelf(ctx, game)) || t('common.no_shelf') : '';
+  const loc = game.owned ? placeOf(ctx, game) : '';
   const plats = gamePlatforms(ctx, game);
   return `<a class="hkl-tile" href="${escapeHTML(href(path))}" data-act="nav" data-path="${escapeHTML(path)}" data-k="b-${escapeHTML(game.id)}">
     ${cover(game, 'tile', platformMarks(plats))}
@@ -104,7 +106,7 @@ function tile(ctx: ViewCtx, game: Game): string {
 
 function row(ctx: ViewCtx, game: Game): string {
   const path = `/games/${encodeURIComponent(game.id)}`;
-  const loc = game.owned ? shortLocation(ctx.idx, firstShelf(ctx, game)) || t('common.no_shelf') : t('game.not_owned');
+  const loc = game.owned ? placeOf(ctx, game) : t('game.not_owned');
   return `<a class="hkl-row" href="${escapeHTML(href(path))}" data-act="nav" data-path="${escapeHTML(path)}" data-k="b-${escapeHTML(game.id)}">
     ${cover(game, 'thumb')}
     <span class="hkl-row-main"><span class="hkl-row-title">${escapeHTML(game.title)}</span><span class="hkl-row-sub">${escapeHTML(gameByline(game))}</span><span class="hkl-row-loc">${platformMarks(gamePlatforms(ctx, game))}${escapeHTML(loc)}</span></span>
@@ -162,6 +164,11 @@ export function renderGames(ctx: ViewCtx): string {
   const empty = !games.length
     ? `<div class="hkl-empty">${escapeHTML(ctx.lib.games.length ? t('games.no_match') : t('games.empty'))}</div>`
     : '';
+  // The search looks at the owned games only, so say when it leaves out a match.
+  const hidden = hiddenMatches(ctx.lib.games, f, fctx);
+  const notOwned = hidden
+    ? `<div class="hkl-summary"><button class="hkl-link" data-act="nav" data-replace="1" data-path="${escapeHTML(gamesPath({ ...ctx.route.query, owned: 'all' }))}" data-k="show-not-owned">${escapeHTML(tn('games.show_not_owned', hidden))}</button></div>`
+    : '';
   const actions = `${button(`${ICONS.scan}${escapeHTML(t('action.scan_games'))}`, 'nav', 'primary', 'data-path="/scan" data-k="scan-games"')}
     ${button(escapeHTML(t('action.add_game')), 'add-game', 'tonal', 'data-k="add-game"')}
     ${button(escapeHTML(t('action.import')), 'nav', 'text', 'data-path="/import" data-k="import"')}`;
@@ -183,7 +190,7 @@ export function renderGames(ctx: ViewCtx): string {
       <button data-act="layout" data-value="rows" data-k="lay-rows" class="${f.view === 'rows' ? 'on' : ''}" aria-pressed="${f.view === 'rows'}" aria-label="${escapeHTML(t('games.layout_rows'))}" title="${escapeHTML(t('games.layout_rows'))}">${ICONS.rows}</button>
     </div>
   </div>
-  ${summaryLine(ctx, f, games.length)}
+  ${summaryLine(ctx, f, games.length)}${notOwned}
   ${empty}${list}${more}
   <div class="hkl-legend"><span><span class="hkl-ring ring-completed" aria-hidden="true"></span>${escapeHTML(t('status.completed'))}</span><span><span class="hkl-ring ring-playing" aria-hidden="true"></span>${escapeHTML(t('status.playing'))}</span></div>`;
 }
@@ -219,7 +226,7 @@ function loanBox(ctx: ViewCtx, loan: Loan): string {
 }
 
 function copyBox(ctx: ViewCtx, copy: Copy, index: number, total: number): string {
-  const loc = copy.shelf_id ? locationLabel(ctx.idx, copy.shelf_id) : t('common.no_shelf');
+  const loc = copyPlace(ctx.idx, copy);
   const room = shelfPath(ctx.idx, copy.shelf_id).room;
   const label = total > 1 ? t('game.location_n', { n: index + 1 }) : t('game.location');
   const lent = ctx.idx.loanByCopy.get(copy.id);
@@ -227,7 +234,7 @@ function copyBox(ctx: ViewCtx, copy: Copy, index: number, total: number): string
     <span class="hkl-eyebrow">${escapeHTML(label)}</span>
     <span class="hkl-box-main">${escapeHTML(loc)}</span>
     <span class="hkl-box-sub">${escapeHTML(`${platformLabel(copy.platform)} · ${t(`format.kind_${copy.format}`)}`)}${lent ? ` · ${escapeHTML(t('loan.lent_pill', { party: lent.party ?? '' }))}` : ''}</span>
-    <span class="hkl-box-actions">${button(escapeHTML(t('action.move')), 'move-copy', 'tonal', `data-id="${escapeHTML(copy.id)}" data-k="mv-${escapeHTML(copy.id)}"`)}${room ? button(escapeHTML(t('action.open_shelf')), 'nav', 'text', `data-path="/shelves/${escapeHTML(encodeURIComponent(room.id))}" data-k="os-${escapeHTML(copy.id)}"`) : ''}</span>
+    <span class="hkl-box-actions">${isDigital(copy) ? '' : button(escapeHTML(t('action.move')), 'move-copy', 'tonal', `data-id="${escapeHTML(copy.id)}" data-k="mv-${escapeHTML(copy.id)}"`)}${room ? button(escapeHTML(t('action.open_shelf')), 'nav', 'text', `data-path="/shelves/${escapeHTML(encodeURIComponent(room.id))}" data-k="os-${escapeHTML(copy.id)}"`) : ''}</span>
   </div>`;
 }
 
@@ -242,7 +249,7 @@ function copyDetails(ctx: ViewCtx, copies: Copy[]): string {
       const bought = [c.acquired ? formatDate(c.acquired) : '', c.acquired_from ?? ''].filter(Boolean).join(' · ');
       const flags = [c.steelbook ? t('copy.steelbook') : ''].filter(Boolean);
       return `<div class="hkl-copy">
-        ${copies.length > 1 ? `<span class="hkl-eyebrow">${escapeHTML(locationLabel(ctx.idx, c.shelf_id) || t('common.no_shelf'))}</span>` : ''}
+        ${copies.length > 1 ? `<span class="hkl-eyebrow">${escapeHTML(copyPlace(ctx.idx, c))}</span>` : ''}
         ${kv(t('copy.platform'), platformLabel(c.platform))}
         ${kv(t('copy.format'), t(`format.kind_${c.format}`))}
         ${kv(t('copy.storefront'), c.storefront)}
@@ -395,7 +402,7 @@ export function renderGame(ctx: ViewCtx, game: Game | undefined): string {
   const actions = [
     button(escapeHTML(t('action.edit')), 'edit-game', 'tonal', 'data-k="edit-game"'),
     igdb ? button(escapeHTML(t('igdb.change')), 'igdb-game', 'tonal', 'data-k="igdb-game"') : '',
-    copies.some((c) => !ctx.idx.loanByCopy.has(c.id)) ? button(escapeHTML(t('action.lend')), 'lend', 'tonal', `data-game="${escapeHTML(game.id)}" data-k="lend"`) : '',
+    copies.some((c) => !isDigital(c) && !ctx.idx.loanByCopy.has(c.id)) ? button(escapeHTML(t('action.lend')), 'lend', 'tonal', `data-game="${escapeHTML(game.id)}" data-k="lend"`) : '',
     game.wishlist ? '' : button(escapeHTML(t('action.add_to_wishlist')), 'wish-this', 'text', 'data-k="wish-this"'),
     button(escapeHTML(t('action.delete')), 'delete-game', 'danger', 'data-k="delete-game"'),
   ].join('');
