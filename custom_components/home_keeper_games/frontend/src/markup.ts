@@ -120,8 +120,7 @@ export function options(items: Array<[string, string]>, selected: string | null 
 
 /** The place of a copy: its shelf, "Digital" for a digital copy, else "No shelf". */
 export function copyPlace(idx: Index, copy: Copy): string {
-  if (isDigital(copy)) return t('format.kind_digital');
-  return locationLabel(idx, copy.shelf_id) || t('common.no_shelf');
+  return locationLabel(idx, copy.shelf_id) || t(isDigital(copy) ? 'format.kind_digital' : 'common.no_shelf');
 }
 
 /** The place of a game with *copies*: the first shelf, "Digital" if each copy is digital, else "No shelf". */

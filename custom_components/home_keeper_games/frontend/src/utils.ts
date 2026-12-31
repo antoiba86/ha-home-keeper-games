@@ -171,7 +171,7 @@ export function buildIndex(lib: Lib): Index {
   };
   for (const copy of lib.copies) {
     push(idx.copiesByGame, copy.game_id, copy);
-    if (!isDigital(copy)) push(idx.copiesByShelf, copy.shelf_id ?? '', copy);
+    if (copy.shelf_id || !isDigital(copy)) push(idx.copiesByShelf, copy.shelf_id ?? '', copy);
   }
   for (const loan of lib.loans) {
     if (loan.returned) continue;
