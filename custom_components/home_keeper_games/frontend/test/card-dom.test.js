@@ -100,6 +100,22 @@ describe('card', () => {
     expect(fake.calls('set_progress')[0]).toMatchObject({ game_id: gameId(state, 'Fire Emblem Engage'), platform: 'switch2', play_status: 'backlog' });
   });
 
+  it('shows Digital as the place of a digital game', async () => {
+    const state = fixture();
+    const id = gameId(state, 'Fire Emblem Engage');
+    for (const c of state.copies) if (c.game_id === id) Object.assign(c, { format: 'digital', shelf_id: null });
+    await mount({}, { state });
+    const find = async (q) => {
+      const input = $('[data-k="q"]');
+      input.value = q;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 200));
+      return $$('.item .main .muted.small').map((x) => x.textContent);
+    };
+    expect(await find('fire emblem engage')).toContain('Digital');
+    expect(await find('spiritfarer')).toContain('Not owned');
+  });
+
   it('shows another person for an admin, with person_id in the call', async () => {
     const state = fixture();
     const fake = await mount({ person: SAM });

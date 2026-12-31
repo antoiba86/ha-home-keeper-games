@@ -136,6 +136,7 @@ export interface Index {
   copy: Map<string, Copy>;
   person: Map<string, Person>;
   copiesByGame: Map<string, Copy[]>;
+  /** The copies on each shelf. The key `''` has the copies that need a shelf, so no digital copy. */
   copiesByShelf: Map<string, Copy[]>;
   /** Loans that are not returned, by game id. */
   activeLoans: Map<string, Loan[]>;
@@ -147,6 +148,11 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
   const list = map.get(key);
   if (list) list.push(value);
   else map.set(key, [value]);
+}
+
+/** True for a copy with no place on a shelf: a digital copy. */
+export function isDigital(copy: Pick<Copy, 'format'>): boolean {
+  return copy.format === 'digital';
 }
 
 /** Build the lookup maps that the views use. */
@@ -165,7 +171,7 @@ export function buildIndex(lib: Lib): Index {
   };
   for (const copy of lib.copies) {
     push(idx.copiesByGame, copy.game_id, copy);
-    push(idx.copiesByShelf, copy.shelf_id ?? '', copy);
+    if (copy.shelf_id || !isDigital(copy)) push(idx.copiesByShelf, copy.shelf_id ?? '', copy);
   }
   for (const loan of lib.loans) {
     if (loan.returned) continue;
@@ -554,7 +560,7 @@ function inPlace(game: Game, f: GameFilters, ctx: FilterContext): boolean {
   if (!f.room && !f.shelf) return true;
   const copies = ctx.idx.copiesByGame.get(game.id) ?? [];
   return copies.some((c) => {
-    if (f.shelf === 'none') return !c.shelf_id;
+    if (f.shelf === 'none') return !c.shelf_id && !isDigital(c);
     if (f.shelf && c.shelf_id !== f.shelf) return false;
     if (f.room && shelfPath(ctx.idx, c.shelf_id).room?.id !== f.room) return false;
     return true;
@@ -593,6 +599,12 @@ export function matchesBase(game: Game, f: GameFilters, ctx: FilterContext): boo
 export function filterGames(games: Game[], f: GameFilters, ctx: FilterContext): Game[] {
   const out = games.filter((b) => matchesBase(b, f, ctx) && matchesStatus(b, f.status, ctx.me));
   return sortGames(out, f.sort, ctx.me);
+}
+
+/** The number of games that match the search and the other filters, but have no copy. */
+export function hiddenMatches(games: Game[], f: GameFilters, ctx: FilterContext): number {
+  if (!f.q || f.owned !== 'yes') return 0;
+  return filterGames(games, { ...f, owned: 'no' }, ctx).length;
 }
 
 /** The count for each status chip, with the other filters applied. */

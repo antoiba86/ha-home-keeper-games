@@ -549,6 +549,32 @@ describe('filterGames, statusCounts and sortGames', () => {
     expect(ids({ room: 'r2', shelf: 's3' })).toEqual(['b']);
   });
 
+  it('leaves a digital copy out of the games with no shelf', () => {
+    const l2 = lib({
+      games: { a: game('a'), b: game('b') },
+      copies: {
+        k1: copy('k1', 'a', null, { format: 'digital' }),
+        k2: copy('k2', 'b', null, { format: 'physical' }),
+        k3: copy('k3', 'b', 's1', { format: 'digital' }),
+      },
+    });
+    const idx = u.buildIndex(l2);
+    expect(idx.copiesByShelf.get('').map((c) => c.id)).toEqual(['k2']);
+    // Old data can have a digital copy on a shelf. It stays on that shelf.
+    expect(idx.copiesByShelf.get('s1').map((c) => c.id)).toEqual(['k3']);
+    expect(idx.copiesByGame.get('a').map((c) => c.id)).toEqual(['k1']);
+    expect(u.filterGames(l2.games, u.readFilters({ shelf: 'none' }), { idx, me: 'me' }).map((x) => x.id)).toEqual(['b']);
+  });
+
+  it('counts the matches of a search that are not owned', () => {
+    const hidden = (q) => u.hiddenMatches(l.games, u.readFilters(q), ctx);
+    expect(hidden({ q: 'gamma' })).toBe(1);
+    expect(hidden({ q: 'alpha' })).toBe(0);
+    expect(hidden({ q: 'gamma', status: 'completed' })).toBe(0);
+    expect(hidden({ q: 'gamma', owned: 'all' })).toBe(0);
+    expect(hidden({})).toBe(0);
+  });
+
   it('filters by reader, genre and search', () => {
     expect(ids({ reader: 'p2' })).toEqual(['a']);
     expect(ids({ reader: 'me' })).toEqual(['a']);

@@ -21,7 +21,8 @@ export type Dialog =
       searching: boolean;
       picked: number | null;
     }
-  | { kind: 'copy'; gameId: string; copyId: string | null }
+  /** `draft` has the first values of a new copy. */
+  | { kind: 'copy'; gameId: string; copyId: string | null; draft?: Partial<Copy> }
   | { kind: 'move'; copyId: string }
   | { kind: 'set-shelf' }
   /** No game had the scanned barcode: ask for the title before the next scan. */
@@ -59,10 +60,14 @@ const text = (name: string, value: unknown = '', attrs = '') =>
 const check = (name: string, label: string, on: boolean, hint = '') =>
   `<label class="hkl-check"><input type="checkbox" name="${name}" data-k="d-${name}"${on ? ' checked' : ''} /><span>${escapeHTML(label)}${hint ? `<span class="hkl-muted small block">${escapeHTML(hint)}</span>` : ''}</span></label>`;
 
-function copyFields(ctx: ViewCtx, copy: Copy | null): string {
+/** The shelf menu of a form with a format. The styles hide it for the digital format. */
+const shelfField = (ctx: ViewCtx, selected: string | null) =>
+  field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, selected)}</select>`, 'hkl-shelf-field');
+
+function copyFields(ctx: ViewCtx, copy: Partial<Copy> | null): string {
   const conditions: Array<[string, string]> = [['', t('common.none')], ...['new', 'fine', 'good', 'fair', 'poor'].map((c): [string, string] => [c, t(`condition.${c}`)])];
   return `<div class="hkl-fields">
-    ${field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, copy?.shelf_id ?? null)}</select>`)}
+    ${shelfField(ctx, copy?.shelf_id ?? null)}
     ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', copy?.platform ?? 'other')}
     ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions(copy?.format ?? 'physical')}</select>`)}
     ${field(t('copy.storefront'), text('storefront', copy?.storefront))}
@@ -160,7 +165,7 @@ function body(ctx: ViewCtx, d: Dialog, areas: Array<[string, string]>): DialogBo
         html: `${field(t('dialog.barcode_or_title'), text('query', '', 'required autocomplete="off"'), 'wide')}
           ${check('own', t('dialog.own_copy'), true)}
           <div class="hkl-fields">
-            ${field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, null)}</select>`)}
+            ${shelfField(ctx, null)}
             ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', 'other')}
             ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions('physical')}</select>`)}
           </div>`,
@@ -187,7 +192,7 @@ function body(ctx: ViewCtx, d: Dialog, areas: Array<[string, string]>): DialogBo
     }
     case 'copy': {
       const copy = d.copyId ? (ctx.idx.copy.get(d.copyId) ?? null) : null;
-      return { title: copy ? t('dialog.edit_copy') : t('dialog.add_copy'), submit: t('action.save'), html: copyFields(ctx, copy) };
+      return { title: copy ? t('dialog.edit_copy') : t('dialog.add_copy'), submit: t('action.save'), html: copyFields(ctx, copy ?? d.draft ?? null) };
     }
     case 'move': {
       const copy = ctx.idx.copy.get(d.copyId);
@@ -276,7 +281,7 @@ function body(ctx: ViewCtx, d: Dialog, areas: Array<[string, string]>): DialogBo
         title: t('dialog.got_it'),
         submit: t('action.save'),
         html: `<p><b>${escapeHTML(b?.title ?? '')}</b></p><div class="hkl-fields">
-          ${field(t('copy.shelf'), `<select name="shelf_id" data-k="d-shelf">${shelfOptions(ctx.lib, null)}</select>`)}
+          ${shelfField(ctx, null)}
           ${platformField(ctx.lib, t('copy.platform'), 'd-platform', 'name="platform"', 'other')}
             ${field(t('copy.format'), `<select name="format" data-k="d-format">${formatOptions('physical')}</select>`)}
         </div>`,

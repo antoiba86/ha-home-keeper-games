@@ -63,6 +63,38 @@ test.describe('Games tab', { tag: '@responsive' }, () => {
     await expect(page).toHaveURL(/\/home-keeper\/games\/games$/);
   });
 
+  test('a digital game has no shelf, and the list and the search show it', async ({ page }) => {
+    const title = 'E2E Digital Game';
+    const tab = await openTab(page);
+    try {
+      await tab.locator('[data-k="add-game"]').click();
+      const dialog = tab.locator('.hkl-dialog');
+      await dialog.locator('[name="query"]').fill(title);
+      await expect(dialog.locator('[name="own"]')).toBeChecked();
+      await expect(dialog.locator('[name="shelf_id"]')).toBeVisible();
+      await dialog.locator('[name="format"]').selectOption('digital');
+      await expect(dialog.locator('[name="shelf_id"]')).toBeHidden();
+      await dialog.locator('[data-k="d-submit"]').click();
+      await expect(tab.locator('h1')).toHaveText(title);
+      await expect(tab.locator('.hkl-box-main')).toHaveText('Digital');
+      await openTab(page, '/games;q=e2e%20digital');
+      await expect(tab.locator('.hkl-tile')).toHaveCount(1);
+      await expect(tab.locator('.hkl-tile .hkl-loc')).toHaveText('Digital');
+    } finally {
+      const game = (await adminState()).games.find((g: { title: string }) => g.title === title);
+      if (game) await library('delete_game', { game_id: game.id });
+    }
+  });
+
+  test('the search says when it leaves out a game with no copy', async ({ page }) => {
+    const game = (await adminState()).games.find((g: { owned: boolean }) => !g.owned);
+    const tab = await openTab(page, `/games;q=${encodeURIComponent(game.title)}`);
+    await expect(tab.locator(`[data-k="b-${game.id}"]`)).toHaveCount(0);
+    await tab.locator('[data-k="show-not-owned"]').click();
+    await expect(page).toHaveURL(/;owned=all$/);
+    await expect(tab.locator(`[data-k="b-${game.id}"]`)).toBeVisible();
+  });
+
   test('a dialog error keeps the text that the user typed', async ({ page }) => {
     const game = await lendableGame();
     const tab = await openTab(page, `/games/${game.id}`);

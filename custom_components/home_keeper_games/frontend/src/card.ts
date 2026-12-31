@@ -7,7 +7,7 @@
 import { errorText, LibraryApi } from './api';
 import { renderKeepFocus } from './dom';
 import { formatAgo, setLanguage, t, tn } from './i18n';
-import { cover, personDot, statusLabel, trophyBadge, wireCovers } from './markup';
+import { cover, gamePlace, personDot, statusLabel, trophyBadge, wireCovers } from './markup';
 import { TOKENS } from './styles';
 import type { Game, HomeAssistant, Lib, Platform } from './types';
 import {
@@ -17,6 +17,7 @@ import {
   debounce,
   defaultPlatform,
   escapeHTML,
+  isDigital,
   locationLabel,
   matchesSearch,
   normalizeState,
@@ -271,7 +272,9 @@ export class HomeKeeperGamesCard extends HTMLElement {
         .map((b) => `<span class="${b.id === this._pick ? 'pick' : ''}" title="${escapeHTML(b.title)}">${cover(b, 'tile')}</span>`)
         .join('');
       const pick = this._pick ? idx.game.get(this._pick) : undefined;
-      const where = pick ? this._where(idx, pick) : '';
+      // The pick line names a place only when there is one to go to.
+      const placed = pick && (idx.copiesByGame.get(pick.id) ?? []).some((c) => c.shelf_id || isDigital(c));
+      const where = placed ? this._where(idx, pick) : '';
       const pickLine = pick
         ? `<span class="small">${escapeHTML(t('card.pick', { title: pick.title }))}${where ? ` · ${escapeHTML(where)}` : ''}</span>`
         : '';
@@ -301,8 +304,8 @@ export class HomeKeeperGamesCard extends HTMLElement {
   }
 
   private _where(idx: Index, game: Game): string {
-    const copy = (idx.copiesByGame.get(game.id) ?? []).find((c) => c.shelf_id);
-    return copy ? locationLabel(idx, copy.shelf_id) : '';
+    if (!game.owned) return t('game.not_owned');
+    return gamePlace(idx.copiesByGame.get(game.id) ?? [], (id) => locationLabel(idx, id));
   }
 
   private _searchHtml(lib: Lib, idx: Index, pid: string): string {
@@ -312,7 +315,7 @@ export class HomeKeeperGamesCard extends HTMLElement {
     const rows = hits
       .map((b) => {
         const st = statusOf(b, pid);
-        const where = this._where(idx, b) || (b.owned ? t('common.no_shelf') : t('game.not_owned'));
+        const where = this._where(idx, b);
         const action = st
           ? `<span class="pill">${escapeHTML(statusLabel(st))}</span>`
           : `<button class="btn" data-act="backlog" data-id="${escapeHTML(b.id)}" data-k="w-${escapeHTML(b.id)}">${escapeHTML(t('status.backlog'))}</button>`;

@@ -4,7 +4,7 @@
 import { consoleIcon } from './console-icons';
 import { formatPercent, t } from './i18n';
 import { picker, type PickGroup } from './picker';
-import type { Game, Lib, Person, Platform, PlayStatus, Trophies } from './types';
+import type { Copy, Game, Lib, Person, Platform, PlayStatus, Trophies } from './types';
 import type { LibraryApi } from './api';
 import {
   copyPlatforms,
@@ -13,7 +13,10 @@ import {
   CoverUrls,
   escapeHTML,
   FORMATS,
+  type Index,
   initials,
+  isDigital,
+  locationLabel,
   platformGroups,
   platformLabel,
   platformShort,
@@ -113,6 +116,18 @@ export function options(items: Array<[string, string]>, selected: string | null 
         `<option value="${escapeHTML(value)}"${value === (selected ?? '') ? ' selected' : ''}>${escapeHTML(label)}</option>`,
     )
     .join('');
+}
+
+/** The place of a copy: its shelf, "Digital" for a digital copy, else "No shelf". */
+export function copyPlace(idx: Index, copy: Copy): string {
+  return locationLabel(idx, copy.shelf_id) || t(isDigital(copy) ? 'format.kind_digital' : 'common.no_shelf');
+}
+
+/** The place of a game with *copies*: the first shelf, "Digital" if each copy is digital, else "No shelf". */
+export function gamePlace(copies: Copy[], label: (shelfId: string) => string): string {
+  const shelf = copies.find((c) => c.shelf_id)?.shelf_id;
+  if (shelf) return label(shelf);
+  return copies.length && copies.every(isDigital) ? t('format.kind_digital') : t('common.no_shelf');
 }
 
 /** The shelf options in display order, with "No shelf" first. */

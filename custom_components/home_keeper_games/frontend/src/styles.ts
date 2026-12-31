@@ -234,6 +234,8 @@ button { font: inherit; color: inherit; }
 .hkl-pick-item.active { box-shadow: inset 0 0 0 2px var(--hkl-primary); }
 .hkl-pick.add .hkl-pick-box { border-style: dashed; border-radius: 20px; font: 500 13px var(--hkl-font); }
 .hkl-pick.add .hkl-pick-list { min-width: 240px; }
+/* A digital copy has no shelf. */
+form:has(select[name="format"] option[value="digital"]:checked) .hkl-shelf-field { display: none; }
 .hkl-field.small { flex: 0 1 140px; }
 .hkl-field.wide { flex: 1 1 100%; }
 .hkl-field input, .hkl-field select, .hkl-field textarea, .hkl-input, .hkl-notes-form textarea, .hkl-code input { height: 40px; padding: 0 10px; border: 1px solid var(--hkl-outline); border-radius: 8px; background: var(--hkl-surface); color: var(--hkl-text); font: 14px var(--hkl-font); width: 100%; min-width: 0; }
